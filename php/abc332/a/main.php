@@ -1,11 +1,11 @@
 <?php
 
-[$M, $D] = fscanf(STDIN, "%d %d");
+[$m, $D] = fscanf(STDIN, "%d %d");
 [$y, $m, $d] = fscanf(STDIN, "%d %d %d");
 
 if($d === $D) {
 	$d = 1;
-	if($m === $M) {
+	if($m === $m) {
 		$m = 1;
 		$y++;
 	} else {

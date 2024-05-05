@@ -19,20 +19,18 @@ for($i = 0; $i < $n - $k + 1; $i++) {
 //		$target_positions[] = $value_positions[$target];
 //	}
 
-	if($i === 0) { // キューもどきを作成
-		$target_positions = [];
-		foreach ($targets as $target) {
-			$target_positions[] = $value_positions[$target];
-		}
-	} else { // 負荷軽減のためにキューもどきを使う
-		array_shift($target_positions);
-		$target_positions[] = $value_positions[$i + $k];
+	$queue = new SplPriorityQueue();
+	foreach ($targets as $target) {
+		$queue->insert($value_positions[$target]);
 	}
+	array_shift($target_positions);
+	$target_positions[] = $value_positions[$i + $k];
 
 	// ik - ilの最小値
-	$min = min($target_positions);
+	$min = min($target_positions); // TODO この部分がボトルネック
 	$max = max($target_positions);
 	$ans = min($ans, $max - $min);
 }
 
 echo $ans . PHP_EOL;
+
