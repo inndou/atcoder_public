@@ -5,32 +5,88 @@
 $p = trim(fgets(STDIN));
 $ps = explode(' ', $p);
 
-$value_positions = [];
-foreach ($ps as $key => $p) {
-	$value_positions[$p] = $key + 1;
+$value_indexes = [];
+foreach ($ps as $value => $p) {
+	$value_indexes[$p] = $value + 1;
 }
 
+ksort($value_indexes);
+
 $ans = PHP_INT_MAX;
-for($i = 0; $i < $n - $k + 1; $i++) {
-	$targets = range($i + 1, $i + $k); // 外枠の作成
+$queue_for_max = new SplPriorityQueue();
+$queue_for_min = new SplPriorityQueue();
 
-//	$target_positions = [];
-//	foreach ($targets as $target) {
-//		$target_positions[] = $value_positions[$target];
-//	}
+foreach ($value_indexes as $value => $index) {
+	$queue_for_max->insert([$value, $index], $index);
+	$queue_for_min->insert([$value, $index], -$index);
 
-	$queue = new SplPriorityQueue();
-	foreach ($targets as $target) {
-		$queue->insert($value_positions[$target]);
+	if($value < $k) { // 連続したk個の値を取得するまで待機
+		continue;
 	}
-	array_shift($target_positions);
-	$target_positions[] = $value_positions[$i + $k];
 
-	// ik - ilの最小値
-	$min = min($target_positions); // TODO この部分がボトルネック
-	$max = max($target_positions);
-	$ans = min($ans, $max - $min);
+	while (true) {
+		$value_indexes_maxes = $queue_for_max->top();
+		$value_max = $value_indexes_maxes[0];
+		$index_max = $value_indexes_maxes[1];
+		if ($value_max <= $value - $k) {
+			$queue_for_max->next();
+		} else {
+			$max = $index_max;
+			break;
+		}
+	}
+
+	while (true) {
+		$value_indexes_mines = $queue_for_min->top();
+		$value_min = $value_indexes_mines[0];
+		$index_min = $value_indexes_mines[1];
+		if ($value_min <= $value - $k) {
+			$queue_for_min->next();
+		} else {
+			$min = $index_min;
+			break;
+		}
+	}
+
+	$ans = min($max - $min, $ans);
 }
 
 echo $ans . PHP_EOL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
