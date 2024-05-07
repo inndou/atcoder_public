@@ -5,18 +5,18 @@
 $p = trim(fgets(STDIN));
 $ps = explode(' ', $p);
 
-$value_indexes = [];
+$key_values = [];
 foreach ($ps as $value => $p) {
-	$value_indexes[$p] = $value + 1;
+	$key_values[$p] = $value + 1;
 }
 
-ksort($value_indexes);
+ksort($key_values);
 
 $ans = PHP_INT_MAX;
 $queue_for_max = new SplPriorityQueue();
 $queue_for_min = new SplPriorityQueue();
 
-foreach ($value_indexes as $value => $index) {
+foreach ($key_values as $value => $index) {
 	$queue_for_max->insert([$value, $index], $index);
 	$queue_for_min->insert([$value, $index], -$index);
 
