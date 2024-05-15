@@ -17,9 +17,12 @@ foreach ($abx as $key => $abx_values) {
 	$maps[$key + 2][] = [$key + 1, $a];
 	$maps[$x][] = [$key + 1 , $b];
 }
-//ksort($maps);
 
-function hoge($stage, $second, $maps) {
+
+$memo = [];
+
+function hoge($stage, $second) { // TODO 配列のコピーが原因 かといってメモカだとループの部分を省略できない(メモ化しても繰り返す)
+	global $memo, $maps;
 	// 再起完了条件
 	if($stage === 1) {
 		return $second;
