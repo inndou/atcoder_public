@@ -1,4 +1,5 @@
-.idea/
+# TODO 設定の違いを見るために一旦コメントアウト
+# .idea/
 test/
 
 contest.acc.json
