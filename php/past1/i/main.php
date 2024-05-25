@@ -14,12 +14,16 @@ while ([$s, $c] = fscanf(STDIN, "%s %d")) {
 
 //$sのパターンをキーとする状態の保存(min c
 
-$memos = []; // TODO メモ化できない？
+$memos = [];
 $min = PHP_INT_MAX;
 function purchase($i, $b, $cost) {
 	global $n, $m, $maps, $memos, $min;
 
 	// 再帰完了条件
+	if(isset($memos[$i][$b]) === true) {
+		$min = min($min, $memos[$i][$b]);
+		return;
+	}
 	if($b === pow(2, $n) - 1) {
 		$min = min($min, $cost);
 		return;
@@ -32,9 +36,11 @@ function purchase($i, $b, $cost) {
 	$cost_cur = $maps[$i][1];
 
 	// 加える
+	$memos[$i + 1][$b] = $cost + $cost_cur;
 	purchase($i + 1, $b | $b_cur, $cost + $cost_cur);
 
 	// 加えない
+	$memos[$i][$b] = $cost;
 	purchase($i + 1, $b, $cost);
 }
 
@@ -44,5 +50,4 @@ if($min === PHP_INT_MAX) {
 } else {
 	echo $min . PHP_EOL;
 }
-
 
