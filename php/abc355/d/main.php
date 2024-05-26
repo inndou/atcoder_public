@@ -14,7 +14,7 @@ foreach ($lns as $key => $ln_values) {
 }
 
 $exists = [];
-$max = 1000;
+$max = 500000;
 $ans = 0;
 for($i = 0; $i < $max; $i++) {
 	// 開始
