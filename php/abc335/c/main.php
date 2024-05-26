@@ -6,32 +6,41 @@ $queue = [];
 for ($i = 1; $i <= $n; $i++) {
 	$queue[] = [$i, 0];
 }
+rsort($queue); // 末尾が頭とする
 
+$head_index = count($queue) - 1;
+$body_length = count($queue);
 while ($stdin = fscanf(STDIN, "%d %s")) {
 	[$flag, $order] = $stdin;
 	if($flag === 1) {
-		$heads = $queue[0];
+		$head_key = array_key_last($queue);
+		$heads = $queue[$head_key];
 		switch ($order) {
 			case 'R':
-				array_unshift($queue, [$heads[0] + 1, $heads[1]]);
+				$queue[] = [$heads[0] + 1, $heads[1]];
 				break;
 			case 'L':
-				array_unshift($queue, [$heads[0] - 1, $heads[1]]);
+				$queue[] = [$heads[0] - 1, $heads[1]];
 				break;
 			case'U':
-				array_unshift($queue, [$heads[0], $heads[1] + 1]);
+				$queue[] = [$heads[0], $heads[1] + 1];
 				break;
 			case 'D':
-				array_unshift($queue, [$heads[0], $heads[1] - 1]);
+				$queue[] = [$heads[0], $heads[1] - 1];
 				break;
 		}
-		array_pop($queue);
-		$queue = array_values($queue);
+		$tail_key = array_key_first($queue);
+		$head_index++;
 	} else {
-		echo "{$queue[$order - 1][0]} {$queue[$order - 1][1]}" . PHP_EOL;
+		$hoge = $head_index - ($order - 1);
+		echo "{$queue[$hoge][0]} {$queue[$hoge][1]}" . PHP_EOL;
 	}
 }
 
+
+// TODO array_key_last
+// TOD end と key
+// TODO unsetが遅い原因
 
 
 
