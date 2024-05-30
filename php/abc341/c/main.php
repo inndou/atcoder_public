@@ -1,52 +1,177 @@
 <?php
 
-
 [$h, $w, $n] = fscanf(STDIN, "%d %d %d");
 $ts = str_split(trim(fgets(STDIN)));
-
 $maps = [];
 while ($stdin = trim(fgets(STDIN))) {
 	$maps[] = str_split($stdin);
 }
 
-$ans = 0;
-for($i = 0; $i < $h; $i++) {
-	for ($j = 0; $j < $w; $j++) {
-		$y = $i;
-		$x = $j;
 
-		// スタート
-		if($maps[$y][$x] === '#') {
-			break;
-		}
 
-		// 移動先
-		$is_success = true;
-		foreach ($ts as $t) {
-			if($t === 'U') {
-				$y--;
-			} else if($t === 'D') {
-				$y++;
-			} else if($t === 'L') {
-				$x--;
-			} else if($t === 'R') {
-				$x++;
-			}
 
-			// 画面確認
-			if($maps[$y][$x] === '#') {
-				$is_success = false;
-				break;
-			}
-		}
+//$arrays = [
+//	'x' => ['U' => 0, 'D' => 0, 'L' => -1, 'R' => 1],
+//	'y' => ['U' => -1, 'D' => 1, 'L' => 0, 'R' => 0],
+//];
+//
+//$ans = 0;
+//for($i = 0; $i < $h; $i++) {
+//	for ($j = 0; $j < $w; $j++) {
+//		$y = $i;
+//		$x = $j;
+//
+//		// スタート
+//		if($maps[$y][$x] === '#') {
+//			continue;
+//		}
+//
+//		// 移動先
+//		$is_success = true;
+//		foreach ($ts as $t) {
+//			$y += $arrays['y'][$t];
+//			$x += $arrays['x'][$t];
+////			if($t === 'U') {
+////				$y--;
+////			} else if($t === 'D') {
+////				$y++;
+////			} else if($t === 'L') {
+////				$x--;
+////			} else if($t === 'R') {
+////				$x++;
+////			}
+//
+//			// 画面確認
+//			if($maps[$y][$x] === '#') {
+//				$is_success = false;
+//				break 1;
+//			}
+//		}
+//
+//		if($is_success === true) {
+//			$ans++;
+//		}
+//	}
+//}
+//
+//echo $ans . PHP_EOL;
 
-		if($is_success === true) {
-			$ans++;
-		}
-	}
-}
 
-echo $ans . PHP_EOL;
+
+
+
+//[$h, $w, $n] = iint(3);
+//[$ts] = istr();
+[$h, $w, $n] = fscanf(STDIN, "%d %d %d");
+$ts = str_split(trim(fgets(STDIN)));
+//$maps = [];
+//while ($stdin = trim(fgets(STDIN))) {
+//	$maps[] = str_split($stdin);
+//}
+
+//// 陸だけ抽出
+//for ($i = 0; $i < $h; ++$i) {
+//	[$x] = explode(' ', trim(fgets(STDIN)));
+//	for ($j = 0; $j < $w; ++$j) {
+//		$p = $i * $w + $j;
+//		$s[$p] = $x[$j] == "." ? true : false;
+//		if ($x[$j] == ".") $riku[] = $p;
+//	}
+//}
+//
+//// 移動方向を横方向の移動に限定
+//$move = [];
+//for ($k = 0; $k < $n; ++$k) {
+//	if ($ts[$k] == "L") $move[] = -1;
+//	else if ($ts[$k] == "R") $move[] = 1;
+//	else if ($ts[$k] == "U") $move[] = -$w;
+//	else $move[] = $w;
+//}
+//
+//// 陸からのスタート・移動で、移動先が陸であるかを確認
+//$ans = 0;
+//foreach ($riku as $p) {
+//	$ok = true;
+//	foreach ($move as $m) {
+//		$p += $m;
+//		if (!$s[$p]) {
+//			$ok = false;
+//			break;
+//		}
+//	}
+//	if ($ok) ++$ans;
+//}
+//echo $ans;
+//
+//
+//
+//
+//
+//$maps = [];
+//while ($stdin = trim(fgets(STDIN))) {
+//	$maps[] = str_split($stdin);
+//}
+
+
+
+
+
+//// 一行のマップ
+//$maps = [];
+//for ($i = 0; $i < $h; $i++) {
+//	[$S] = istr();
+//	$maps = array_merge($maps, str_split($S));
+//}
+//
+//
+//
+//$S = 0;
+//$D = [];
+//for ($i = 0; $i < $n; $i++) {
+//	if ($ts[$i] === "U") {
+//		$S -= $w;
+//	} elseif ($ts[$i] === "D") {
+//		$S += $w;
+//	} elseif ($ts[$i] === "L") {
+//		$S--;
+//	} else {
+//		$S++;
+//	}
+//	$D[$S] = true;
+//}
+//$ANS = 0;
+//foreach ($maps as $ST => $V) {
+//	if ($V === "#") {
+//		continue;
+//	}
+//	foreach ($D as $move => $true) {
+//		if ($maps[$ST + $move] === "#") {
+//			continue 2;
+//		}
+//	}
+//	$ANS++;
+//
+//}
+//echo $ANS;
+//
+//
+//
+//
+//
+//function istr($N = 1)
+//{
+//	return fscanf(STDIN, str_repeat("%s", $N));
+//}
+
+
+
+
+
+
+
+
+
+
 
 
 
