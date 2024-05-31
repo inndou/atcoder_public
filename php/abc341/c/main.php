@@ -3,12 +3,47 @@
 [$h, $w, $n] = fscanf(STDIN, "%d %d %d");
 $ts = str_split(trim(fgets(STDIN)));
 $maps = [];
+$count = 0;
 while ($stdin = trim(fgets(STDIN))) {
-	$maps[] = str_split($stdin);
+	$map_tmps = str_split($stdin);
+	foreach($map_tmps as $map_tmp) {
+		if($map_tmp === '.') {
+			$maps[$count] = true;
+		}
+		$count++;
+	}
 }
 
+$progresses = [];
+foreach ($ts as $t) {
+	if($t === 'U') {
+		$progresses[] = -$w;
+	} else if($t === 'D') {
+		$progresses[] = $w;
+	} else if($t === 'L') {
+		$progresses[] = -1;
+	} else if($t === 'R') {
+		$progresses[] = 1;
+	}
+}
 
+$ans = 0;
+foreach ($maps as $key => $map_value) {
+	$is_success = true;
+	$step = $key;
+	foreach ($progresses as $progress) {
+		$step += $progress;
+		if(isset($maps[$step]) === false) {
+			$is_success = false;
+			break;
+		}
+	}
+	if($is_success === true) {
+		$ans++;
+	}
+}
 
+echo $ans . PHP_EOL;
 
 //$arrays = [
 //	'x' => ['U' => 0, 'D' => 0, 'L' => -1, 'R' => 1],
