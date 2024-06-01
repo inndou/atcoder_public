@@ -1,14 +1,53 @@
 <?php
-/**
- * Created by IntelliJ IDEA.
- * User: Takashi
- * Date: 2024/05/2024/05/16
- * Time: 02:47
- */
 
 [$n, $l] = fscanf(STDIN, "%d %d");
 $xs = explode(' ', trim(fgets(STDIN)));
+$x_dists = [];
+foreach($xs as $x) {
+	$x_dists[$x] = true;
+}
 $ts = explode(' ', trim(fgets(STDIN)));
+
+
+$dists = [];
+$dists[-4] = 0;
+$dists[-3] = 0;
+$dists[-2] = 0;
+$dists[-1] = 0;
+$dists[0] = 0;
+for($i = 0; $i < $l; $i++) {
+	$dists[$i] = min(
+		$dists[$i - 1] + (int)$ts[0],
+		$dists[$i - 2] + (int)$ts[0] + (int)$ts[1],
+		$dists[$i - 4] + (int)$ts[0] + (int)$ts[1] * 3
+	);
+
+	// ハードルがあった場合
+	if(isset($x_dists[$i + 1]) === true)  {
+		$dists[$i] += (int)$ts[2];
+	}
+}
+
+// ゴール前でジャンプしている場合
+$dists[$l - 1] = min(
+	$dists[$l - 1],
+	$dists[$l - 2] + intdiv((int)$ts[0], 2) + intdiv((int)$ts[1], 2), // 1つまえ
+	$dists[$l - 3] + intdiv((int)$ts[0], 2) + (int)$ts[1] + intdiv((int)$ts[1], 2), // 2つまえ
+	$dists[$l - 4] + intdiv((int)$ts[0], 2) + (int)$ts[1] * 2 + intdiv((int)$ts[1], 2), // 3つまえ
+);
+
+echo $dists[$l - 1] . PHP_EOL;
+
+
+
+
+
+
+
+
+
+
+
 
 $hurdles = array_fill(1, $l + 1, false);
 foreach ($xs as $x) {
