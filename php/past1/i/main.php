@@ -17,7 +17,7 @@ while ([$s, $c] = fscanf(STDIN, "%s %d")) {
 $memos = [];
 $min = PHP_INT_MAX;
 function purchase($i, $b, $cost) {
-	global $n, $m, $maps, $memos, $min;
+	global $n, $m, $uvc, $memos, $min;
 
 	// 再帰完了条件
 	if(isset($memos[$i][$b]) === true) {
@@ -32,8 +32,8 @@ function purchase($i, $b, $cost) {
 		return;
 	}
 
-	$b_cur = $maps[$i][0];
-	$cost_cur = $maps[$i][1];
+	$b_cur = $uvc[$i][0];
+	$cost_cur = $uvc[$i][1];
 
 	// 加える
 	$memos[$i + 1][$b] = $cost + $cost_cur;

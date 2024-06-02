@@ -22,7 +22,7 @@ foreach ($abx as $key => $abx_values) {
 $memo = [];
 
 function hoge($stage, $second) { // TODO 配列のコピーが原因 かといってメモカだとループの部分を省略できない(メモ化しても繰り返す)
-	global $memo, $maps;
+	global $memo, $uvc;
 	// 再起完了条件
 	if($stage === 1) {
 		return $second;
@@ -30,11 +30,11 @@ function hoge($stage, $second) { // TODO 配列のコピーが原因 かとい�
 
 	$min = PHP_INT_MAX;
 
-	foreach ($maps[$stage] as $key => $stage_second_prevs) {
+	foreach ($uvc[$stage] as $key => $stage_second_prevs) {
 		$stage_prev = $stage_second_prevs[0];
 		$second_prev = $stage_second_prevs[1];
-		unset($maps[$stage][$key]);
-		$second_tmp = min(hoge($stage_prev, $second_prev, $maps) + $second, $min);
+		unset($uvc[$stage][$key]);
+		$second_tmp = min(hoge($stage_prev, $second_prev, $uvc) + $second, $min);
 		$min = min($second_tmp, $min);
 	}
 

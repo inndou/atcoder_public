@@ -16,13 +16,10 @@ foreach ($maps as $key => $map_values) {
 
 	foreach($key_weight_values[$key - 1] as $weight_prev => $value_prev) {
 		if($weight_prev + $weight_cur <= $w) {
-			if(isset($key_weight_values[$key][$weight_prev + $weight_cur]) === true) {
-				$key_weight_values[$key][$weight_prev + $weight_cur]
-					= max($key_weight_values[$key][$weight_cur + $weight_prev], $value_prev + $value_cur);
-			} else {
-				$key_weight_values[$key][$weight_prev + $weight_cur]
-					= $value_prev + $value_cur;
-			}
+			$key_weight_values[$key][$weight_prev + $weight_cur]
+				= isset($key_weight_values[$key][$weight_cur + $weight_prev])
+				? max($key_weight_values[$key][$weight_cur + $weight_prev], $value_prev + $value_cur)
+				: $value_prev + $value_cur;
 		}
 
 		if(isset($key_weight_values[$key][$weight_prev]) === true) {
