@@ -17,7 +17,7 @@ for($i = 0; $i < 3; $i++) {
 $takahashi_score = 0;
 $aoki_score = 0;
 function hoge ($i, $j, $user) {
-	global $maps;
+	global $uvc;
 	global $colors;
 	global $takahashi_score;
 	global $aoki_score;
@@ -29,11 +29,11 @@ function hoge ($i, $j, $user) {
 		for ($l = 0; $l < 3; $l++) {
 			if ($user === 'Takahashi') {
 				$colors[$k][$l] = 'red';
-				$takahashi_score += $maps[$k][$l];
+				$takahashi_score += $uvc[$k][$l];
 				hoge($k, $l, 'Aoki');
 			} else {
 				$colors[$k][$l] = 'blue';
-				$aoki_score += $maps[$k][$l];
+				$aoki_score += $uvc[$k][$l];
 				hoge($k, $l, 'Takahashi');
 			}
 		}
