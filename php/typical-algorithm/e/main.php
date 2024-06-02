@@ -14,12 +14,7 @@ foreach ($uvc as $key => $uvc_values) {
 
 
 // 距離を最大値で埋める
-$dists = [];
-for($x = 0; $x < $n; $x++) {
-	for ($y = 0; $y < $n; $y++) {
-		$dists[$x][$y] = PHP_INT_MAX;
-	}
-}
+$dists = array_fill(0, $n, array_fill(0, $n, PHP_INT_MAX));
 
 // グラフの辺を書き込み
 foreach ($graphs as $from => $to_costs) {
