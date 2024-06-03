@@ -49,14 +49,36 @@ while ($mark_count < $n) {
 
 	// マーク
 	foreach ($graphs[$to] as $to_to => $to_cost) {
-		// 繋がる頂点がマーク済み
-		if ($marks[$to_to] === true) {
-			continue;
-		}
-
 		// 未マーク
 		$queue->insert([$to_to, $to_cost], -$to_cost);
 	}
 }
 
 echo $ans . PHP_EOL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
