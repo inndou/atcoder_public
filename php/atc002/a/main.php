@@ -25,8 +25,8 @@ echo 'No' . PHP_EOL;
 function recurse($y_prev, $x_prev) {
 	global $w, $h, $dir_ys, $dir_xs, $marks, $maps;
 
+	$marks[$y_prev][$x_prev] = true;
 	// 再帰完了条件
-	// TODO
 
 	for($i = 0; $i < 4; $i++) {
 		$y_cur = $y_prev + $dir_ys[$i];
@@ -54,7 +54,6 @@ function recurse($y_prev, $x_prev) {
 		}
 
 		// 未探索
-		$marks[$y_cur][$x_cur] = true;
 		recurse($y_cur, $x_cur);
 	}
 }

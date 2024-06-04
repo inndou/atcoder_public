@@ -30,11 +30,11 @@ function hoge ($i, $j, $user) {
 			if ($user === 'Takahashi') {
 				$colors[$k][$l] = 'red';
 				$takahashi_score += $uvc[$k][$l];
-				hoge($k, $l, 'Aoki');
+				recurse($k, $l, 'Aoki');
 			} else {
 				$colors[$k][$l] = 'blue';
 				$aoki_score += $uvc[$k][$l];
-				hoge($k, $l, 'Takahashi');
+				recurse($k, $l, 'Takahashi');
 			}
 		}
 	}
@@ -42,6 +42,6 @@ function hoge ($i, $j, $user) {
 
 for($i = 0; $i < 3; $i++) {
 	for($j = 0; $j < 3; $j++) {
-		hoge($i, $j, 'Takahashi');
+		recurse($i, $j, 'Takahashi');
 	}
 }

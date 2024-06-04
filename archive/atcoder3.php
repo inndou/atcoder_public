@@ -39,13 +39,13 @@ function hoge($maps, $str, $cost, $t) {
 	$min_maps = array_shift($maps);
 	foreach ($min_maps as $min_map_values) {
 		// 追加
-		hoge($maps, $str . $min_map_values, $cost + 1, $t);
+		recurse($maps, $str . $min_map_values, $cost + 1, $t);
 		// 未追加
-		hoge($maps, $str, $cost, $t);
+		recurse($maps, $str, $cost, $t);
 	}
 }
 
-hoge($maps, '', 0, $t);
+recurse($maps, '', 0, $t);
 
 if(PHP_INT_MAX === $cost_min) {
 	echo -1 . PHP_EOL;
