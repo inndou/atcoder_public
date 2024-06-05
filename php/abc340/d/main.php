@@ -34,11 +34,11 @@ function hoge($stage, $second) { // TODO 配列のコピーが原因 かとい�
 		$stage_prev = $stage_second_prevs[0];
 		$second_prev = $stage_second_prevs[1];
 		unset($uvc[$stage][$key]);
-		$second_tmp = min(hoge($stage_prev, $second_prev, $uvc) + $second, $min);
+		$second_tmp = min(recurse($stage_prev, $second_prev, $uvc) + $second, $min);
 		$min = min($second_tmp, $min);
 	}
 
 	return $min;
 }
 
-echo hoge($n, 0, $maps) . PHP_EOL;
+echo recurse($n, 0, $maps) . PHP_EOL;
