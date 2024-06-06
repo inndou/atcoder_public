@@ -1,53 +1,41 @@
 <?php
 
 [$n, $m] = fscanf(STDIN, "%d %d");
+
 $scs = [];
-$maps = [];
-while ([$s, $c] = fscanf(STDIN, "%s %d")) {
-	$scs[] = [$s, $c];
-	// ビット演算子
-	$binary = str_replace(['Y', 'N'], ['1', '0'], $s);
-	$decimal = bindec($binary);
-	$maps[] = [$decimal, $c];
+while ([$s_bin, $c] = fscanf(STDIN, '%s %d')){
+	$s_bin = bindec(str_replace(['Y', 'N'], ['1', '0'],$s_bin));
+	$scs[] = [$s_bin, $c];
 }
 
+$n_bit = 1 << $n;
 
-//$sのパターンをキーとする状態の保存(min c
+$costs = array_fill(0, $m + 1, array_fill(0, $n_bit, PHP_INT_MAX)); // 1減らす
+$costs[0][0] = 0;
 
-$memos = [];
-$min = PHP_INT_MAX;
-function purchase($i, $b, $cost) {
-	global $n, $m, $uvc, $memos, $min;
+for($i = 1; $i <= $m; $i++){
+	for($j = 0; $j < $n_bit; $j++){ // 今回 // TODO 1減らす
+		$s_bin_plus = $scs[$i - 1][0];
+		$c_plus = $scs[$i - 1][1];
 
-	// 再帰完了条件
-	if(isset($memos[$i][$b]) === true) {
-		$min = min($min, $memos[$i][$b]);
-		return;
+		// 追加あり
+		$costs[$i][$j | $s_bin_plus] = min(
+			$costs[$i][$j | $s_bin_plus],
+			$costs[$i - 1][$j] + $c_plus
+		);
+
+		// 追加なし
+		$costs[$i][$j] = min($costs[$i][$j], $costs[$i - 1][$j]);
 	}
-	if($b === pow(2, $n) - 1) {
-		$min = min($min, $cost);
-		return;
-	}
-	if($i === $m) {
-		return;
-	}
-
-	$b_cur = $uvc[$i][0];
-	$cost_cur = $uvc[$i][1];
-
-	// 加える
-	$memos[$i + 1][$b] = $cost + $cost_cur;
-	purchase($i + 1, $b | $b_cur, $cost + $cost_cur);
-
-	// 加えない
-	$memos[$i][$b] = $cost;
-	purchase($i + 1, $b, $cost);
 }
 
-purchase(0, 0, 0);
-if($min === PHP_INT_MAX) {
-	echo -1 . PHP_EOL;
-} else {
-	echo $min . PHP_EOL;
+if( $costs[$m][$n_bit - 1] === PHP_INT_MAX) {
+	echo '-1' . PHP_EOL;
+	exit;
 }
+echo $costs[$m][$n_bit - 1] . PHP_EOL;
+
+
+
+
 
