@@ -10,14 +10,14 @@ ksort($abs);
 $ans = 0;
 $queue = new SplPriorityQueue();
 for($i = 1; $i <= $n; $i++) {
-    if (isset($abs[$i]) === true) {
-        foreach($abs[$i] as $b) {
-            $queue->insert($b, $b);
+    $start = $i;
+    if (isset($abs[$start]) === true) {
+        foreach($abs[$start] as $point) {
+            $queue->insert($point, $point);
         }
     }
 
-    $point = $queue->extract();
-    $ans += $point;
+    $ans += $queue->extract();
     echo $ans . PHP_EOL;
 }
 

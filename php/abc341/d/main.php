@@ -17,10 +17,10 @@ while ($ok - $ng > 1) {
 }
 
 function pass($mid) { // midは値, $kは回数
-	global $b, $m, $k;
-	$n_sum = intdiv($mid, $b);
+	global $point_tmp, $m, $k;
+	$n_sum = intdiv($mid, $point_tmp);
 	$m_sum = intdiv($mid, $m);
-	$n_m_sum = intdiv($mid, gmp_intval(gmp_lcm($b, $m)));
+	$n_m_sum = intdiv($mid, gmp_intval(gmp_lcm($point_tmp, $m)));
 
 	if($n_sum + $m_sum - 2 * $n_m_sum >= $k) {
 		return true;
