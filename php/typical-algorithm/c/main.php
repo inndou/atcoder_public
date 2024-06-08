@@ -2,24 +2,41 @@
 
 
 [$n] = fscanf(STDIN, "%d");
-$maps = [];
+$as = [];
 while ($stdin = trim(fgets(STDIN))) {
-	$maps[] = explode(' ', $stdin);
+	$as[] = explode(' ', $stdin);
 }
 
-$memos = array_fill(0, $n, array_fill(0, 1 << $n, PHP_INT_MAX));
-for($i = 0; $i < $n; $i++) {
-	for($j = 0; $j < $n; $j++) {
-		foreach($memos[$i] as $pos_prev => $memo_values) {
-			$pos_cur = $pos_prev | (1 << $j);
+$n_all = 1 << $n;
 
-			if(isset($memos[$i - 1]) === false) {
-				$memos[$i][$pos_cur] = $maps[$i][$j];
-			} else {
-				$memos[$i][$pos_cur] = min($memos[$i][$pos_prev], $memos[$i - 1][$pos_prev] + $maps[$i][$j]);
+// グループが重複しているか
+function hasDuplicate($i_bit, $i) {
+	if (($i_bit & (1 << $i)) > 0) {
+		return true;
+	}
+	return false;
+}
+
+$costs = array_fill(0, $n_all, array_fill(0, $n, PHP_INT_MAX));
+$costs[0][0] = 0;
+
+for($i_bit = 0; $i_bit < $n_all; $i_bit++) { // 前回の合計のbitmask
+	// 0から開始
+	for($j = 0; $j < $n; $j++) { // 探索元
+		for($k = 0; $k < $n; $k++) { // 探索先
+			// 探索済み 又は 同じ都市
+			if(hasDuplicate($i_bit, $k) || $k === $j) {
+				continue;
 			}
+
+			// 追加
+			$costs[$i_bit | 1 << $k][$k] = min(
+				$costs[$i_bit | 1 << $k][$k],
+				$costs[$i_bit][$j] + $as[$j][$k]
+			);
 		}
 	}
 }
 
-$hoge = '';
+// 0に戻ってきた値
+echo $costs[$n_all - 1][0] . PHP_EOL;

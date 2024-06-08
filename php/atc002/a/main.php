@@ -23,7 +23,7 @@ recurse($y_start, $x_start);
 echo 'No' . PHP_EOL;
 
 function recurse($y_prev, $x_prev) {
-	global $w, $h, $dir_ys, $dir_xs, $marks, $maps;
+	global $w, $h, $dir_ys, $dir_xs, $marks, $as;
 
 	$marks[$y_prev][$x_prev] = true;
 	// 再帰完了条件
@@ -38,7 +38,7 @@ function recurse($y_prev, $x_prev) {
 		}
 
 		// 塀
-		if($maps[$y_cur][$x_cur] === '#') {
+		if($as[$y_cur][$x_cur] === '#') {
 			continue;
 		}
 
@@ -48,7 +48,7 @@ function recurse($y_prev, $x_prev) {
 		}
 
 		// ゴール
-		if($maps[$y_cur][$x_cur] === 'g') {
+		if($as[$y_cur][$x_cur] === 'g') {
 			echo 'Yes' . PHP_EOL;
 			exit;
 		}
