@@ -21,7 +21,6 @@ while ($stdin = trim(fgets(STDIN))) {
 		}
 		echo $ans_tmp . PHP_EOL;
 		$ans = substr_replace($ans, '', 0, $queries[1]);
-		$hoge= '';
 	}
 }
 
