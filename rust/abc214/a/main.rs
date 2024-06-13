@@ -1,10 +1,7 @@
-use proconio::input;
+// extern crate proconio;
+// use proconio::input;
+use regex::Regex;
 
 fn main() {
-    input! {
-       n : usize,
-    };
-
-    println!("{}", n);
+    println!("{}", "te");
 }
-

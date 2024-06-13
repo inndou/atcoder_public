@@ -7,3 +7,10 @@ edition = "2021"
 
 [dependencies]
 proconio = "0.4.5"
+regex = "1.10.5"
+
+[[bin]]
+name = "hoge"
+path = "main.rs"
+
+
