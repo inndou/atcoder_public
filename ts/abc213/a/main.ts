@@ -1,4 +1,3 @@
-
 const input = require("fs").readFileSync("/dev/stdin", "utf8");
 const args = input.split(' ');
 const a = parseInt(args[0]);

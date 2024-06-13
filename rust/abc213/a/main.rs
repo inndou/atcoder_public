@@ -1,12 +1,12 @@
 
 fn main() {
     proconio::input! {
-        a: usize,
+        a: usize, // TODO 型
         b: usize,
     };
-    for c in 0..256 {
-        if a ^ c == b {
-            println!("{}", c);
+    for c in 0..256 { // TODO for文
+        if a ^ c == b { // TODO if文
+            println!("{}", c); // TODO
             return;
         }
     }
