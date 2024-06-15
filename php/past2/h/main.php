@@ -1,5 +1,7 @@
 <?php
 
+
+// TODO $y:$xで解いている。あり
 [$n, $m] = fscanf(STDIN, "%d %d");
 $maps = [];
 while ($a = trim(fgets(STDIN))) {
