@@ -9,27 +9,27 @@ sort($as, SORT_NUMERIC);
 sort($bs, SORT_NUMERIC);
 sort($cs, SORT_NUMERIC);
 
-// b より小さい最大の a と、b より大きい最小の c の位置を管理
-// 数列はソート済みであるので、これらの値は単調に増加する
-$index_a = 0;
-$index_c = 0;
+// 清書
+
+$a_end = 0;
+$c_start = 0;
 $ans = 0;
 
-for ($i = 0; $i < $n; $i++) {
-	while ($index_a < $n && $as[$index_a] < $bs[$i]) {
-		$index_a++;
+for ($i = 0; $i < $n; $i++) { // b毎のループ
+	// $a_endの調査
+	while ($a_end < $n && $as[$a_end] < $bs[$i]) {
+		$a_end++;
 	}
-	while ($index_c < $n && $cs[$index_c] <= $bs[$i]) {
-		$index_c++;
+	// $c_startの調査
+	while ($c_start < $n && $cs[$c_start] <= $bs[$i]) {
+		$c_start++;
 	}
-	// a の取りうる範囲: [0, index_a)
-	$range_a = $index_a;
-	// c の取りうる範囲: [index_c, n)
-	$range_c = $n - $index_c;
-	$ans += $range_a * $range_c;
+	$a_range = $a_end;
+	$c_range = $n - $c_start;
+	$ans += $a_range * $c_range;
 }
 
-echo $ans . "\n";
+echo $ans . PHP_EOL;
 
 
 
