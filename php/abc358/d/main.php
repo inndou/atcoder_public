@@ -20,7 +20,7 @@ sort($bs, SORT_NUMERIC);
 
 $ans = 0;
 foreach($bs as $b) {
-	cf. 数が少ないものから取り出す
+//	cf. 数が少ないものから取り出す
 	$price = 0;
 	while ($queue->isEmpty() === false) {
 		$price_tmp = -$queue->extract();
