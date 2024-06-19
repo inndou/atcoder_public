@@ -9,32 +9,32 @@ while ($stdin = trim(fgets(STDIN))) {
 	$r = array_pop($stdins);
 	$as = array_values($stdins);
 
-	$a = '';
-	for($i = 1; $i <= $n; $i++) {
-		if(in_array($i, $as) === true) {
-			$a .= '1';
+	$a_bit = '';
+	for($i_bit = 1; $i_bit <= $n; $i_bit++) {
+		if(in_array($i_bit, $as) === true) {
+			$a_bit .= '1';
 		} else {
-			$a .= '0';
+			$a_bit .= '0';
 		}
 	}
 
 	$cars[] = [
 		'c' => $c,
 		'as' => $as,
-		'a' => bindec($a),
+		'a' => bindec($a_bit),
 		'r' => $r
 	];
 }
 
-$key_max = 1 << $n;
+$key_bit_max = 1 << $n;
 
 $ans = 0;
-for($i = 0; $i < $key_max; $i++){ // 正解のキーの全パターンのループ
+for($i_bit = 0; $i_bit < $key_bit_max; $i_bit++){ // 正解のキーの全パターンのループ
 	for($j = 0; $j < $m; $j++) { // 試行回数のループ
-		$a = $cars[$j]['a'];
+		$a_bit = $cars[$j]['a'];
 		$r = $cars[$j]['r'];
 
-		if(substr_count(decbin($i & $a), '1') >= $k) { // 正解が必要数あり // TODO この部分が$kの数を表していない
+		if(substr_count(decbin($i_bit & $a_bit), '1') >= $k) { // 正解が必要数あり
 			if($r !== 'o') {
 				continue 2;
 			}
