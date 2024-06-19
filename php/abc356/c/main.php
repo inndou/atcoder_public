@@ -34,8 +34,8 @@ for($i = 0; $i < $key_max; $i++){ // 正解のキーの全パターンのルー�
 		$a = $cars[$j]['a'];
 		$r = $cars[$j]['r'];
 
-		if(($i & $a) >= $k) { // 正解が必要数あり
-			if($r ==! 'o') {
+		if(substr_count(decbin($i & $a), '1') >= $k) { // 正解が必要数あり // TODO この部分が$kの数を表していない
+			if($r !== 'o') {
 				continue 2;
 			}
 		} else {
