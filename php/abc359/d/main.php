@@ -31,8 +31,13 @@ foreach($round_halves as $round_half) {
 }
 
 for($i = 0; $i < $n; $i++) {
-	$parts = substr(9)
-
+	$part = substr($s, $i, $k);
+	foreach($rounds as $round) {
+		if($part === $round) {
+			echo 'YES' . PHP_EOL;
+			exit;
+		}
+	}
 }
 $hoge = '';
 
