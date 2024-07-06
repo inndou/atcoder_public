@@ -1,0 +1,41 @@
+<?php
+
+[$n] = fscanf(STDIN, "%d");
+
+$count = 1;
+$maps = [];
+while ($stdin = trim(fgets(STDIN))) {
+	$maps[$stdin][] = $count;
+	$count++;
+}
+
+$pos_pre = 2;
+$visited = [];
+$ans = PHP_INT_MAX;
+function hoge($pos_pre, $count) {
+	global $maps, $visited, $ans;
+	// 完了条件
+	if($pos_pre === 1) {
+		$ans = min($ans, $count);
+		return;
+	}
+	if(isset($visited[$pos_pre])){
+		return;
+	}
+	$visited[$pos_pre] = true;
+	if(!isset($maps[$pos_pre])) {
+		return;
+	}
+
+	foreach ($maps[$pos_pre] as $pos_cur) {
+		hoge($pos_cur, $count + 1);
+	}
+}
+
+hoge($pos_pre, 0);
+
+if($ans === PHP_INT_MAX) {
+	echo -1 . PHP_EOL;
+} else {
+	echo $ans . PHP_EOL;
+}
