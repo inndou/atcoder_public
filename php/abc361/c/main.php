@@ -8,6 +8,7 @@ $as = explode(' ', trim(fgets(STDIN)));
 //	$as[] = explode(' ', $stdin);
 //}
 
+//TODO この実装でもokに見えるので、出来なかった理由をサンプルから調査する
 
 sort($as, SORT_NUMERIC);
 
