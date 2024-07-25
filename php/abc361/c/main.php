@@ -19,7 +19,7 @@ for($i = 1; $i < $n; $i++) {
 
 $count = 0;
 $start = 0;
-$end = $n - 2;
+$end = count($diffs) - 1;
 while($count < $k) {
 	$start_a = $diffs[$start];
 	$end_a = $diffs[$end];
