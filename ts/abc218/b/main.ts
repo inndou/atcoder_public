@@ -1,5 +1,5 @@
 
-const main = () => {
+const mainAbc218b = () => {
 	const n = require("fs").readFileSync("/dev/stdin", "utf8");
 
 	const alps = [...'abcdefghijklmnopqrstuvwxyz']
