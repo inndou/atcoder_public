@@ -1,0 +1,26 @@
+<?php
+
+//[$n] = fscanf(STDIN, "%d");
+[$n, $k] = fscanf(STDIN, "%d %d");
+$rs = array_map('intval', explode(' ', trim(fgets(STDIN))));
+
+
+
+function calc($depth, $str, $max) {
+	global $n, $k, $rs;
+
+	// 再起完了条件
+	if($depth === $n) {
+		if($max % $k === 0) {
+			echo ltrim($str, ' ') . PHP_EOL;
+		}
+		return;
+	}
+
+	$i_max = $rs[$depth];
+	for ($i = 1; $i <= $i_max; $i++) {
+		calc($depth + 1, $str . ' ' . $i, $max + $i);
+	}
+}
+
+calc(0, '', 0);
