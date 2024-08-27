@@ -1,3 +1,8 @@
+
+
+# import pydevd_pycharm
+# pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
+
 import sys
 
 n = input()
@@ -19,10 +24,6 @@ for key, value in enumerate(ccs):
         odd_min = min(odd_min, value)
         odd_number += 1
 
-# import pydevd_pycharm
-# pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
-
-
 single_sell = 0
 even_sell = 0
 odd_sell = 0
@@ -38,22 +39,22 @@ for _ in range(q):
         # 販売する枚数
         if x % 2 == 0:
             if ccs[x - 1] - a - even_sell < 0:
-                break
+                continue
             else:
                 single_sell = single_sell + a
         else:
             if ccs[x - 1] - a - odd_sell < 0:
-                break
+                continue
             else:
                 single_sell = single_sell + a
 
         # 偶数・奇数
         if x % 2 == 0:
             even_min = min(even_min, ccs[x - 1] - a - even_sell)
-            ccs[x - 1] = ccs[x - 1] - a
+            ccs[x - 1] = ccs[x - 1] - a - even_sell
         else:
             odd_min = min(odd_min, ccs[x - 1] - a - odd_sell)
-            ccs[x - 1] = ccs[x - 1] - a
+            ccs[x - 1] = ccs[x - 1] - a - odd_sell
 
     elif queries[0] == '2':
         a = int(queries[1])
