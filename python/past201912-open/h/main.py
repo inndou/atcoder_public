@@ -36,25 +36,17 @@ for _ in range(q):
         x = int(queries[1])
         a = int(queries[2])
 
-        # 販売する枚数
-        if x % 2 == 0:
-            if ccs[x - 1] - a - even_sell < 0:
-                continue
-            else:
-                single_sell = single_sell + a
-        else:
-            if ccs[x - 1] - a - odd_sell < 0:
-                continue
-            else:
-                single_sell = single_sell + a
-
         # 偶数・奇数
         if x % 2 == 0:
-            even_min = min(even_min, ccs[x - 1] - a - even_sell)
-            ccs[x - 1] = ccs[x - 1] - a - even_sell
+            if ccs[x - 1] - a - even_sell >= 0:
+                ccs[x - 1] -= a # この部分でeven_minを引いていたのでerrorになっていた
+                even_min = min(even_min, ccs[x - 1])
+                single_sell += a
         else:
-            odd_min = min(odd_min, ccs[x - 1] - a - odd_sell)
-            ccs[x - 1] = ccs[x - 1] - a - odd_sell
+            if ccs[x - 1] - a - odd_sell >= 0:
+                ccs[x - 1] -= a # この部分でeven_minを引いていたのでerrorになっていた
+                odd_min = min(odd_min, ccs[x - 1])
+                single_sell += a
 
     elif queries[0] == '2':
         a = int(queries[1])
