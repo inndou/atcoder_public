@@ -33,3 +33,4 @@ for($i = $k - 1; $i < $n; $i++) {
 		echo $ans_pre . PHP_EOL;
 	}
 }
+alqfna22
