@@ -1,5 +1,6 @@
-# TODO 設定の違いを見るために一旦コメントアウト
-# .idea/
+.idea/
+node_modules/
+
 test/
 
 contest.acc.json
