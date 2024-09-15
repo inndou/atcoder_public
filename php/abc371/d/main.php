@@ -12,37 +12,57 @@ $ps = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //}
 
 // 度数分布の作成
-$dists = [];
-$dists[0] = 0;
-$i_pre = 0;
-$x_revs = [];
-$p_revs = [];
-foreach($xs as $key => $x) {
-	$x_revs[$x] = true;
-	$p_revs[$x] = $ps[$key];
-}
-for($i = -100; $i <= 100; $i++) {
-	if(isset($x_revs[$i])) {
-		$dists[$i] = $dists[$i_pre] + $p_revs[$i];
-		$i_pre = $i;
-	} else {
-		$dists[$i] = $dists[$i_pre];
-	}
+$p_dists = [];
+$p_dists[0] = 0;
+for($i = 0; $i < $n; $i++) {
+	$p_dists[$i + 1] = $p_dists[$i] + $ps[$i];
 }
 
+$x_trues = [];
+foreach($xs as $x) {
+	$x_trues[$x] = true;
+}
+
+// TODO 空白があるのが特徴
 for($i = 0; $i < $q; $i++) {
 	$lrs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 	[$l, $r] = $lrs;
 	// クエリ
-	if($l == $r) {
-		if(isset($x_revs[$l])) {
-			echo $ps[$l - 1] . PHP_EOL;
+
+	$shift_xs_l_index = binarySearch($xs, $l);
+	$shift_xs_r_index = binarySearch($xs, $r);
+
+	if($shift_xs_r_index === $shift_xs_l_index) {
+		if(isset($x_trues[$l]) === true) {
+			echo $ps[$shift_xs_l_index] . PHP_EOL;
+//			$shift_xs_l_index = $shift_xs_l_index < 0 ? 0 : $shift_xs_l_index;
 		} else {
 			echo 0 . PHP_EOL;
 		}
 	} else {
-		$ans = $dists[$r] - $dists[$l -1];
-		echo $ans . PHP_EOL;
+		if(isset($x_trues[$l]) === true) {
+			$shift_xs_l_index = $shift_xs_l_index < 0 ? 0 : $shift_xs_l_index;
+			echo $p_dists[$shift_xs_r_index + 1] - $p_dists[$shift_xs_l_index] . PHP_EOL;
+		} else {
+			echo $p_dists[$shift_xs_r_index + 1] - $p_dists[$shift_xs_l_index + 1] . PHP_EOL;
+		}
+
 	}
+}
+
+
+function binarySearch($xs, $target): int {
+	$ok = -1;
+	$ng = count($xs);
+	while($ng - $ok > 1) {
+		$mid = intdiv($ok + $ng, 2);
+		if($xs[$mid] <= $target) {
+			$ok = $mid;
+		} else {
+			$ng = $mid;
+		}
+	}
+
+	return $ok;
 }
 

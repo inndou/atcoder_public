@@ -1,0 +1,137 @@
+<?php
+
+/*
+ * 4000点を目指す
+ */
+
+[$n] = fscanf(STDIN, "%d");
+//[$n, $m] = fscanf(STDIN, "%d %d");
+//$as = explode(' ', trim(fgets(STDIN)));
+$xys = [];
+while ($stdin = trim(fgets(STDIN))) {
+	$xys[] = array_map('intval', explode(' ', $stdin));
+}
+
+$visiteds = [0];
+$xy_pres = $xys[0];
+$xy_pre_index = 0;
+$xy_total = count($xys);
+$xy_count = 0;
+$ans_routes = [];
+while (true){
+	[$x1, $y1] = $xy_pres;
+
+	// 初回も共通化するためにここに配置
+	// 記録
+	$ans_routes[$xy_pre_index] = $xy_pres;
+
+	if($xy_count == $xy_total) {
+		break;
+	}
+
+	$dist_min = PHP_INT_MAX;
+	foreach ($xys as $key => $xys_values) {
+		if(in_array($key, $visiteds, true) === true) {
+			continue;
+		}
+		[$x2, $y2] = $xys_values;
+		$dist = pow($x2 - $x1, 2) + pow($y2 - $y1, 2);
+		if($dist <= $dist_min) { // すべてを巡回できるように<=
+			$dist_min = pow($x2 - $x1, 2) + pow($y2 - $y1, 2);
+			$xy_pres = $xys_values;
+			$xy_pre_index = $key;
+		}
+	}
+
+	$ans_routes[$xy_pre_index] = $xy_pres;
+	$visiteds[] = $xy_pre_index;
+	$xy_count++;
+}
+// 最後の1はスコア・出力の段階で追加する
+
+
+[$dist, $score] = calculateScore($ans_routes);
+echo $dist . PHP_EOL;
+echo $score . PHP_EOL;
+//outputAns($ans_routes);
+
+
+
+
+function calculateScore($ans_routes): array {
+	array_push($ans_routes, $ans_routes[0]); // 最後に戻るために追加(indexは考慮しなくてok)
+
+	$dist = 0;
+	$ans_count = 0;
+	foreach ($ans_routes as $ans_route_cur_index => $ans_routes_curs) {
+		if($ans_count == 0) {
+			$ans_route_pres = $ans_routes_curs;
+			$ans_count++;
+			continue;
+		}
+		[$x1, $y1] = $ans_route_pres;
+		[$x2, $y2] = $ans_routes_curs;
+		$dist += sqrt(pow($x2 - $x1, 2) + pow($y2 - $y1, 2));
+		$ans_route_pres = $ans_routes_curs;
+		$ans_count++;
+	}
+
+	$score = pow(10, 6) / $dist * 50;
+
+	return [$dist, $score];
+}
+
+
+
+
+
+
+
+function outputAns($ans_routes): void {
+	foreach ($ans_routes as $ans_route_index => $ans_routes_values) {
+		echo ($ans_route_index + 1) . PHP_EOL;
+	}
+
+	echo '1' . PHP_EOL; // 最後に戻る
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
