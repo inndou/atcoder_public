@@ -8,6 +8,11 @@ $hs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
+$h_maxs = [];
+$h_maxs[0] = 0;
+for($i = 1; $i < $n; $i++) {
+	$h_maxs[$i] = max($h_maxs[$i - 1], $hs[$i]);
+}
 
 $dists = [];
 $dists[0] = 0;
