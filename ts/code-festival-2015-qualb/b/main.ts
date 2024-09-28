@@ -21,6 +21,7 @@ const mainCodeFes2015b = () => {
 			maxValue = value;
 			maxKey = key;
 		}
+
 		sum += value;
 	}
 
