@@ -23,8 +23,8 @@ for($i = 0; $i < $n; $i++) {
 	}
 }
 
-ksort($diff_smalls, SORT_STRING);
-krsort($diff_bigs, SORT_STRING);
+ksort($diff_smalls, SORT_NUMERIC);
+krsort($diff_bigs, SORT_NUMERIC);
 
 $anss = [];
 $s_changed = $s;
