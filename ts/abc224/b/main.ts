@@ -1,4 +1,7 @@
 
+
+const x  = 'a'
+
 const mainAbc224b = () => {
     const n = require("fs").readFileSync("/dev/stdin", "utf8");
     // const n = "3 3\n" +
