@@ -56,7 +56,7 @@ function calculateScore($ans_routes): array {
 
 
 
-function localSearch($xyz): array {
+function localSearch($xys): array {
 	$score_max = PHP_INT_MIN;
 	for ($i = 0; $i < 10000; $i++) {
 		$tmp1 = random_int(0, count($xys));
@@ -84,7 +84,15 @@ function localSearch($xyz): array {
 		);
 
 		[$dist, $score] = calculateScore($test_routes);
-		if ($score > $score_max) {
+		// 焼きなまし法
+		// ループが進むほど温度が下がる
+		$temperature = 30.0 - 28.0 * $i / 10000;
+		// スコアがよくなる場合、1
+		// スコアが悪くなる場合、exp(-スコアの差 / 温度)の確率で受け入れる
+		$probability = exp((min(0, $score_max - $score) / $temperature));
+		if ((random_int(0, getrandmax()) / getrandmax()) > $probability) {
+//		// 局所探索法
+//		if ($score > $score_max) {
 			$xys = $test_routes;
 			$score_max = max($score_max, $score);
 		}
