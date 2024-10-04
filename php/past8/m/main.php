@@ -18,7 +18,7 @@ while ([$a, $b, $c] = fscanf(STDIN, "%d %d %d")) {
 
 // TODO 1~10^5の初期値
 function hoge($node_prev, $node_cur, $value_cur) {
-	global $graphs, $branches, $visiteds;
+	global $graphs, $trees, $visiteds;
 
 	// 再帰完了城家
 	if($value_cur < 0) {
@@ -29,10 +29,10 @@ function hoge($node_prev, $node_cur, $value_cur) {
 		$keys = [$node_prev, $node_cur];
 		sort($keys);
 		$key = implode(":", $keys);
-		if ($branches[$key] === true) {
+		if ($trees[$key] === true) {
 			return;
 		}
-		$branches[$key] = true;
+		$trees[$key] = true;
 	}
 	$visiteds[$node_cur] = $value_cur;
 

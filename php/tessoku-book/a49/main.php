@@ -10,8 +10,21 @@ while ($stdin = trim(fgets(STDIN))) {
 
 $targets = array_fill(0, 20, 0);
 
-$score = 0;
-foreach ($pqrs as $pqr) {
+class State {
+	public ?bool $score = null;
+	public array $targets = [];
+	public ?string $lasMove = null;
+	public ?int $lastPos = null;
+}
+
+$num_states = [];
+$beams = [];
+$beams[0][0].score = 0; // TODO
+$score = 0; //  TODO
+for($i = 1; $i < $t; $i++) {
+	for($j = 0; $j < $num_states[$i - 1]; $j++) {
+		$state_a = new State();
+	}
 	[$p, $q, $r] = $pqr;
 
 
