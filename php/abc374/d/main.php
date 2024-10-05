@@ -1,0 +1,96 @@
+<?php
+
+[$n, $s, $t] = fscanf(STDIN, "%d %d %d");
+//[$n, $m] = fscanf(STDIN, "%d %d");
+//$as = explode(' ', trim(fgets(STDIN)));
+//$as = [];
+
+$maps = [];
+$count = 0;
+while ($stdin = trim(fgets(STDIN))) {
+	[$a, $b, $d, $d] = array_map('intval', explode(' ', $stdin));
+	$maps[] = [
+		'num' => 0,
+		'edge' => [
+			[$a, $b],
+			[$d, $d]
+		]
+	];
+}
+
+// 巡回セールスマン風
+$n_all = 1 << $n * 2;
+
+$costs = array_fill(0, $n_all, array_fill(0, $n * 2, PHP_INT_MAX));
+$costs[0][0] = 0;
+
+for($i_bit = 0; $i_bit < $n_all; $i_bit++) { // 前回の合計のbitmask
+	// 0から開始
+	for($j = 0; $j < $n * 2; $j++) { // 探索元
+		// グループ番号
+		$group_id_prev = intdiv($j, 2);
+		$group_inner_id_prev = $j % 2;
+		$group_inner_pair_id_prev = 1 - $group_inner_id_prev;
+		$group_pair_id_prev = $group_id_prev + $group_inner_pair_id_prev;
+
+		for($k = 0; $k < $n * 2; $k++) { // 探索先
+			// 探索済み 又は 同じ都市
+			if(hasDuplicate($i_bit, $k) || $k === $j) {
+				continue;
+			}
+
+			// グループ番号
+			$group_id = intdiv($k, 2);
+			$group_inner_id = $k % 2;
+			$group_inner_pair_id = 1 - $group_inner_id;
+			$group_pair_id = $group_id + $group_inner_pair_id;
+
+			// グループのペアが探索済み
+			if(hasDuplicate($i_bit, $group_inner_id)){
+				continue;
+			}
+
+			// 追加
+			// レーザーなし
+			$dist_1 = sqrt(pow( $maps[$group_id]['edge'][$group_inner_id][0] - $maps[$group_id_prev]['edge'][$group_inner_id_prev][0], 2)
+					+ pow($maps[$group_id]['edge'][$group_inner_id][1] - $maps[$group_id_prev]['edge'][$group_inner_id_prev][1], 2));
+			// レーザーあり
+			$dist_2 = sqrt(pow( $maps[$group_id]['edge'][$group_inner_id][0] - $maps[$group_id]['edge'][$group_inner_pair_id][0], 2)
+				+ pow($maps[$group_id]['edge'][$group_inner_id][1] - $maps[$group_id]['edge'][$group_inner_pair_id][1], 2));
+
+			$costs[$i_bit | 1 << $k][$k] = min(
+				$costs[$i_bit | 1 << $k][$k],
+				$costs[$i_bit][$j] + $s * $dist_1 + $t * $dist_2
+			);
+		}
+	}
+}
+
+$hoge = '';
+
+
+// グループが重複しているか
+function hasDuplicate($i_bit, $i) {
+	if (($i_bit & (1 << $i)) > 0) {
+		return true;
+	}
+	return false;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
