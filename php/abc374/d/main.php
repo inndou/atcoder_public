@@ -25,7 +25,7 @@ $costs = array_fill(0, $n_all, array_fill(0, $n * 2, PHP_INT_MAX));
 $costs[0][0] = 0;
 
 for($i_bit = 0; $i_bit < $n_all; $i_bit++) { // 前回の合計のbitmask
-	// 0から開始
+	// 0から開始 // TODO 未実装
 	for($j = 0; $j < $n * 2; $j++) { // 探索元
 		// グループ番号
 		$group_id_prev = intdiv($j, 2);
@@ -45,8 +45,8 @@ for($i_bit = 0; $i_bit < $n_all; $i_bit++) { // 前回の合計のbitmask
 			$group_inner_pair_id = 1 - $group_inner_id;
 			$group_pair_id = $group_id + $group_inner_pair_id;
 
-			// グループのペアが探索済み
-			if(hasDuplicate($i_bit, $group_inner_id)){
+			// グループのペアが探索済み または 同じグループ
+			if(hasDuplicate($i_bit, $group_inner_id) || $group_id === $group_id_prev) { // TODO この部分がおかしい
 				continue;
 			}
 
@@ -60,13 +60,13 @@ for($i_bit = 0; $i_bit < $n_all; $i_bit++) { // 前回の合計のbitmask
 
 			$costs[$i_bit | 1 << $k][$k] = min(
 				$costs[$i_bit | 1 << $k][$k],
-				$costs[$i_bit][$j] + $s * $dist_1 + $t * $dist_2
+				$costs[$i_bit][$j] + ($dist_1 / $s) + ($dist_2 / $t)
 			);
 		}
 	}
 }
 
-$hoge = '';
+echo min($costs[$n_all - 1]) . PHP_EOL;
 
 
 // グループが重複しているか
