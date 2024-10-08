@@ -1,3 +1,7 @@
+
+#### 2024/10/08
+https://atcoder.jp/contests/abc060/tasks/abc060_b
+
 #### 2024/10/05
 https://atcoder.jp/contests/abc373
 
