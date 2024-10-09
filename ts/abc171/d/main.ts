@@ -13,12 +13,18 @@ const mainAbc171b = () => {
 		dists[a]++;
 	}
 
+	let ans = 0;
+	for(const [key, value] of Object.entries(dists)) {
+		ans += parseInt(key) * value;
+	}
+
 	for(let i = 0; i < q; i++) {
 		const [b, c] = stdins[3 + i].split(" ").map((x: string) => parseInt(x));
 
 		let moveAmount = 0;
 		if(typeof dists[b] !== "undefined") {
 			moveAmount = dists[b];
+			ans -= b * moveAmount
 			dists[b] = 0;
 		}
 
@@ -27,11 +33,7 @@ const mainAbc171b = () => {
 		} else {
 			dists[c] += moveAmount;
 		}
-
-		let ans = 0;
-		for(const [key, value] of Object.entries(dists)) {
-			ans += parseInt(key) * value;
-		}
+		ans += c * moveAmount
 
 		console.log(ans)
 	}

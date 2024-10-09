@@ -1,4 +1,4 @@
-var main = function () {
+var mainAbc171b = function () {
     var _a;
     var stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
     var stdins = stdin.split("\n");
@@ -11,12 +11,17 @@ var main = function () {
         (_a = dists[a]) !== null && _a !== void 0 ? _a : (dists[a] = 0);
         dists[a]++;
     }
-    console.log(dists);
+    var ans = 0;
+    for (var _b = 0, _c = Object.entries(dists); _b < _c.length; _b++) {
+        var _d = _c[_b], key = _d[0], value = _d[1];
+        ans += parseInt(key) * value;
+    }
     for (var i = 0; i < q; i++) {
-        var _b = stdins[3 + i].split(" ").map(function (x) { return parseInt(x); }), b = _b[0], c = _b[1];
+        var _e = stdins[3 + i].split(" ").map(function (x) { return parseInt(x); }), b = _e[0], c = _e[1];
         var moveAmount = 0;
-        if (typeof dists[b] === "undefined") {
+        if (typeof dists[b] !== "undefined") {
             moveAmount = dists[b];
+            ans -= b * moveAmount;
             dists[b] = 0;
         }
         if (typeof dists[c] === "undefined") {
@@ -25,8 +30,9 @@ var main = function () {
         else {
             dists[c] += moveAmount;
         }
+        ans += c * moveAmount;
+        console.log(ans);
     }
-    console.log(dists);
 };
-main();
+mainAbc171b();
 //# sourceMappingURL=main.js.map
