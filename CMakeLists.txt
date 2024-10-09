@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.29)
+project(atcoder)
+
+set(CMAKE_CXX_STANDARD 14)
+
+add_executable(atcoder
+    cpp/abs/abc086a/test/sample-1.in
+    cpp/abs/abc086a/test/sample-1.out
+    cpp/abs/abc086a/test/sample-2.in
+    cpp/abs/abc086a/test/sample-2.out
+    cpp/abs/abc086a/input.txt
+    cpp/abs/abc086a/main.cpp
+    cpp/abs/practicea/test/sample-1.in
+    cpp/abs/practicea/test/sample-1.out
+    cpp/abs/practicea/test/sample-2.in
+    cpp/abs/practicea/test/sample-2.out
+    cpp/abs/practicea/input.txt
+    cpp/abs/practicea/main.cpp
+    cpp/abs/contest.acc.json
+        cpp/apg4b/g/main.cpp)
