@@ -17,4 +17,7 @@ add_executable(atcoder
     cpp/abs/practicea/input.txt
     cpp/abs/practicea/main.cpp
     cpp/abs/contest.acc.json
-        cpp/apg4b/g/main.cpp)
+        cpp/apg4b/g/main.cpp
+        cpp/apg4b/k/main.cpp
+        cpp/apg4b/l/main.cpp
+        cpp/apg4b/m/main.cpp)
