@@ -20,4 +20,5 @@ add_executable(atcoder
         cpp/apg4b/g/main.cpp
         cpp/apg4b/k/main.cpp
         cpp/apg4b/l/main.cpp
-        cpp/apg4b/m/main.cpp)
+        cpp/apg4b/m/main.cpp
+        cpp/apg4b/n/main.cpp)
