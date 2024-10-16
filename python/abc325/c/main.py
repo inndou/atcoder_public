@@ -18,6 +18,10 @@ for y in range(h):
         visit_queue = queue.Queue()
         visit_queue.put([y, x])
 
+        # 探索済み
+        if visiteds[y][x] >= 0:
+            continue
+
         while not visit_queue.empty():
             [y_pre, x_pre] = visit_queue.get()
 
