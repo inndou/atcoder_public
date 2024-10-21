@@ -1,3 +1,5 @@
+#### 2024/10/21
+https://atcoder.jp/contests/abc288/tasks/abc288_c
 
 #### 2024/10/20
 https://atcoder.jp/contests/abl/tasks/abl_c
