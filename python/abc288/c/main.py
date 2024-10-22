@@ -8,7 +8,6 @@ n, m = map(int, input().split())
 
 
 # TODO Unionfindの__node_root_nodesの場合、ルートノードは-1となる
-
 class UnionFind:
     def __init__(self, n):
         self.__node_root_nodes = [-1] * n
@@ -35,7 +34,6 @@ class UnionFind:
         if root_node_x == root_node_y:
             return False
 
-        # root_node_xのサイズが必ず小さくなる
         if self.__root_node_sizes[root_node_x] > self.__root_node_sizes[root_node_y]:
             root_node_x, root_node_y = root_node_y, root_node_x
 
@@ -66,13 +64,22 @@ for i in range(m):
     a, b = map(int, input().split())
     union_find.unite(a - 1, b - 1)
 
-root_node_sizes = union_find.getRootNodeSizes()
-print(root_node_sizes)
-sum = 0
-for i in root_node_sizes:
-    sum += i - 1
+# for i in range(n): # パス圧縮
+#     union_find.find(i)
 
-print(sum)
+node_root_nodes = union_find.getNodeRootNodes()
+# print(node_root_nodes)
+root_node_sizes = union_find.getRootNodeSizes()
+# print(root_node_sizes)
+
+sum = 0
+for i in range(n):
+    if node_root_nodes[i] == -1:
+        # print('hoge')
+        # print(root_node_sizes[i])
+        sum += root_node_sizes[i] - 1
+
+# print(sum)
 print(m - sum)
 
 
