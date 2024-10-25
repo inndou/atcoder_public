@@ -1,3 +1,7 @@
+
+#### 2024/10/25
+https://atcoder.jp/contests/keyence2019/tasks/keyence2019_b
+
 #### 2024/10/21
 https://atcoder.jp/contests/abc288/tasks/abc288_c
 
