@@ -41,4 +41,5 @@ add_executable(atcoder
         cpp/abc011/b/main.cpp
         cpp/abc014/b/main.cpp
         cpp/abc015/b/main.cpp
-        cpp/abc016/b/main.cpp)
+        cpp/abc016/b/main.cpp
+        cpp/abc016/b/test.cpp)
