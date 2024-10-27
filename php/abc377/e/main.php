@@ -23,8 +23,8 @@ for ($i = 1; $i < LEVELS; $i++) {
 
 // クエリ処理
 $array = [];
-for ($j = 0; $j < $n; $j++) {
-	$place_cur = $j;
+foreach ($xys as $x => $y) {
+	$place_cur = $x;
 	for ($i = LEVELS - 1; $i >= 0; $i--) {
 		if ((($k >> $i) & 1) === 1) {
 			$place_cur = $dp[$i][$place_cur];
