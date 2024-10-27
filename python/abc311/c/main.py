@@ -13,17 +13,32 @@ for i in range(len(a_s)):
     # pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
 
     node_from = start_node
+    local_visited = set()
     loops = []
-    while node_from in range(len(a_s)):
+    while True:
         node_to = a_s[node_from] - 1
-        visited.add(node_to)
+
+        local_visited.add(node_from)
         loops.append(node_from + 1)
-        if node_to == start_node:
+        if node_to in local_visited : # TODO この部分で補足できていない
             # bingo
-            print(len(loops))
-            print(*loops)
+            # loops.append(node_to + 1)
+            ans = []
+            has_node = False
+            for i in loops:
+                if i == node_to + 1:
+                    has_node = True
+                if has_node == True:
+                    ans.append(i)
+
+            print(len(ans))
+            print(*ans)
             exit()
 
+        if node_to in visited:
+            break
+
+        visited.add(node_from)
         node_from = node_to
 
     print('error')
