@@ -1,0 +1,37 @@
+<?php
+
+[$n, $x] = fscanf(STDIN, "%d %d");
+
+//[$n, $m] = fscanf(STDIN, "%d %d");
+//$as = explode(' ', trim(fgets(STDIN)));
+
+$as = [];
+while ($stdin = trim(fgets(STDIN))) {
+	$las = array_map('intval', explode(' ', $stdin));
+	$l = $las[0];
+	$as[] = array_slice($las, 1);
+}
+
+$ans = 0;
+function calc($key, $a_prev) {
+	global $as, $n, $x, $ans;
+
+	//再帰完了条件
+	if($key === $n) {
+		if($a_prev === $x) {
+			$ans++;
+		}
+		return;
+	}
+
+	// ボールを追加あり
+	foreach ($as[$key] as $a_cur) {
+		calc($key + 1, $a_cur * $a_prev);
+	}
+
+//	// ボールを追加なし
+//	calc($key + 1, $a_prev);
+}
+
+calc(0, 1);
+echo $ans . PHP_EOL;
