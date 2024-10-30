@@ -1,4 +1,8 @@
--
+#### 2024/10/30
+- https://atcoder.jp/contests/arc126/tasks/arc126_a
+#### 2024/10/29
+x https://atcoder.jp/contests/abc317/tasks/abc317_c
+
 #### 2024/10/27
 - https://atcoder.jp/contests/abc311/tasks/abc311_c
 - 
