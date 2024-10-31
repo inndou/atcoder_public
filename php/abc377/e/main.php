@@ -26,7 +26,7 @@ $array = [];
 foreach ($xys as $x => $y) {
 	$place_cur = $x;
 	for ($i = LEVELS - 1; $i >= 0; $i--) {
-		if ((($k >> $i) & 1) === 1) {
+		if (((pow(2, $k) % pow(2, $n) >> $i) & 1) === 1) {
 			$place_cur = $dp[$i][$place_cur];
 		}
 	}
@@ -34,3 +34,24 @@ foreach ($xys as $x => $y) {
 }
 
 echo implode(' ', $array) . PHP_EOL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
