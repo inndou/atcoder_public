@@ -1,3 +1,7 @@
+
+#### 2024/11/02
+https://atcoder.jp/contests/abc378/tasks/abc378_b
+
 #### 2024/11/01
 x https://atcoder.jp/contests/arc174/tasks/arc174_a later
 

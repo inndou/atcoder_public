@@ -14,7 +14,7 @@ while ($stdin = trim(fgets(STDIN))) {
 
 $ans = 0;
 function calc($key, $a_prev) {
-	global $as, $n, $x, $ans;
+	global $maps, $n, $x, $ans;
 
 	//再帰完了条件
 	if($key === $n) {
@@ -25,7 +25,7 @@ function calc($key, $a_prev) {
 	}
 
 	// ボールを追加あり
-	foreach ($as[$key] as $a_cur) {
+	foreach ($maps[$key] as $a_cur) {
 		calc($key + 1, $a_cur * $a_prev);
 	}
 
