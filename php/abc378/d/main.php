@@ -54,8 +54,8 @@ function search(int $y,  int $x, array $visited) {
 }
 
 for($i = 0; $i < $h; $i++) {
-	for($i = 0; $i < $w; $i++) {
-		search($h, $w, []);
+	for($j = 0; $j < $w; $j++) {
+		search($i, $j, []);
 	}
 }
 
