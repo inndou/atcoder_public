@@ -13,6 +13,7 @@ $moneys[0] = true;
 
 
 for ($j = 0; $j < count($abs); $j++) {
+	$money_curs = $moneys;
 	for($i = 0; $i <= $x; $i ++) {
 		if($moneys[$i] === false) {
 			continue;
@@ -23,12 +24,13 @@ for ($j = 0; $j < count($abs); $j++) {
 		for($k = 1; $k <= $b; $k++) {
 			$money_cur = $i + $a * $k;
 			if(isset($moneys[$money_cur])) {
-				$moneys[$money_cur] = true;
+				$money_curs[$money_cur] = true;
 			}
 		}
 	}
+	$moneys = $money_curs;
 }
-var_dump($moneys);
+//var_dump($moneys);
 if($moneys[$x] === true) {
 	echo 'Yes' . PHP_EOL;
 }  else {
