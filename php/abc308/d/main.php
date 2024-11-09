@@ -54,7 +54,7 @@ function search(int $y, int $x, string $char_prev) { // TODO 配列のコピー
 		}
 
 		// 探索済み
-		if($visited[$y_neighbor][$x_neighbor] === true) {
+		if($visited[$y_neighbor][$x_neighbor] === true) { // グローバルなバックトラック
 			return;
 		}
 
