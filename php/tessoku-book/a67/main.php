@@ -1,7 +1,7 @@
 <?php
 
 // 入力の読み込み
-fscanf(STDIN, "%d %d", $N, $M);
+fscanf(STDIN, "%d %d", $n, $M);
 
 $A = [];
 $B = [];
@@ -13,25 +13,26 @@ for ($i = 1; $i <= $M; $i++) {
 }
 
 // 辺を長さの小さい順にソートする
-$EdgeList = [];
+$graphs = [];
 for ($i = 1; $i <= $M; $i++) {
-	$EdgeList[] = ['cost' => $C[$i], 'index' => $i];
+	$graphs[] = [$A[$i], $B[$i], $C[$i]];
 }
-usort($EdgeList, function($a, $b) {
-	return $a['cost'] - $b['cost'];
+usort($graphs, function($x, $y) {
+	// 昇順ソート($cost)
+	return $x[2] - $y[2];
 });
 
-// 最小全域木を求める
-$Answer = 0;
-$UF = new UnionFind($N);
-for ($i = 0; $i < count($EdgeList); $i++) {
-	$idx = $EdgeList[$i]['index'];
-	if (!$UF->same($A[$idx], $B[$idx])) {
-		$UF->unite($A[$idx], $B[$idx]);
-		$Answer += $C[$idx];
+$ans = 0;
+$union_find = new UnionFind($n);
+for ($i = 0; $i < count($graphs); $i++) {
+	[$x, $y, $cost] = $graphs[$i];
+	// ことなるグループの場合、辺を追加する
+	if ($union_find->same($x, $y) === false) {
+		$union_find->unite($x, $y);
+		$ans += $cost;
 	}
 }
-echo $Answer . PHP_EOL;
+echo $ans . PHP_EOL;
 
 // Union-Find クラスの実装
 class UnionFind {

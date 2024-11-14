@@ -13,7 +13,7 @@ while ($stdin = trim(fgets(STDIN))) {
 	} elseif ($queries[0] === 2) {
 		$l = $queries[1];
 		$r = $queries[2];
-		$ans = $segment_tree->query($l, $r, 1, $segment_tree->getSize() + 1, 1);
+		$ans = $segment_tree->fold($l, $r, 1, $segment_tree->getSize() + 1, 1);
 		echo $ans . PHP_EOL;
 	}
 }
@@ -26,7 +26,11 @@ class SegmentTree {
 		return $this->_size;
 	}
 
+	/**
+	 * @param int $n
+	 */
 	public function __construct(int $n) {
+		// 構造上、pow(2, n) であることが望ましい
 		$this->_size = 1;
 		while ($this->_size < $n) {
 			$this->_size *= 2;
@@ -34,25 +38,43 @@ class SegmentTree {
 		$this->_trees = array_fill(0, $this->_size * 2, 0);
 	}
 
+	/**
+	 * @param int $pos 土台の外部的な位置
+	 * @param int $x  土台の外部的な位置の値
+	 * @return void
+	 */
 	public function update(int $pos, int $x) {
+		// $pos = $pos + $this->_size - 1; と土台が内部的な位置が振り分けられる
 		$pos += $this->_size - 1;
 		$this->_trees[$pos] = $x;
 		while($pos > 1) {
+			// 一つ上の親の位置
 			$pos = intdiv($pos, 2);
+			// 一つ上の親の位置の値を更新
 			$this->_trees[$pos] = max($this->_trees[$pos * 2], $this->_trees[$pos * 2 + 1]);
 		}
 	}
 
-	public function query(int $l, int $r, int $a, int $b, int $u) {
-		if($r <= $a || $b <= $l) {
+	/**
+	 * @param int $left 入力する土台の外部的な左要素
+	 * @param int $light 入力する土台の外部的な左要素
+	 * @param int $start 土台の外部的な最小値
+	 * @param int $last 土台の外部的な最大値
+	 * @param int $key 一番上の親の位置(現在処理中の位置)
+	 * @return int
+	 */
+	public function fold(int $left, int $light, int $start, int $last, int $key): int {
+		// 範囲外
+		if($light <= $start || $last <= $left) {
 			return PHP_INT_MIN;
 		}
-		if($l <= $a && $b <= $r) {
-			return $this->_trees[$u];
+		// 全部含む
+		if($left <= $start && $last <= $light) {
+			return $this->_trees[$key];
 		}
-		$m = intdiv($a + $b, 2);
-		$vl = $this->query($l, $r, $a, $m, $u * 2);
-		$vr = $this->query($l, $r, $m, $b, $u * 2 + 1);
+		$middle = intdiv($start + $last, 2);
+		$vl = $this->fold($left, $light, $start, $middle, $key * 2);
+		$vr = $this->fold($left, $light, $middle, $last, $key * 2 + 1);
 		return max($vl, $vr);
 	}
 }

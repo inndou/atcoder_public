@@ -9,17 +9,34 @@ $ls = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //}
 
 // 最小
-echo (array_sum($ls) + $n * 1 - $m) . PHP_EOL;
+$min_width = floor((array_sum($ls) + $n - $m) / $m);
 // 最大は無限
 
-$ans = 0;
-$line = 0;
-for($i = 0; $i < $n; $m++) {
-	$line += $ls[$i] + 1;
-	if($line - 1 > $m) {
-		$line -= $ls[$i] + 1;
+// TODO ニブタン？
+for($i = 0; $i < $n; $i++) {
+	$width = $min_width + $i;
+
+	$sum = 0;
+	$line = 1;
+	for($j = 0;$i < $n; $j++) {
+		if($sum === 0) {
+			$candidate = $ls[$j];
+		} else {
+			$candidate = $ls[$j] + 1;
+		}
+		if($sum + $candidate <= $width) {
+			$sum += $candidate;
+		} else { // 初期化
+			$sum = $ls[$j];
+			$line++;
+		}
+		if($line > $m) {
+			break;
+		}
+
+		if(isset($ls[$j + 1]) === false) {
+			echo $width . PHP_EOL;
+			exit;
+		}
 	}
-
 }
-
-
