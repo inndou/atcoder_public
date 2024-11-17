@@ -1,3 +1,6 @@
+#### 2024/11/17
+https://atcoder.jp/contests/abc250/tasks/abc250_c
+https://atcoder.jp/contests/abc276/tasks/abc276_d
 #### 2024/11/16
 https://atcoder.jp/contests/abc380/tasks/abc380_d
 
