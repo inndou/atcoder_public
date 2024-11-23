@@ -29,14 +29,14 @@ for($i = 0; $i < $n; $i++) {
 
 $dist_ls[0] = [0, 0];
 $j = 0;
-for($i = 1; $i < $n + 1; $i++) {
+for($i = 1; $i < $n + 1; $i++) { // 累積和
 	$dist_ls[$i][0] = $dist_ls[$i - 1][0] + $ss[$i + $j - 1];
 	$dist_ls[$i][1] = $dist_ls[$i - 1][1] + 1 - $ss[$i + $j - 1];
 
-	while (isset($ws[$i + $j]) && $ws[$i + $j - 1] === $ws[$i + $j]) {
+	while (isset($ws[$i + $j]) && $ws[$i + $j - 1] === $ws[$i + $j]) { // 同じ値についてさらに累積
+		$j++;
 		$dist_ls[$i][0] = $dist_ls[$i][0] + $ss[$i + $j - 1];
 		$dist_ls[$i][1] = $dist_ls[$i][1] + 1 - $ss[$i + $j - 1];
-		$j++;
 	}
 
 	if(isset($ws[$i + $j]) === false) {
@@ -44,19 +44,19 @@ for($i = 1; $i < $n + 1; $i++) {
 	}
 }
 
-$dist_rs[count($dist_ls)] = [0, 0];
+$dist_rs[count($dist_ls) - 1] = [0, 0];
 $j = 0;
-for($i = count($dist_ls); $i >= 1; $i--) {
+for($i = count($dist_ls) - 1; $i >= 1; $i--) {
 	$dist_rs[$i - 1][0] = $dist_rs[$i][0] + $ss[$i + $j - 1];
 	$dist_rs[$i - 1][1] = $dist_rs[$i][1] + 1 - $ss[$i + $j - 1];
 
-	while (isset($ws[$i + $j - 1]) && $ws[$i + $j - 1] === $ws[$i + $j]) {
+	while (isset($ws[$i + $j - 2]) && $ws[$i + $j - 2] === $ws[$i + $j - 1]) {
+		$j--;
 		$dist_rs[$i - 1][0] = $dist_rs[$i - 1][0] + $ss[$i + $j - 1];
 		$dist_rs[$i - 1][1] = $dist_rs[$i - 1][1] + 1 - $ss[$i + $j - 1];
-		$j--;
 	}
 
-	if(isset($ws[$i + $j - 1]) === false) {
+	if(isset($ws[$i + $j - 2]) === false) {
 		break;
 	}
 }
@@ -65,7 +65,7 @@ for($i = count($dist_ls); $i >= 1; $i--) {
 //var_dump($dist_rs);
 
 $ans = 0;
-for($i = 0; $i < $n + 1; $i++) {
+for($i = 0; $i < count($dist_ls); $i++) {
 	$ans = max($dist_ls[$i][1] + $dist_rs[$i][0], $ans);
 }
 echo $ans . PHP_EOL;
