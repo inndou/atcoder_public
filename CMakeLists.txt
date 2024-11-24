@@ -13,4 +13,4 @@ include_directories(
 )
 
 add_executable(atcoder
-        cpp/abc131/c/main.cpp)
+        cpp/abc039/c/main.cpp)
