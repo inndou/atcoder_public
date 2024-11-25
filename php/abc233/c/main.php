@@ -14,12 +14,12 @@ while ($stdin = trim(fgets(STDIN))) {
 
 $ans = 0;
 function calc($key, $a_prev) {
-	global $maps, $n, $x, $ans;
+	global $maps, $n, $x, $aware;
 
 	//再帰完了条件
 	if($key === $n) {
 		if($a_prev === $x) {
-			$ans++;
+			$aware++;
 		}
 		return;
 	}

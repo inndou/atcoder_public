@@ -16,7 +16,7 @@ $ys = [1, 0, -1, 0];
 // DFD
 $ans = 0;
 function search(int $y,  int $x, array $visited) {
-	global $h, $w, $k, $maps, $xs, $ys, $ans;
+	global $h, $w, $k, $maps, $xs, $ys, $aware;
 
 	// 再帰完了条件
 	// 範囲外
@@ -37,7 +37,7 @@ function search(int $y,  int $x, array $visited) {
 	// 距離の測定
 //	if (abs($x - $start_x) + abs($y - $start_y) >= $k) {
 	if(count($visited) >= $k) {
-		$ans++;
+		$aware++;
 		return;
 	}
 

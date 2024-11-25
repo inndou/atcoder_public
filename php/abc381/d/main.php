@@ -11,9 +11,16 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 $n = count($as); // デバッグ用
 $ans = 0;
 $end = 0;
+$array = [];
 for($start = 0; $start < $n; $start++) {
 	// 連続した丁度2個の文字があったら尺取り
-	$array = [];
+
+	if(count($array) > 0) {
+		array_pop($array);
+		array_pop($array);
+	} else {
+		$array = [];
+	}
 	$dists = [];
 	$has_ans = false;
 	while ($end < $n && isset($as[$end + 1]) === true && $as[$end] === $as[$end + 1]) {
