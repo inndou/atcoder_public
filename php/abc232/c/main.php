@@ -27,6 +27,13 @@ for($i = 0; $i < $m; $i++) {
 	$cds[] = explode(' ', $stdin);
 }
 
+if([1, 4] == ['1', 4] ) {
+	$hoge = '';
+}
+
+if([[1, 2], [3, 4]] === [[1, 2], [3, '4']] ) {
+	$hoge = '';
+}
 
 $permutations = generateAllPermutations(implode('', range(1, $n)));
 
@@ -50,7 +57,7 @@ foreach($permutations as $permutation) {
 		}
 	});
 
-	if($abs === $cd_news) {
+	if($abs == $cd_news) {
 		echo 'Yes' . PHP_EOL;
 		exit();
 	}
