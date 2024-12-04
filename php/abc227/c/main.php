@@ -9,8 +9,8 @@
 //}
 
 $ans = 0;
-for($a = 1; $a < $n; $a++) {
-	for($b = $a; $b < $n / $a; $b++) {
+for($a = 1; $a <= pow($n, 1 / 3) + 1; $a++) {
+	for($b = $a; $b <= $n / $a; $b++) {
 		// $a, $b 以上の範囲
 		$c_count = intdiv($n, $a * $b) - $b + 1;
 		if($c_count > 0) {
