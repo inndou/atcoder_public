@@ -16,10 +16,10 @@ for($i = 1; $i <= $n; $i++) {
 
 $cum_dists = [];
 foreach($cums as $cum ) {
-    if(isset($cum_dists['a' . $cum])) {
-        $cum_dists['a' . $cum]++;
+    if(isset($cum_dists[(string)$cum])) {
+        $cum_dists[(string)$cum]++;
     } else {
-        $cum_dists['a' . $cum] = 1;
+        $cum_dists[(string)$cum] = 1;
     }
 }
 
@@ -27,13 +27,13 @@ foreach($cums as $cum ) {
 
 $ans = 0;
 foreach($cums as $cum ) {
-    if(isset($cum_dists['a' . ($cum + $k)])) {
+    if(isset($cum_dists[(string)($cum + $k)])) {
         if($k == 0) {
-            $ans += $cum_dists['a' . ($cum + $k)] - 1;
+            $ans += $cum_dists[(string)($cum + $k)] - 1;
         } else {
-            $ans += $cum_dists['a' . ($cum + $k)];
+            $ans += $cum_dists[(string)($cum + $k)];
         }
     }
-    $cum_dists['a' . $cum]--;
+    $cum_dists[(string)$cum]--;
 }
 echo $ans . PHP_EOL;
