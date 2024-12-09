@@ -13,4 +13,4 @@ include_directories(
 )
 
 add_executable(atcoder
-        cpp/abc253/d/main.cpp)
+        cpp/tessoku-book/a05/main.cpp)
