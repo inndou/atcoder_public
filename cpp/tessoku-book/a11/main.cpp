@@ -13,10 +13,10 @@ int main()
 
     int ok = -1;
     int ng = n;
-    while (ng - ok > 1)
+    while (ok - ng > 1)
     {
         int mid = (ok + ng) / 2;
-        if(A[mid] <= x)
+        if(mid <= x)
         {
             ok = mid;
         } else
