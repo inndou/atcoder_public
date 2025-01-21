@@ -11,8 +11,29 @@ const mainArc109b = () => {
 		return;
 	}
 
+	function bigintSqrt(value: bigint) {
+		if (value < 0n) throw new Error("value must be positive");
+		if (value < 2n) return value;
+
+		let x0 = value / 2n;
+		let x1 = (x0 + value / x0) / 2n;
+
+		while (x1 < x0) {
+			x0 = x1;
+			x1 = (x0 + value / x0) / 2n;
+		}
+		return x0;
+	}
+	let start
+	if(n % 2n === 0n) {
+		start = bigintSqrt(n / 2n)
+	} else {
+		start = bigintSqrt((n - 1n) / 2n)
+	}
+
+
 	let sub = 0n;
-	for(let i = 0n; i < n; i++) {
+	for(let i = start; i < n; i++) {
 		if( i * (i + 1n) > (n + 1n) * 2n) {
 			break;
 		}

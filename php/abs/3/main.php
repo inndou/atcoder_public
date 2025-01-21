@@ -19,7 +19,7 @@ function hoge($as, $count) {
 		exit;
 	}
 
-	hoge($a_tmps, ++$count);
+	countHouse($a_tmps, ++$count);
 }
 
-hoge($as, 0);
+countHouse($as, 0);

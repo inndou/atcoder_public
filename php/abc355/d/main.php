@@ -18,18 +18,19 @@ $ans = 0;
 foreach ($dists as $pos => $lrs) {
     // 追加(先に行う)
     if(isset($lrs['l']) === true) {
-        $ans += $cover_count; // 追加の場合のみカウント
-        $cover_count += $lrs['l'];
-        $ans += $lrs['l'] * ($lrs['l'] - 1) / 2; // 同時に追加する他のカバーのカウント
+        // 追加の場合のみカウント
+        $ans = gmp_add($cover_count, $ans); // もともとある他のカバーのカウント
+        $cover_count = gmp_add($lrs['l'], $cover_count);
+        $ans = gmp_add(gmp_div(gmp_mul($lrs['l'], ($lrs['l'] - 1)), 2), $ans); // 同時に追加する他のカバーのカウント
     }
 
     // 削除
     if(isset($lrs['r']) === true) {
-        $cover_count -= $lrs['r'];
+        $cover_count = gmp_sub($cover_count, $lrs['r']);
     }
 }
 
-echo $ans . PHP_EOL;
+echo gmp_strval($ans) . PHP_EOL;
 
 
 

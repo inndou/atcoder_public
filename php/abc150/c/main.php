@@ -28,7 +28,7 @@ for($i = 1; $i <= $n; $i++) {
 }
 
 
-$ans = hoge([$ps[0] => true], $n, $p_base, implode('', $ps), false);
+$ans = countHouse([$ps[0] => true], $n, $p_base, implode('', $ps), false);
 echo $ans . PHP_EOL;
 
 $comp = false;
@@ -48,7 +48,7 @@ function hoge($digits, $n, $count, $ans) {
 			continue;
 		}
 		$digits[$i] = true;
-		$count += hoge($digits, $n, $count, $ans);
+		$count += countHouse($digits, $n, $count, $ans);
 
 		if($comp === true) {
 			return $count;

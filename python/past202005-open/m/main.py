@@ -1,4 +1,5 @@
 import queue
+import sys
 
 n, m = map(int, input().split())
 
@@ -13,6 +14,10 @@ s = int(input())- 1
 k = int(input())
 
 ts = list(map(lambda x: x - 1, map(int, input().split())))
+
+if not s in ts:
+    ts.append(s)
+
 
 
 print(maps)
@@ -57,6 +62,32 @@ for i in ts:
 
 print(min_t_dists)
 
+
+
+# 巡回セールスマン
+costs = {}
+for i_bit in range(1 << len(ts)):
+    costs[i_bit] = {}
+    for j in range(len(ts)):
+        costs[i_bit][j] = sys.maxsize
+
+
+print(costs)
+for i_bit in range(1 << len(ts)):
+    for j in range(len(ts)):
+        for k in range(len(ts)):
+            # 探索済み
+            if (i_bit >> k) & 1 == 1 or j == k:
+            # if (i_bit >> j) & 1 == 1 or (i_bit >> k) & 1 == 1 or j == k:
+                continue
+
+            # 訪問あり
+            costs[i_bit | 1 << k][k] = min(
+                costs[i_bit | 1 << k][k],
+                costs[i_bit][j] + min_t_dists[j][k]
+            )
+
+print(costs)
 
 
 

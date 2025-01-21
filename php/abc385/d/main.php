@@ -9,17 +9,17 @@ $x_ys = [];
 $y_xs = [];
 for($i = 0; $i < $n; $i++) {
     [$x, $y] = fscanf(STDIN, "%d %d");
-    $x_ys[$x][] = $y - 1;
-    $y_xs[$y][] = $x - 1;
+    $x_ys[$x - 1][] = $y - 1;
+    $y_xs[$y - 1][] = $x - 1;
 }
 
 foreach($x_ys as $x => $ys) {
     sort($ys);
-    $x_ys[$x - 1] = $ys;
+    $x_ys[$x] = $ys;
 }
 foreach ($y_xs as $y => $xs) {
     sort($xs);
-    $y_xs[$y - 1] = $xs;
+    $y_xs[$y] = $xs;
 }
 
 [$y_pre, $x_pre] = [$sy - 1, $sx - 1]; // 縦, 横
@@ -37,9 +37,9 @@ for($i = 0; $i < $m; $i++) {
             }
             $key = $x_pre;
             $values = $x_ys[$key];
-            $a_key = bs($values, $a);
+            $a_key = bs($values, $a - 1);
             $b_key = bs($values, $b);
-            countHouse($a_key, $b_key, $key, $values, $visited, $ans);
+            countHouse($a_key, $b_key, $key, $values, 'x', $visited, $ans);
         }
         $y_pre = $y_cur;
     } else if($d === 'D') {
@@ -51,9 +51,9 @@ for($i = 0; $i < $m; $i++) {
             }
             $key = $x_pre;
             $values = $x_ys[$key];
-            $a_key = bs($values, $a);
+            $a_key = bs($values, $a - 1);
             $b_key = bs($values, $b);
-            countHouse($a_key, $b_key, $key, $values, $visited, $ans);
+            countHouse($a_key, $b_key, $key, $values, 'x', $visited, $ans);
         }
         $y_pre = $y_cur;
     } else if($d === 'L') {
@@ -65,9 +65,9 @@ for($i = 0; $i < $m; $i++) {
             }
             $key = $y_pre;
             $values = $y_xs[$key];
-            $a_key = bs($values, $a);
+            $a_key = bs($values, $a - 1);
             $b_key = bs($values, $b);
-            countHouse($a_key, $b_key, $key, $values, $visited, $ans);
+            countHouse($a_key, $b_key, $key, $values, 'y', $visited, $ans);
         }
         $x_pre = $x_cur;
     } else if($d === 'R') {
@@ -79,9 +79,9 @@ for($i = 0; $i < $m; $i++) {
             }
             $key = $y_pre;
             $values = $y_xs[$key];
-            $a_key = bs($values, $a);
+            $a_key = bs($values, $a - 1);
             $b_key = bs($values, $b);
-            countHouse($a_key, $b_key, $key, $values, $visited, $ans);
+            countHouse($a_key, $b_key, $key, $values, 'y', $visited, $ans);
         }
         $x_pre = $x_cur;
     }
@@ -92,10 +92,15 @@ $x_pre++;
 $y_pre++;
 echo $x_pre . ' ' . $y_pre . ' ' . $ans . PHP_EOL;
 
-function countHouse($start, $end, $key, $values, &$visited, &$ans)
+function countHouse($start, $end, $key, $values, $key_type, &$visited, &$ans)
 {
-    for($i = $start + 1; $i < $end + 1; $i++) {
+    $key_tmp = $key;
+    for($i = max(0, $start); $i <= $end; $i++) {
+        $key = $key_tmp;
         $value = $values[$i];
+        if($key_type === 'x') {
+            [$key, $value] = [$value, $key];
+        }
         if(isset($visited["{$key}:{$value}"]) === false) {
             $ans++;
         }

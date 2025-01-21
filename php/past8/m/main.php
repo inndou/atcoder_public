@@ -37,7 +37,7 @@ function hoge($node_prev, $node_cur, $value_cur) {
 	$visiteds[$node_cur] = $value_cur;
 
 	foreach ($graphs[$node_cur] as $node_neigh => $value_neigh) {
-		hoge($node_cur, $node_neigh, $value_neigh - $value_cur);
+		countHouse($node_cur, $node_neigh, $value_neigh - $value_cur);
 	}
 }
 
@@ -46,7 +46,7 @@ for($i = 1; $i <= $n; $i++) {
 	$visiteds = array_fill(1, $n, -1);
 	$branches = $branch_origins;
 
-	hoge(0, 1, $i);
+	countHouse(0, 1, $i);
 
 	if (in_array(false, $branches) === false) {
 		ksort($visiteds);

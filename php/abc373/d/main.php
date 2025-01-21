@@ -27,7 +27,7 @@ foreach ($root_nodes as $root_node) {
 	$start_node = $root_node;
 
 	$anss[$start_node] = 0;
-	hoge($start_node, 0);
+	countHouse($start_node, 0);
 }
 
 function hoge($node_pre, $weight_pre) {
@@ -39,7 +39,7 @@ function hoge($node_pre, $weight_pre) {
 
 	foreach ($uvws[$node_pre] as $v => $w) {
 		$anss[$v] = $weight_pre + $w;
-		hoge($v, $weight_pre + $w);
+		countHouse($v, $weight_pre + $w);
 	}
 }
 

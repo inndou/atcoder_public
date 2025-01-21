@@ -25,7 +25,7 @@ for($i = 0; $i < $n; $i++) {
 }
 
 function search($node) {
-    global $visiteds, $maps, $count;
+    global $visiteds, $maps, $end_count;
 
     // 再帰完了条件
     if($visiteds[$node] === true) {
@@ -33,11 +33,11 @@ function search($node) {
     }
     $visiteds[$node] = true;
     if(isset($maps[$node]) === false) {
-        $count = 2;
+        $end_count = 2;
         return;
     }
     if(count($maps[$node]) === 1) {
-        $count += 1;
+        $end_count += 1;
     }
     if(count($maps[$node]) > 2) {
         echo 'No' . PHP_EOL;

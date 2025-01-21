@@ -28,11 +28,11 @@ function hoge($pos_pre, $count) {
 	}
 
 	foreach ($map_tmps[$pos_pre] as $pos_cur) {
-		hoge($pos_cur, $count + 1);
+		countHouse($pos_cur, $count + 1);
 	}
 }
 
-hoge($pos_pre, 0);
+countHouse($pos_pre, 0);
 
 if($ans === PHP_INT_MAX) {
 	echo -1 . PHP_EOL;

@@ -8,24 +8,33 @@
 while ($stdin = trim(fgets(STDIN))) {
 	$n = intval($stdin);
 
-    // TODO 10000の場合、桁下がりあり
     $n_len = strlen((string)$n);
     $num_max = PHP_INT_MIN;
     for($packet_len = $n_len - 1; $packet_len >= 1; $packet_len--) {
         // 割り切れる場合、可能性あり
         if($n_len % $packet_len === 0) {
             $packets = str_split((string)$n, $packet_len);
+            $packet_count = count($packets);
             $candidate = (int)$packets[0];
             foreach ($packets as $packet) {
-                if((int)$packet < $candidate) {
+                if(str_repeat((string)$candidate, $packet_count) > $n) {
                     $candidate--;
-                    break;
+                    continue;
                 }
             }
-            $num_max = max($num_max, str_repeat((string)$candidate, count($packets)));
+            $num_max = max($num_max, str_repeat((string)$candidate, $packet_count));
         }
     }
 
-    echo $num_max . PHP_EOL;
+    if(preg_match('/(^0+$|^9+$)/', $num_max)) {
+        if(preg_match('/(^0+$|^9+$)/', $n)) {
+            $ans = $n;
+        } else {
+            $ans = str_repeat('9', $n_len - 1);
+        }
+    } else {
+        $ans = $num_max;
+    }
+    echo $ans . PHP_EOL;
 }
 

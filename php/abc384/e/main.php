@@ -51,3 +51,9 @@ while ($queue->isEmpty() === false) {
         $queue->insert([$neighbor_y, $neighbor_x], -$maps[$neighbor_y][$neighbor_x]);
     }
 }
+
+if($is_start === true) {
+    echo $maps[$p - 1][$q - 1] . PHP_EOL;
+} else {
+    echo $strength_self . PHP_EOL;
+}
