@@ -7,11 +7,11 @@ $rs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
 
 function calc($depth, $str, $max) {
-	global $n, $k, $rs;
+	global $n, $to, $rs;
 
 	// 再起完了条件
 	if($depth === $n) {
-		if($max % $k === 0) {
+		if($max % $to === 0) {
 			echo ltrim($str, ' ') . PHP_EOL;
 		}
 		return;

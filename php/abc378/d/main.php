@@ -16,7 +16,7 @@ $ys = [1, 0, -1, 0];
 // DFD
 $ans = 0;
 function search(int $y,  int $x, array $visited) {
-	global $h, $w, $k, $maps, $xs, $ys, $aware;
+	global $h, $w, $to, $dps, $xs, $ys, $aware;
 
 	// 再帰完了条件
 	// 範囲外
@@ -24,7 +24,7 @@ function search(int $y,  int $x, array $visited) {
 		return;
 	}
 	// 障害物
-	if ($maps[$y][$x] === '#') {
+	if ($dps[$y][$x] === '#') {
 		return;
 	}
 	// 探索済み
@@ -36,7 +36,7 @@ function search(int $y,  int $x, array $visited) {
 	}
 	// 距離の測定
 //	if (abs($x - $start_x) + abs($y - $start_y) >= $k) {
-	if(count($visited) >= $k) {
+	if(count($visited) >= $to) {
 		$aware++;
 		return;
 	}

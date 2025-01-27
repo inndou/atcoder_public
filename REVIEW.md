@@ -1,4 +1,10 @@
 
+#### 2025/01/23
+https://atcoder.jp/contests/abc253/tasks/abc253_c
+
+#### 2025/01/22
+https://atcoder.jp/contests/abc250/tasks/abc250_c
+
 #### 2025/01/15
 https://atcoder.jp/contests/abc266/tasks/abc266_c
 

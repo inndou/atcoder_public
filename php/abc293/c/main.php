@@ -10,13 +10,13 @@ while ($stdin = trim(fgets(STDIN))) {
 
 
 function run($y, $x, $point_hists, $ans){
-	global $h, $w, $maps;
+	global $h, $w, $dps;
 
 	// 再起完了条件
 	if($y > $h || $x > $w) {
 		return $ans; // 範囲外
 	}
-	$point = $maps[$y - 1][$x - 1];
+	$point = $dps[$y - 1][$x - 1];
 	if(isset($point_hists[$point]) === true) {
 		return $ans; // 重複あり
 	}

@@ -25,16 +25,16 @@ foreach ($maps as $s => $t) {
 echo 'Yes' . PHP_EOL;
 
 function search($s, $start_s) {
-	global $maps, $visiteds;
+	global $dps, $visiteds;
 
 	$visiteds[$s] = true;
 
 	// 再帰完了条件
-	if(isset($maps[$s]) === false) {
+	if(isset($dps[$s]) === false) {
 		return;
 	}
 
-	$t = $maps[$s];
+	$t = $dps[$s];
 	if($t === $start_s) {
 		echo 'No' . PHP_EOL;
 		exit;

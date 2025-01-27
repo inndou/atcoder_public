@@ -14,12 +14,12 @@ $vs = explode(' ', trim(fgets(STDIN)));
 
 $maps = [];
 function recurse($cur) {
-	global $bas, $maps;
+	global $bas, $dps;
 	if(isset($bas[$cur]) === false) {
 		return;
 	}
 
-	$maps[$bas[$cur]] = true;
+	$dps[$bas[$cur]] = true;
 	recurse($bas[$cur]);
 }
 

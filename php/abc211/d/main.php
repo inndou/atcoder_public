@@ -20,5 +20,4 @@ while ($queue->isEmpty() === false) {
     $node = $queue->dequeue();
     $route = $routes[$node];
 
-    foreach ($maps[$node] as $neighbor_nodes)
 }

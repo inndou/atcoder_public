@@ -14,7 +14,7 @@ while ($stdin = trim(fgets(STDIN))) {
 echo search(0, $n1, 0) + search($n1 + $n2 - 1, $n2, $n1) + 1 . PHP_EOL;
 
 function search(int $start, int $n, int $array_start): int {
-	global $maps;
+	global $dps;
 
 	$queue = new SplQueue();
 	$queue->enqueue($start);
@@ -26,11 +26,11 @@ function search(int $start, int $n, int $array_start): int {
 		$node = $queue->dequeue();
 		$dist = $dists[$node];
 
-		if(isset($maps[$node]) === false) {
+		if(isset($dps[$node]) === false) {
 			continue;
 		}
 
-		foreach ($maps[$node] as $node_neighbor) {
+		foreach ($dps[$node] as $node_neighbor) {
 			// 探索済み
 			if($dists[$node_neighbor] !== -1) {
 				continue;

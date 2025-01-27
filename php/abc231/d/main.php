@@ -25,26 +25,26 @@ for($i = 0; $i < $n; $i++) {
 }
 
 function search($node) {
-    global $visiteds, $maps, $end_count;
+    global $visiteds, $dps, $end_count;
 
     // 再帰完了条件
     if($visiteds[$node] === true) {
         return;
     }
     $visiteds[$node] = true;
-    if(isset($maps[$node]) === false) {
+    if(isset($dps[$node]) === false) {
         $end_count = 2;
         return;
     }
-    if(count($maps[$node]) === 1) {
+    if(count($dps[$node]) === 1) {
         $end_count += 1;
     }
-    if(count($maps[$node]) > 2) {
+    if(count($dps[$node]) > 2) {
         echo 'No' . PHP_EOL;
         exit();
     }
 
-    foreach ($maps[$node] as $neighbor_node) {
+    foreach ($dps[$node] as $neighbor_node) {
         search($neighbor_node);
     }
 }

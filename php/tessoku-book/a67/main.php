@@ -3,19 +3,19 @@
 // 入力の読み込み
 fscanf(STDIN, "%d %d", $n, $M);
 
-$A = [];
-$B = [];
-$C = [];
+$a = [];
+$b = [];
+$c = [];
 
 // 辺の情報を読み込む
 for ($i = 1; $i <= $M; $i++) {
-	fscanf(STDIN, "%d %d %d", $A[$i], $B[$i], $C[$i]);
+	fscanf(STDIN, "%d %d %d", $a[$i], $b[$i], $c[$i]);
 }
 
 // 辺を長さの小さい順にソートする
 $graphs = [];
 for ($i = 1; $i <= $M; $i++) {
-	$graphs[] = [$A[$i], $B[$i], $C[$i]];
+	$graphs[] = [$a[$i], $b[$i], $c[$i]];
 }
 usort($graphs, function($x, $y) {
 	// 昇順ソート($cost)
