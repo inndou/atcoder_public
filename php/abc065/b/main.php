@@ -13,16 +13,16 @@ $pos_pre = 2;
 $visited = [];
 $ans = PHP_INT_MAX;
 function hoge($pos_pre, $count) {
-	global $map_tmps, $dists, $anss;
+	global $map_tmps, $nest_nums, $anss;
 	// 完了条件
 	if($pos_pre === 1) {
 		$anss = min($anss, $count);
 		return;
 	}
-	if(isset($dists[$pos_pre])){
+	if(isset($nest_nums[$pos_pre])){
 		return;
 	}
-	$dists[$pos_pre] = true;
+	$nest_nums[$pos_pre] = true;
 	if(!isset($map_tmps[$pos_pre])) {
 		return;
 	}

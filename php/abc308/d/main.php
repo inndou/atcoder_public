@@ -21,7 +21,7 @@ search(0, 0, 's');
 echo 'No' . PHP_EOL;
 
 function search(int $y, int $x, string $char_prev) { // TODO 配列のコピー
-	global $dps, $dists, $ys, $xs, $h, $w;
+	global $dps, $nest_nums, $ys, $xs, $h, $w;
 
 	// 再帰完了条件
 	if($y === $h - 1 && $x === $w - 1) {
@@ -54,11 +54,11 @@ function search(int $y, int $x, string $char_prev) { // TODO 配列のコピー
 		}
 
 		// 探索済み
-		if($dists[$y_neighbor][$x_neighbor] === true) { // グローバルなバックトラック
+		if($nest_nums[$y_neighbor][$x_neighbor] === true) { // グローバルなバックトラック
 			return;
 		}
 
-		$dists[$y_neighbor][$x_neighbor] = true;
+		$nest_nums[$y_neighbor][$x_neighbor] = true;
 
 		search($y_neighbor, $x_neighbor, $char_cur);
 	}
