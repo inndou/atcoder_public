@@ -15,29 +15,36 @@ for($i = 0; $i < $m; $i++) {
     $graphs[$bs[$i] - 1][] = $as[$i] - 1;
 }
 
-$queue = new SplQueue();
-$queue->enqueue(0);
-
 $parities = array_fill(0, $n, null);
-$parities[0] = 0;
+for($i = 0; $i < $n; $i++) {
+    // 探索した連結はスキップ
+    if($parities[$i] !== null) {
+        continue;
+    }
 
-while ($queue->isEmpty() === false) {
-    $node = $queue->dequeue();
-    $parity = $parities[$node];
+    $queue = new SplQueue();
+    $queue->enqueue($i);
 
-    foreach ($graphs[$node] as $node_neighbor) {
-        // 探索済み
-        if($parities[$node_neighbor] !== null) {
-            if($parities[$node_neighbor] === $parity) {
-                echo 'No' . PHP_EOL;
-                exit();
-            } else {
-                continue;
+    $parities[$i] = 0;
+
+    while ($queue->isEmpty() === false) {
+        $node = $queue->dequeue();
+        $parity = $parities[$node];
+
+        foreach ($graphs[$node] as $node_neighbor) {
+            // 探索済み
+            if ($parities[$node_neighbor] !== null) {
+                if ($parities[$node_neighbor] === $parity) {
+                    echo 'No' . PHP_EOL;
+                    exit();
+                } else {
+                    continue;
+                }
             }
-        }
 
-        $queue->enqueue($node_neighbor);
-        $parities[$node_neighbor] = $parity - 1;
+            $queue->enqueue($node_neighbor);
+            $parities[$node_neighbor] = $parity - 1;
+        }
     }
 }
 
