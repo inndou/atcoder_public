@@ -9,32 +9,60 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //}
 
 
-$primes = generatePrimes($m);
-$prime_true_dists = [];
-foreach ($primes as $prime) {
-    $prime_true_dists[$prime] = true;
-}
-foreach($primes as $prime) {
-    for($j = 0; $j < $n; $j++){
-        if($as[$j] % $prime === 0) {
-            $prime_true_dists[$prime] = false;
-            break;
-        }
+$all_primes = [];
+foreach($as as $a ) {
+    $primes = primeFactorization($a);
+    foreach($primes as $prime => $count) {
+        $all_primes[$prime] = true;
     }
 }
 
-$anss = [];
-foreach ($prime_true_dists as $prime => $bool) {
-    if($bool === true) {
-        for($i = $prime; $i <= $m; $i += $prime) {
-            $anss[$i] = true;
-        }
-    }
-}
+// TODO 上記でTLEになるかどうか
 
-echo count($anss) + 1 . PHP_EOL;
-echo '1' . PHP_EOL;
-echo implode(PHP_EOL, array_keys($anss)) . PHP_EOL;
+//$is_checkeds = array_fill(1, $m, false);
+//foreach ($all_primes as $prime => $bool) {
+//    for($i = $prime; $i <= $m; $i += $prime) {
+//        $is_checkeds[$i] = true;
+//    }
+//}
+//
+//$anss = [];
+//for($i = 1; $i <= $m; $i++) {
+//    if($is_checkeds[$i] === false) {
+//        $anss[] = $i;
+//    }
+//}
+//
+//echo count($anss) . PHP_EOL;
+//echo implode("\n", $anss) . PHP_EOL;
+
+
+
+//$prime_true_dists = [];
+//foreach ($primes as $prime) {
+//    $prime_true_dists[$prime] = true;
+//}
+//foreach($primes as $prime) {
+//    for($j = 0; $j < $n; $j++){
+//        if($as[$j] % $prime === 0) {
+//            $prime_true_dists[$prime] = false;
+//            break;
+//        }
+//    }
+//}
+//
+//$anss = [];
+//foreach ($prime_true_dists as $prime => $bool) {
+//    if($bool === true) {
+//        for($i = $prime; $i <= $m; $i += $prime) {
+//            $anss[$i] = true;
+//        }
+//    }
+//}
+//
+//echo count($anss) + 1 . PHP_EOL;
+//echo '1' . PHP_EOL;
+//echo implode(PHP_EOL, array_keys($anss)) . PHP_EOL;
 
 function primeFactorization($n) {
     $factors = [];

@@ -1,29 +1,32 @@
 import sys
 
+#n = int(input())
 n, k = map(int, input().split())
 a_s = list(map(int, input().split()))
+#a_s = []
+#for i in range(n):
+#    a_s.insert(list(input().split())
 
-# import pydevd_pycharm
-# pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
+a_sorteds = [[] for _ in range(k)]
+for i in range(n):
+    a_sorteds[i % k].append(a_s[i])
 
-if n > k * 2:
-    outside_max = -sys.maxsize
-    outside_min = sys.maxsize
-    inside_max = -sys.maxsize
-    inside_min = sys.maxsize
+for i in range(k):
+    a_sorteds[i].sort()
 
-    # TODO 並び替えた時の真ん中の値にinsideが全部入るか
-    for i in range(n):
-        if i < k:
-            # outside
-            outside_max = max(outside_max, a_s[i])
-            outside_min = max(outside_min, a_s[i])
-        elif n - i < k:
-            # outside
-            outside_max = max(outside_max, a_s[i])
-            outside_min = max(outside_min, a_s[i])
-        else:
-            # inside
-            inside_max = max(inside_max, a_s[i])
-            inside_min = max(inside_min, a_s[i])
+for i in range(n):
+    a_s[i] = a_sorteds[i % k][i // k]
 
+isSorted = True
+a_prev = -sys.maxsize
+for i in range(n):
+    a = a_s[i]
+    if(a < a_prev):
+        isSorted = False
+        break
+    a_prev = a
+
+if isSorted:
+    print("Yes")
+else:
+    print("No")
