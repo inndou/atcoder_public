@@ -33,6 +33,10 @@ while len(que) > 0:
     [height, width] = que.popleft()
     dist = dists[height][width]
 
+    # 加湿の限界(現在地)
+    if dists[height][width] == d:
+        continue
+
     for i in range(4):
         neighbor_height = height + ys[i]
         neighbor_width = width + xs[i]
@@ -47,10 +51,6 @@ while len(que) > 0:
 
         # 壁
         if maps[neighbor_height][neighbor_width] == "#":
-            continue
-
-        # 加湿の限界(現在地)
-        if dists[height][width] == d:
             continue
 
         dists[neighbor_height][neighbor_width] = dist + 1

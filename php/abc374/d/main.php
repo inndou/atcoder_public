@@ -14,7 +14,7 @@ $ans = PHP_INT_MAX;
 search([], [0, 0], 0);
 
 function search($visiteds, $starts, $time) {
-    global $n, $s, $t, $dps, $ans;
+    global $n, $s, $str, $dps, $ans;
 
     // 再帰完了条件
     if(count($visiteds) >= $n) {
@@ -35,11 +35,11 @@ function search($visiteds, $starts, $time) {
         [$a, $b, $c, $d] = $dps[$i];
 
         // $a → $c
-        $dist_cur = $time + calcDist($x_pre, $y_pre, $a, $b, $c, $d, $s, $t);
+        $dist_cur = $time + calcDist($x_pre, $y_pre, $a, $b, $c, $d, $s, $str);
         search( $visit_tmps, [$c, $d], $dist_cur);
 
         // $c → $a
-        $dist_cur = $time + calcDist($x_pre, $y_pre, $c, $d, $a, $b, $s, $t);
+        $dist_cur = $time + calcDist($x_pre, $y_pre, $c, $d, $a, $b, $s, $str);
         search( $visit_tmps, [$a, $b], $dist_cur);
     }
 }
