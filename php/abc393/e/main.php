@@ -38,10 +38,10 @@ foreach ($as as $a) {
         $dists[$factor] += $count; // 自分の分を戻す
     }
     echo $ans . PHP_EOL;
+
 }
 
 
-$hoge = '';
 
 
 function primeFactorization(int $n): array {
