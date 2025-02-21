@@ -14,24 +14,29 @@ for i in range(m):
 node_numbers: list[int] = [-1] * n
 node_numbers[0] = 0
 visiteds: list[bool] = [False] * n
-visiteds[0] = True
 
 
-que = deque()
-que.append(0)
+for i in range(n):
+    if visiteds[i]:
+        continue
 
-while(len(que) > 0):
-    node: int = que.popleft()
-    node_number: int = node_numbers[node]
+    visiteds[i] = True
 
-    for neighbor_node, weight in graphs[node].items():
-        # 探索済み
-        if visiteds[neighbor_node] == True:
-            continue
+    que = deque()
+    que.append(i)
 
-        visiteds[neighbor_node] = True
-        que.append(neighbor_node)
-        node_numbers[neighbor_node] = node_number + weight
+    while len(que) > 0:
+        node: int = que.popleft()
+        node_number: int = node_numbers[node]
+
+        for neighbor_node, weight in graphs[node].items():
+            # 探索済み
+            if visiteds[neighbor_node] == True:
+                continue
+
+            visiteds[neighbor_node] = True
+            que.append(neighbor_node)
+            node_numbers[neighbor_node] = node_number + weight
 
 max_value = -sys.maxsize
 min_value = sys.maxsize
