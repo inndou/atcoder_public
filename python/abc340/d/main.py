@@ -10,8 +10,15 @@ n = int(input())
 graphs = [{} for _ in range(n - 1)]
 for i in range(n - 1):
     a, b, x = map(int, input().split())
-    graphs[i][i + 1] = a
-    graphs[i][x - 1] = b
+    if i + 1 in graphs[i]:
+        graphs[i][i + 1] = min(graphs[i][i + 1], a)
+    else:
+        graphs[i][i + 1] = a
+
+    if x - 1 in graphs[i]:
+        graphs[i][x - 1] = min(graphs[i][x - 1], b)
+    else:
+        graphs[i][x - 1] = b
 
 # ダイクストラ
 que = []

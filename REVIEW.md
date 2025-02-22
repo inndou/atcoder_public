@@ -1,3 +1,7 @@
+
+#### 2025/02/22
+https://atcoder.jp/contests/abc340/tasks/abc340_d
+
 #### 2025/02/08
 https://atcoder.jp/contests/abc355/tasks/abc355_d
 
