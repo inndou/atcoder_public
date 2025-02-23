@@ -38,10 +38,10 @@ function calc(int $i_prev): int {
 }
 
 function add($i_prev, $div, &$sum) {
-	global $dp;
+	global $dps;
 	$i_cur = intdiv($i_prev ,$div);
-	if(isset($dp[$i_cur]) === false) {
-		$dp[$i_cur] = calc($i_cur);
+	if(isset($dps[$i_cur]) === false) {
+		$dps[$i_cur] = calc($i_cur);
 	}
-	$sum += $dp[$i_cur];
+	$sum += $dps[$i_cur];
 }

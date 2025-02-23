@@ -24,25 +24,25 @@ if(isset($dp[$n]) === true) {
 }
 
 function search($x) {
-	global $mod, $dp;
+	global $mod, $dps;
 
 	$upper = intdiv(($x + 1), 2);
 	$lower = intdiv($x, 2);
 
 	$value = 1;
-	if(isset($dp[$upper]) === true) {
-		$value *= $dp[$upper] % $mod;
+	if(isset($dps[$upper]) === true) {
+		$value *= $dps[$upper] % $mod;
 	} else {
 		$value *= search($upper) % $mod;
 	}
 
-	if(isset($dp[$lower]) === true) {
-		$value *= $dp[$lower] % $mod;
+	if(isset($dps[$lower]) === true) {
+		$value *= $dps[$lower] % $mod;
 	} else {
 		$value *= search($lower) % $mod;
 	}
 
-	$dp[$x] = $value % $mod;
+	$dps[$x] = $value % $mod;
 
 	return $value % $mod;
 }

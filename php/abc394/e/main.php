@@ -14,19 +14,22 @@ while ($stdin = trim(fgets(STDIN))) {
 }
 
 for($i = 0; $i < $n; $i++) {
+    $anss = [];
     for($j = 0; $j < $n; $j++) {
         $ans = PHP_INT_MAX;
-        dfs($i, $j, '', []);
+        $visited1s = [];
+        $visited2s = [];
+        dfs($i, $j, '', [], []);
         if($ans === PHP_INT_MAX) {
-            echo -1 . PHP_EOL;
+            $anss[] = -1;
         } else {
-            echo $ans . PHP_EOL;
+            $anss[] = $ans;
         }
     }
+    echo implode(' ', $anss) . PHP_EOL;
 }
 
-// TODO 2買いの巡回
-function dfs($pos, $goal, $string, $visiteds) {
+function dfs($pos, $goal, $string, $visited1s, $visited2s) {
     global $graphs, $ans;
 
     // 再帰完了条件
@@ -37,7 +40,30 @@ function dfs($pos, $goal, $string, $visiteds) {
         return;
     }
 
+    $visited1s[$pos] ??= 0;
+    $visited1s[$pos]++;
+    $visited2s[$pos] ??= 0;
+    $visited2s[$pos]++;
+
     foreach ($graphs[$pos] as $pos_neighbor => $a) {
-         dfs($pos_neighbor, $goal, $string . $a, $visiteds);
+        if($visited1s[$pos] >= 1) {
+            continue;
+        }
+        if($a == '-') {
+            continue;
+        }
+
+        dfs($pos_neighbor, $goal, $string . $a, $visited1s, $visited2s);
+    }
+
+    foreach ($graphs[$pos] as $pos_neighbor => $a) {
+        if($visited2s[$pos] >= 2) {
+            continue;
+        }
+        if($a == '-') {
+            continue;
+        }
+
+        dfs($pos_neighbor, $goal, $string . $a, $visited1s, $visited2s);
     }
 }
