@@ -1,7 +1,7 @@
 #include <iostream>
 #include <set>
 #include <vector>
-
+#include <memory_resource>
 
 int bisecleft(const int* xs, int l, int n) {
   int ok = -1;
@@ -37,34 +37,36 @@ int main() {
   // std::cin >> n;
   int n, w, l, r;
   std::cin >> n >> w >> l >> r;
-  int xs[n];
+  int xs[n + 1];
   for(int i = 0; i < n; i++) {
   	std::cin >> xs[i];
   }
+  xs[n] = w;
 
-  std::pmr::vector<std::set<int>> graphs(n, std::set<int>());
+  std::vector<std::set<long>> graphs(n + 1, std::set<long>());
+  long mod = 1000000007;
 
-  for(int i = 0; i < n; i++)
+  for(int i = 0; i < n + 1; i++)
   {
-    int left = bisecleft(xs, l + xs[i], n) + 1;
-    int right = bisecright(xs, r + xs[i], n) - 1;
+    int left = bisecleft(xs, l + xs[i], n + 1) + 1;
+    int right = bisecright(xs, r + xs[i], n + 1) - 1;
     for (int j = left; j <= right; j++)
     {
       graphs[i].insert(j);
     }
   }
 
-  std::vector<int> dp(n, 0);
+  std::vector<int> dp(n + 1, 0);
   dp[0] = 1;
-  for (int i = 0; i < n; i++)
+  for (int i = 0; i < n + 1; i++)
   {
     for (int j : graphs[i])
     {
-      dp[j] += dp[i];
+      dp[j] += dp[i] % mod;
     }
   }
 
-  int hoge = 0;
+  std::cout << dp[n] << std::endl;
 }
 
 
