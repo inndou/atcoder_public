@@ -1,4 +1,4 @@
-from bisect import bisect_left
+from bisect import bisect_left, insort
 
 l, q = map(int, input().split())
 
@@ -8,12 +8,11 @@ for i in range(q):
     c, x = map(int, input().split())
 
     if c == 1:
-        cuts.append(x)
+        insort(cuts, x)
     else:
         if len(cuts) == 0:
             print(l)
         else:
-            cuts.sort()
             cut_left_idx = bisect_left(cuts, x)
             if cut_left_idx == 0: # 一番左のとき
                 print(cuts[cut_left_idx])
