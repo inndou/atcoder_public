@@ -12,7 +12,7 @@ const mainTessokuA56 = () => {
 	const base  = 100n;
 
 
-	const s_ords = [];
+	const s_ords: bigint[] = [];
 	for(let i = 0; i < n; i++) {
 		s_ords[i] = BigInt(s[i].charCodeAt(0))
 	}
@@ -31,7 +31,7 @@ const mainTessokuA56 = () => {
 	}
 
 	for(let i = 0; i < q; i++) {
-		const [a, b, c, d] = stdins[i + 2].trim().split(" ");
+		const [a, b, c, d] = stdins[i + 2].trim().split(" ").map(Number);
 
 		let ab_hash = (fullHashes[b] - fullHashes[a - 1] * hundredToNPowers[b - a + 1] % mod + mod) % mod;
 		let cd_hash = (fullHashes[d] - fullHashes[c - 1] * hundredToNPowers[d - c + 1] % mod + mod) % mod;
