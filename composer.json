@@ -1,6 +1,7 @@
 {
   "require": {
     "ext-gmp": "*",
-    "ext-ctype": "*"
+    "ext-ctype": "*",
+    "ext-ds": "*"
   }
 }

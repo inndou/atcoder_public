@@ -1,7 +1,4 @@
 
-# import pydevd_pycharm
-# pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
-
 class UnionFind:
     def __init__(self, n: int):
         self.__root_node_sizes = [1] * n
@@ -13,10 +10,9 @@ class UnionFind:
             return node
 
         nodes = []
-        nodes.append(node)
         while self.__node_root_nodes[node] != -1:
-            node = self.__node_root_nodes[node]
             nodes.append(node)
+            node = self.__node_root_nodes[node]
 
         for node_value in nodes:
             self.__node_root_nodes[node_value] = node
@@ -77,6 +73,9 @@ def main() -> None:
 
     root_nodes = union_find.get_root_nodes()
     loop_nodes = []
+    import pydevd_pycharm
+    pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
+
     for root_node in root_nodes:
         node = root_node
         is_first_loop = True
@@ -90,6 +89,7 @@ def main() -> None:
                 break
 
             is_first_loop = False
+            node = graphs[node][0]
 
 
     print(len(loop_nodes), end=' ')
