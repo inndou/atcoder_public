@@ -12,36 +12,30 @@ const mainTessokuA56 = () => {
 	const base  = 100n;
 
 
-	const s_ords: bigint[] = [];
-	for(let i = 0; i < n; i++) {
-		s_ords[i] = BigInt(s[i].charCodeAt(0))
-	}
-
-	const hundredToNPowers: bigint[] = [];
-	hundredToNPowers[0] = 1n;
-	for(let i = 1; i <= n; i++) {
-		// hundredToNPowers[i] = base ** i % mod;
+	const hundredToNPowers: bigint[] = []
+	hundredToNPowers[0] = 1n
+	for(let i = 1; i <= s.length; i++) {
 		hundredToNPowers[i] = hundredToNPowers[i - 1] * base % mod;
 	}
 
 	const fullHashes: bigint[] = []
-	fullHashes[0] = 0n;
-	for(let i = 1; i <= n; i++) {
-		fullHashes[i] = (fullHashes[i - 1] * base + s_ords[i - 1]) % mod
+	fullHashes[0] = 0n
+	for(let i = 1; i <= s.length; i++) {
+		fullHashes[i] = (fullHashes[i - 1] * base + BigInt(s[i - 1].codePointAt(0))) % mod;
 	}
 
 	for(let i = 0; i < q; i++) {
-		const [a, b, c, d] = stdins[i + 2].trim().split(" ").map(Number);
-
-		let ab_hash = (fullHashes[b] - fullHashes[a - 1] * hundredToNPowers[b - a + 1] % mod + mod) % mod;
-		let cd_hash = (fullHashes[d] - fullHashes[c - 1] * hundredToNPowers[d - c + 1] % mod + mod) % mod;
-		if(ab_hash === cd_hash) {
+		let [a, b, c, d] = stdins[i + 2].trim().split(" ").map(Number);
+		const hashAB = (fullHashes[b] - fullHashes[a - 1] * hundredToNPowers[b - a + 1] % mod + mod) % mod;
+		const hashCD = (fullHashes[d] - fullHashes[c - 1] * hundredToNPowers[d - c + 1] % mod + mod) % mod;
+		if(hashAB === hashCD) {
 			console.log('Yes');
 		} else {
 			console.log('No');
 		}
-
 	}
+
+
 }
 
 mainTessokuA56();
