@@ -54,44 +54,40 @@ for ($i = 0; $i < $n; $i++) {
 
 outputAns();
 
+echo calculateScore();
 
+
+function calculateScore(): int {
+    global $l, $abs, $ts;
+
+    $score_sum = 0;
+    $pos_counts = [];
+    $pos = 0;
+    for ($i = 0; $i < $l; $i++) {
+        $pos_pre = $pos;
+        $pos_count_pre = $pos_counts[$pos_pre] ?? 0;
+        // 奇数偶数による$a, $bの割り当て
+        if($pos_count_pre % 2 === 1) {
+            $pos = $abs[$pos][0];
+        } else {
+            $pos = $abs[$pos][1];
+        }
+
+        $pos_counts[$pos_pre] ??= 0;
+        $pos_counts[$pos_pre]++;
+    }
+
+    foreach ($pos_counts as $pos => $pos_count) {
+        $score = 10 ** 6 - abs($pos_count - $ts[$pos]);
+        $score_sum += $score;
+    }
+    return $score_sum;
+}
 
 function initializeAB(): int {
     // 比例に応じたランダム割り当て
     global $deploys;
-
-    $result = array_pop($deploys);
-
-//    // 初期の累積和による割り当て
-//    global $t_cums, $deploys, $deploy_limits;
-//    $need_loop_again = true;
-//    while ($need_loop_again) {
-//        $need_loop_again = false;
-//        $random_number = random_int(1, 500000);
-//        $ok = 0;
-//        $ng = count($t_cums);
-//        while ($ng - $ok > 1) {
-//            $mid = intdiv($ok + $ng, 2);
-//            if ($t_cums[$mid] <= $random_number) {
-//                $ok = $mid;
-//            } else {
-//                $ng = $mid;
-//            }
-//        }
-//        $result = $ok;
-//
-//        $deploy_pre = $deploys[$result] ??= 0;
-//        $deploy_limit = $deploy_limits[$result];
-//        if ($deploy_pre < $deploy_limit) {
-//            // ok
-//            $deploy_limits[$result]--;
-//        } else {
-//            // ng
-//            $need_loop_again = true;
-//        }
-//    }
-
-    return $result;
+    return array_pop($deploys);
 };
 
 function outputAns(): void {
