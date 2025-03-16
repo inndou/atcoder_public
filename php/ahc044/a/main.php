@@ -52,10 +52,45 @@ for ($i = 0; $i < $n; $i++) {
     $abs[] = [$a, $b];
 }
 
+// 100回のループでok
+$try_max = 100;
+$score_max = calculateScore();
+for($i = 0; $i < 100; $i++) {
+    $abs_tmps = $abs;
+    $abs = tryChange($abs);
+    $score = calculateScore();
+    // 局所探索法
+    if($score > $score_max) { // 採用
+        $score_max = $score;
+    } else { // 不採用
+        $abs = $abs_tmps;
+    }
+}
+$score = calculateScore();
+
+// tryChange
+function tryChange($abs) {
+    $rand_start = random_int(0, 100);
+    $rand_stop = random_int(0, 100);
+    if($rand_start > $rand_stop) {
+        [$rand_start, $rand_stop] = [$rand_stop, $rand_start];
+    }
+    $abs_prefix = array_slice($abs, 0, $rand_start);
+    $abs_middle = array_slice($abs, $rand_start, $rand_stop - $rand_start);
+    $abs_suffix = array_slice($abs, $rand_stop);
+
+    // 逆にする
+    $abs_middle = array_reverse($abs_middle);
+
+    $abs = array_merge($abs_prefix, $abs_middle, $abs_suffix);
+    return $abs;
+}
+
+
+
+
+
 outputAns();
-
-echo calculateScore();
-
 
 function calculateScore(): int {
     global $l, $abs, $ts;
