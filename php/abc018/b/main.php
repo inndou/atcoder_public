@@ -22,5 +22,7 @@ foreach ($lrs as $lr) {
 
 echo $s . PHP_EOL;
 
+$a ??= 1;
+
 
 

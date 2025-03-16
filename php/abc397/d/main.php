@@ -23,7 +23,7 @@ for($y = 1; $y ** 3 <= 10 ** 18; $y++) {
         }
     }
 
-    if(gmp_cmp(gmp_add($n, gmp_pow($y, 3)), gmp_pow($ok,3)) == 0) {
+    if($n + $y ** 3 == $ok ** 3) {
         echo "{$ok} {$y}\n";
         exit;
     }
