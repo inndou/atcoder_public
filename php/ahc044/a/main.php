@@ -57,13 +57,20 @@ $try_max = 100;
 $score_max = calculateScore();
 for($i = 0; $i < 100; $i++) {
     $abs_tmps = $abs;
-    $abs = tryChange($abs);
-    $score = calculateScore();
-    // 局所探索法
+    $abs = tryChange($abs); // 0.4s 100回
+    $score = calculateScore(); // 13s 100回
+
+    // 焼きなまし法
+    $temperature = 1000 * (1 - $i / $try_max);
     if($score > $score_max) { // 採用
         $score_max = $score;
     } else { // 不採用
-        $abs = $abs_tmps;
+        $probability = exp(($score - $score_max) / $temperature);
+        if($probability > (random_int(0, getrandmax()) / getrandmax())) { // 採用
+            $score_max = $score;
+        } else { // 負債威容
+            $abs = $abs_tmps;
+        }
     }
 }
 $score = calculateScore();
