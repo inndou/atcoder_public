@@ -11,9 +11,9 @@ const mainTessokuA21 = () => {
 		pas[i] = [p - 1, a];
 	}
 
-	const dps = Array.from({length: n}, () => Array(n).fill(0))
+	const dps = Array.from({length: n}, () => Array(n).fill(0));
 	for(let length = n - 2; length >= 0; length--) {
-		for(let l = 0; l <= n - length; l++) {
+		for(let l = 0; l < n - length; l++) {
 			const r = l + length;
 
 			let score1 = 0; // l
@@ -31,6 +31,8 @@ const mainTessokuA21 = () => {
 				dps[l][r] = dps[l][r + 1] + score2;
 			} else if (r === n - 1) {
 				dps[l][r] = dps[l - 1][r] + score1;
+			} else {
+				console.log(l, r)
 			}
 		}
 	}
