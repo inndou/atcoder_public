@@ -35,6 +35,7 @@ for($i = 0; $i < $t; $i++) {
             $as[$pair_pos] = $a_to_change;
 
             $a_pair_poss[$a_to_change][0] = $pair_pos;
+            sort($a_pair_poss[$a_to_change]);
             $a_pair_poss[$a][1] = $pos;
 
             $ans++;
