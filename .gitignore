@@ -1,9 +1,6 @@
 .idea/
 node_modules/
-
 test/
-
-contest.acc.json
 
 # Added by cargo
 
