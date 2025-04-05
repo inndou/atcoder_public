@@ -5,11 +5,12 @@
  * $n 都市数
  * $m 都市のグループ数
  * $q クエリの最大
- * $l クエリを行える都市数の最大
+ * $l クエリを行える都市数の最大(未使用)
  * $w 都市の座標の縦横幅の最大
  */
 fscanf(STDIN, "%d %d %d %d %d", $n, $m, $q, $l, $w);
 
+// $ga グループ内の都市数
 $gs = array_map('intval', explode(" ", trim(fgets(STDIN))));
 
 $lxs = $rxs = $lys = $rys = [];
@@ -30,15 +31,18 @@ for ($i = 0; $i < $n; $i++) {
 }
 
 // 都市を並び替え
+/*
+ * 並び替えることである程度近い順になることを期待
+ */
 $cities = range(0, $n - 1);
-usort($cities, function ($i, $j) use ($x_centers, $y_centers) {
+usort($cities, function ($i, $j) use ($x_centers, $y_centers) { // x順 → y順
     if ($x_centers[$i] === $x_centers[$j]) {
         return $y_centers[$i] - $y_centers[$j];
     }
     return $x_centers[$i] - $x_centers[$j];
 });
 
-// グループ分け
+// 都市をグループ分け
 $groups = [];
 $start_idx = 0;
 foreach ($gs as $g) {
@@ -48,15 +52,14 @@ foreach ($gs as $g) {
 
 // クエリからエッジの取得
 $edges = [];
-for ($k = 0; $k < $m; $k++) {
-    $edges[$k] = array();
-    for ($i = 0; $i < $gs[$k] - 1; $i += 2) {
-        if ($i < $gs[$k] - 2) {
+for ($k = 0; $k < $m; $k++) { // グループ毎
+    $edges[$k] = [];
+    for ($i = 0; $i < $gs[$k] - 1; $i += 2) { // グループ内の都市数毎
+        if ($i < $gs[$k] - 2) { // 3要素とれる
             // グループ内の部分配列を取得（3要素）
-            $slice = array_slice($groups[$k], $i, 3);
-            $ret = query($slice);  // query() は別途定義する必要があります
-            // $ret が配列である前提でマージ
-            $edges[$k] = array_merge($edges[$k], $ret);
+            $city_3s = array_slice($groups[$k], $i, 3);
+            $result_edges = query($city_3s);
+            $edges[$k] = array_merge($edges[$k], $result_edges);
         } else {
             // 最後の2要素のペア
             $edges[$k][] = array_slice($groups[$k], $i, 2);
@@ -64,6 +67,31 @@ for ($k = 0; $k < $m; $k++) {
     }
 }
 
-// 結果の出力
-answer($groups, $edges);  // answer() も別途定義する必要があります
+answer($groups, $edges);
+
+function query(array $cs): array {
+    // クエリ送信
+    echo '? ' . count($cs) . ' ' . implode(' ', $cs) . PHP_EOL;
+    flush();
+
+    // クエリ受信
+    $result_edges = [];
+    $edge_number = count($cs) - 1;
+    for ($i = 0; $i < $edge_number; $i++) {
+        $result_edges[] = array_map('intval', explode(' ', trim(fgets(STDIN))));
+    }
+    return $result_edges;
+}
+
+function answer(array $groups, array $edges): void {
+    // 答えの送信
+    echo '!' . PHP_EOL;
+    foreach ($groups as $i => $group) {
+        echo implode(' ', $group) . PHP_EOL;
+        foreach ($edges[$i] as $edge_values) {
+            echo implode(' ', $edge_values) . PHP_EOL;
+        }
+    }
+}
+
 
