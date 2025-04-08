@@ -12,14 +12,14 @@ for($i = 0; $i < $n; $i++) {
 $ans = 0;
 $halves = [];
 function knapsack($i, $weight, $half_count): void {
-	global $n, $x, $ws, $sum, $halves;
+	global $n, $x_centers, $ws, $sum, $halves;
 
 	// 再帰完了条件
-	if($weight === $x) {
+	if($weight === $x_centers) {
 		$sum++;
 		return;
 	}
-	if($weight > $x) {
+	if($weight > $x_centers) {
 		return;
 	}
 	if($i === $half_count) {

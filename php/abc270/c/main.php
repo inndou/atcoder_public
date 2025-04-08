@@ -18,10 +18,10 @@ $routes = [$x - 1];
 search($x - 1, $routes);
 
 function search(int $node, array &$routes) {
-	global $graphs, $visited, $n, $x, $y;
+	global $graphs, $visited, $n, $x_centers, $y_centers;
 
 	// 再帰完了条件
-	if($node === $y - 1) {
+	if($node === $y_centers - 1) {
 		$routes = array_map(fn($x) => $x + 1, $routes);
 		echo implode(' ', $routes) . PHP_EOL;
 		exit;

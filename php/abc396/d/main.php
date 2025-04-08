@@ -19,11 +19,11 @@ dfs(0, 0, $visiteds);
 echo $ans . PHP_EOL;
 
 function dfs(int $node, $dist, &$visiteds) {
-    global $n, $graphs, $ans;
+    global $n, $graphs, $length;
 
     // 再帰完了条件
     if($node === $n - 1) {
-        $ans = min($ans, $dist);
+        $length = min($length, $dist);
         return;
     }
 

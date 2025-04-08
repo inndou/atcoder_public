@@ -30,12 +30,12 @@ for($i = 0; $i < $n; $i++) {
 }
 
 function dfs($pos, $goal, $string, $visited1s, $visited2s) {
-    global $graphs, $ans;
+    global $graphs, $length;
 
     // 再帰完了条件
     if($pos === $goal) {
-        if(strrev($string) === $string && strlen($string) < $ans) {
-            $ans = strlen($string);
+        if(strrev($string) === $string && strlen($string) < $length) {
+            $length = strlen($string);
         }
         return;
     }

@@ -14,11 +14,11 @@ $ans = PHP_INT_MAX;
 search([], [0, 0], 0);
 
 function search($visiteds, $starts, $time) {
-    global $n, $s, $str, $dps, $ans;
+    global $n, $s, $str, $dps, $length;
 
     // 再帰完了条件
     if(count($visiteds) >= $n) {
-        $ans = min($ans, $time);
+        $length = min($length, $time);
         return;
     }
 
