@@ -8,4 +8,8 @@ read -r a b;
 #	as+=("$line");
 #done;
 
-echo "scale=5;(${a} - ${b}) / 3 + ${b}" | bc;
+SCALE=100000
+a=$((a * SCALE))
+b=$((b * SCALE))
+x=$(((a - b) / 3 + b));
+printf "%d.%05d\n" $((x / SCALE)) $((x % SCALE));

@@ -49,24 +49,53 @@ while ($queue->isEmpty() === false) {
             continue;
         }
 
+//        if($y == 6 && $x ==3) {
+//            $hoge = '';
+//        }
+
         // コスト
         if($grids[$neighbor_y][$neighbor_x] === '#') { // 壁
             // 壁の変形
             $neighbor_dist = 1;
-            // 1又は2進む
+            // 1進む
+            // コストの比較
+            if ($dists[$neighbor_y][$neighbor_x] > $dists[$y][$x] + $neighbor_dist) {
+                // 未探索
+                $dists[$neighbor_y][$neighbor_x] = $dists[$y][$x] + $neighbor_dist;
+                $queue->insert([$neighbor_y, $neighbor_x], -$dists[$neighbor_y][$neighbor_x]);
+            }
+
+
+            // 2進む
+            $neighbor_y += $ys[$i];
+            $neighbor_x += $xs[$i];
+
+            // 範囲外
+            if($neighbor_y < 0 || $h <= $neighbor_y || $neighbor_x < 0 || $w <= $neighbor_x) {
+                continue;
+            }
+            // コストの比較
+            if ($dists[$neighbor_y][$neighbor_x] <= $dists[$y][$x] + $neighbor_dist) {
+                continue;
+            }
+
+            // 未探索
+            $dists[$neighbor_y][$neighbor_x] = $dists[$y][$x] + $neighbor_dist;
+            $queue->insert([$neighbor_y, $neighbor_x], -$dists[$neighbor_y][$neighbor_x]);
+
         } else { // 通常
             $neighbor_dist = 0;
-        }
 
-        // コストの比較
-        if ($dists[$neighbor_y][$neighbor_x] <= $dists[$y][$x] + $neighbor_dist) {
-            continue;
-        }
+            // コストの比較
+            if ($dists[$neighbor_y][$neighbor_x] <= $dists[$y][$x] + $neighbor_dist) {
+                continue;
+            }
 
-        // 未探索
-        $dists[$neighbor_y][$neighbor_x] = $dists[$y][$x] + $neighbor_dist;
-        $queue->insert([$neighbor_y, $neighbor_x], -$dists[$neighbor_y][$neighbor_x]);
+            // 未探索
+            $dists[$neighbor_y][$neighbor_x] = $dists[$y][$x] + $neighbor_dist;
+            $queue->insert([$neighbor_y, $neighbor_x], -$dists[$neighbor_y][$neighbor_x]);
+        }
     }
 }
 
-$hoge = '';
+echo $dists[$c][$d] . PHP_EOL;

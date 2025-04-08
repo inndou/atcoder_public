@@ -2,10 +2,10 @@
 
 // $n 都市数
 /*
- * $n 都市数
- * $m 都市のグループ数
- * $q クエリの最大
- * $l クエリを行える都市数の最大(未使用)
+ * $n 都市数 800
+ * $m 都市のグループ数 1 ~ 400
+ * $q クエリの最大 400
+ * $l クエリを行える都市数の最大 3 ~ 15
  * $w 都市の座標の縦横幅の最大
  */
 fscanf(STDIN, "%d %d %d %d %d", $n, $m, $q, $l, $w);
@@ -64,6 +64,7 @@ foreach ($gs as $g) {
         $city_count = $cities[$i];
         if($is_selected_cities[$city_count] === false) {
             $initial_city_count = $city_count;
+            break;
         }
     }
 
@@ -94,15 +95,18 @@ foreach ($gs as $g) {
 $edges = [];
 for ($k = 0; $k < $m; $k++) { // グループ毎
     $edges[$k] = [];
-    for ($i = 0; $i < $gs[$k] - 1; $i += 2) { // グループ内の都市数毎
-        if ($i < $gs[$k] - 2) { // 3要素とれる
-            // グループ内の部分配列を取得（3要素）
-            $city_3s = array_slice($groups[$k], $i, 3);
-            $result_edges = query($city_3s);
+    for ($i = 0; $i < $gs[$k] - 1; $i += $l - 1) { // グループ内の都市数毎
+        if ($i < $gs[$k] - ($l - 1)) { // $l要素とれる
+            // グループ内の部分配列を取得（$l要素）
+            $city_ls = array_slice($groups[$k], $i, $l);
+            $result_edges = query($city_ls);
             $edges[$k] = array_merge($edges[$k], $result_edges);
         } else {
-            // 最後の2要素のペア
-            $edges[$k][] = array_slice($groups[$k], $i, 2);
+            // 残りの要素 + 1のペア
+            $city_rests = array_slice($groups[$k], $i);
+            for($j = 0; $j < count($city_rests) - 1; $j++) {
+                $edges[$k][] = [$city_rests[$j], $city_rests[$j + 1]];
+            }
         }
     }
 }

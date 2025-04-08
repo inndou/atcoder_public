@@ -10,11 +10,11 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$ans = 0;
+$length = 0;
 for($i = 0; $i < $n; $i++) {
     if($s[$i] !== $t[$i]) {
-        $ans++;
+        $length++;
     }
 }
 
-echo $ans . PHP_EOL;
+echo $length . PHP_EOL;
