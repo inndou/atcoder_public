@@ -1035,7 +1035,12 @@
       "id": "tessoku_book_dk",
       "label": "B38",
       "title": "Heights of Grass",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dk"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dk",
+      "directory": {
+        "path": "b38",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_dl",

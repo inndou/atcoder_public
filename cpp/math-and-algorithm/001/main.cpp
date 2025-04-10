@@ -1,14 +1,15 @@
 #include <iostream>
-#include <vector>
 
 int main() {
-    int n;
-    std::cin >> n;
+	// int n;
+	// std::cin >> n;
+	// int n, m;
+	// std::cin >> n >> m;
+	// int as[n];
+	// for(int i = 0; i < n; i++) {
+	// 	std::cin >> as[i];
+	// }
 
-    long ans = 1;
-    for (int i = 1; i <= n; i++) {
-        ans *= i;
-    }
 
-    std::cout << ans << std::endl;
 }
+

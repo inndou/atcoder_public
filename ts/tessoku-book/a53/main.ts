@@ -14,7 +14,7 @@ class HeapTessokuA53 {
 		const childValue = this.#_heaps[childPos];
 
 		while (childPos > 0) {
-			const parentPos = (childPos - 1) / 2;
+			const parentPos = Math.floor((childPos - 1) / 2);
 			const parentValue = this.#_heaps[parentPos];
 
 			if(parentValue < childValue) break;
@@ -40,18 +40,81 @@ class HeapTessokuA53 {
 
 		return front;
 	}
+	#bubbleDown(): void {
+		// 初期値
+		let parentPos = 0;
+		const parentValue = this.#_heaps[0];
+
+		while (true) { // 葉に行くまで
+			// 完全二分木類似(0-indexed)
+			let childLeftPos = 2 * parentPos + 1;
+			let childRightPos = 2 * parentPos + 2;
+
+			// ヒープ条件により比較
+			let childPos: number | null = null;
+			// 左右の子のより条件に適した方を採用
+			if (childLeftPos in this.#_heaps) {  // bubbleUpのときのように0に収束しないのでwhileではなくこちらでチェック
+				let childLeftValue = this.#_heaps[childLeftPos];
+				if (parentValue > childLeftValue) {
+					childPos = childLeftPos;
+				}
+			}
+
+			if (childRightPos in this.#_heaps) {
+				let childRightValue = this.#_heaps[childRightPos];
+				if (
+					(childPos === null && parentValue > childRightValue) ||
+					(childPos !== null && this.#_heaps[childPos] > childRightValue)
+				) {
+					childPos = childRightPos;
+				}
+			}
+
+			if (childPos === null) break;
+
+			// 親子の値を入れ替えて下降
+			this.#_heaps[parentPos] = this.#_heaps[childPos];
+			this.#_heaps[childPos] = parentValue;
+
+			parentPos = childPos;
+			// childValueは同じものが下降していく
+		}
+	}
+
+
+
 	#bubbleDown() {
-		const parentPos = 0;
+		let parentPos = 0;
 		const parentValue = this.#_heaps[0];
 
 		while (true) {
+			let childPos = null;
 			const childLeftPos = parentPos * 2 + 1;
+			const childLeftValue = this.#_heaps[childLeftPos];
+			if(childLeftPos in this.#_heaps && parentValue > childLeftValue) {
+				childPos = childLeftValue;
+			}
+
 			const childRightPos = parentPos * 2 + 2;
+			const childRightValue = this.#_heaps[childRightPos];
+			if(childPos === null && childRightPos in this.#_heaps && parentValue > childRightValue) {
+				childPos = childRightValue;
+			}
 
-			
+			if(childPos === null) break;
 
+			this.#_heaps[parentPos] = childPos;
+			this.#_heaps[childPos] = parentPos;
+
+			parentPos = childPos;
 		}
+	}
 
+	public front(): number | undefined {
+		if(this.#_heaps.length === 0) {
+			return undefined
+		}
+		return this.#_heaps[0];
 	}
 
 	public getHeap() {
@@ -72,10 +135,12 @@ const mainTessokuA53 = () => {
 		if(queries[0] == 1) {
 			const x = queries[1];
 			heap.push(x);
+		} else if(queries[0] == 2) {
+			console.log(heap.front());
 		} else {
-			console.log(heap.getHeap())
-
+			heap.pop();
 		}
+
 	}
 }
 
