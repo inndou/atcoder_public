@@ -995,7 +995,12 @@
       "id": "tessoku_book_de",
       "label": "B32",
       "title": "Game 5",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_de"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_de",
+      "directory": {
+        "path": "b32",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_df",
@@ -1013,7 +1018,12 @@
       "id": "tessoku_book_di",
       "label": "B36",
       "title": "Switching Lights",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_di"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_di",
+      "directory": {
+        "path": "b36",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_dj",

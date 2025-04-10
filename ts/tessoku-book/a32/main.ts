@@ -10,21 +10,44 @@ const mainTessokuA32 = () => {
 //		as.push(stdins[0].split(" "));
 //	}
 
-	const dps = Array(n + 1).fill(false); // 先手必勝 true
-
-	// 先手
-	for(let i = 0; i <= n; i++) {
-		if(dps[i - a] === false && i >= a) {
-			dps[i] = true
-		} else if(dps[i - b] === false && i >= b) {
-			dps[i] = true
+	const dps: boolean[] = Array(100000).fill(false);
+	for(let i = 0; i < n; i++) {
+		if(!dps[i]) {
+			dps[i + a] = true;
+			dps[i + b] = true;
 		}
 	}
+
 	if(dps[n]) {
-		console.log('First')
+		console.log('First');
 	} else {
-		console.log('Second')
+		console.log('Second');
 	}
+
+
+
+
+
+
+
+
+
+
+	// const dps = Array(n + 1).fill(false); // 先手必勝 true
+	//
+	// // 先手
+	// for(let i = 0; i <= n; i++) {
+	// 	if(dps[i - a] === false && i >= a) {
+	// 		dps[i] = true
+	// 	} else if(dps[i - b] === false && i >= b) {
+	// 		dps[i] = true
+	// 	}
+	// }
+	// if(dps[n]) {
+	// 	console.log('First')
+	// } else {
+	// 	console.log('Second')
+	// }
 }
 
 mainTessokuA32();

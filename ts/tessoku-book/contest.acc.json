@@ -534,7 +534,12 @@
       "id": "tessoku_book_ba",
       "label": "A53",
       "title": "Priority Queue",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ba"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ba",
+      "directory": {
+        "path": "a53",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bb",
