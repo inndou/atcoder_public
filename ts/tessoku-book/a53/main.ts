@@ -40,46 +40,46 @@ class HeapTessokuA53 {
 
 		return front;
 	}
-	#bubbleDown(): void {
-		// 初期値
-		let parentPos = 0;
-		const parentValue = this.#_heaps[0];
-
-		while (true) { // 葉に行くまで
-			// 完全二分木類似(0-indexed)
-			let childLeftPos = 2 * parentPos + 1;
-			let childRightPos = 2 * parentPos + 2;
-
-			// ヒープ条件により比較
-			let childPos: number | null = null;
-			// 左右の子のより条件に適した方を採用
-			if (childLeftPos in this.#_heaps) {  // bubbleUpのときのように0に収束しないのでwhileではなくこちらでチェック
-				let childLeftValue = this.#_heaps[childLeftPos];
-				if (parentValue > childLeftValue) {
-					childPos = childLeftPos;
-				}
-			}
-
-			if (childRightPos in this.#_heaps) {
-				let childRightValue = this.#_heaps[childRightPos];
-				if (
-					(childPos === null && parentValue > childRightValue) ||
-					(childPos !== null && this.#_heaps[childPos] > childRightValue)
-				) {
-					childPos = childRightPos;
-				}
-			}
-
-			if (childPos === null) break;
-
-			// 親子の値を入れ替えて下降
-			this.#_heaps[parentPos] = this.#_heaps[childPos];
-			this.#_heaps[childPos] = parentValue;
-
-			parentPos = childPos;
-			// childValueは同じものが下降していく
-		}
-	}
+	// #bubbleDown(): void {
+	// 	// 初期値
+	// 	let parentPos = 0;
+	// 	const parentValue = this.#_heaps[0];
+	//
+	// 	while (true) { // 葉に行くまで
+	// 		// 完全二分木類似(0-indexed)
+	// 		let childLeftPos = 2 * parentPos + 1;
+	// 		let childRightPos = 2 * parentPos + 2;
+	//
+	// 		// ヒープ条件により比較
+	// 		let childPos: number | null = null;
+	// 		// 左右の子のより条件に適した方を採用
+	// 		if (childLeftPos in this.#_heaps) {  // bubbleUpのときのように0に収束しないのでwhileではなくこちらでチェック
+	// 			let childLeftValue = this.#_heaps[childLeftPos];
+	// 			if (parentValue > childLeftValue) {
+	// 				childPos = childLeftPos;
+	// 			}
+	// 		}
+	//
+	// 		if (childRightPos in this.#_heaps) {
+	// 			let childRightValue = this.#_heaps[childRightPos];
+	// 			if (
+	// 				(childPos === null && parentValue > childRightValue) ||
+	// 				(childPos !== null && this.#_heaps[childPos] > childRightValue)
+	// 			) {
+	// 				childPos = childRightPos;
+	// 			}
+	// 		}
+	//
+	// 		if (childPos === null) break;
+	//
+	// 		// 親子の値を入れ替えて下降
+	// 		this.#_heaps[parentPos] = this.#_heaps[childPos];
+	// 		this.#_heaps[childPos] = parentValue;
+	//
+	// 		parentPos = childPos;
+	// 		// parentValueは同じものが下降していく
+	// 	}
+	// }
 
 
 
@@ -88,23 +88,37 @@ class HeapTessokuA53 {
 		const parentValue = this.#_heaps[0];
 
 		while (true) {
-			let childPos = null;
 			const childLeftPos = parentPos * 2 + 1;
+			const childRightPos = parentPos * 2 + 2;
+
+			let childPos = null;
 			const childLeftValue = this.#_heaps[childLeftPos];
 			if(childLeftPos in this.#_heaps && parentValue > childLeftValue) {
-				childPos = childLeftValue;
+				childPos = childLeftPos;
 			}
 
-			const childRightPos = parentPos * 2 + 2;
 			const childRightValue = this.#_heaps[childRightPos];
-			if(childPos === null && childRightPos in this.#_heaps && parentValue > childRightValue) {
-				childPos = childRightValue;
+			if((childPos === null && childRightPos in this.#_heaps && parentValue > childRightValue)
+				|| (childPos !== null && childLeftValue > childRightValue)
+			) {
+				childPos = childRightPos;
 			}
+
+			// // let childRightValue = this.#_heaps[childRightPos];
+			// if (childRightPos in this.#_heaps) {
+			// 	if (
+			// 		(childPos === null && parentValue > childRightValue) ||
+			// 		(childPos !== null && this.#_heaps[childPos] > childRightValue)
+			// 	) {
+			// 		childPos = childRightPos;
+			// 	}
+			// }
+
 
 			if(childPos === null) break;
 
-			this.#_heaps[parentPos] = childPos;
-			this.#_heaps[childPos] = parentPos;
+			this.#_heaps[parentPos] = this.#_heaps[childPos];
+			this.#_heaps[childPos] = parentValue;
 
 			parentPos = childPos;
 		}
