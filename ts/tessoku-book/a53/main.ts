@@ -104,17 +104,6 @@ class HeapTessokuA53 {
 				childPos = childRightPos;
 			}
 
-			// // let childRightValue = this.#_heaps[childRightPos];
-			// if (childRightPos in this.#_heaps) {
-			// 	if (
-			// 		(childPos === null && parentValue > childRightValue) ||
-			// 		(childPos !== null && this.#_heaps[childPos] > childRightValue)
-			// 	) {
-			// 		childPos = childRightPos;
-			// 	}
-			// }
-
-
 			if(childPos === null) break;
 
 			this.#_heaps[parentPos] = this.#_heaps[childPos];

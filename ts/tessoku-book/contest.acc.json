@@ -584,7 +584,12 @@
       "id": "tessoku_book_bf",
       "label": "A58",
       "title": "RMQ (Range Maximum Queries)",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bf"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bf",
+      "directory": {
+        "path": "a58",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bg",

@@ -1,5 +1,5 @@
 
-const main = () => {
+const mainTessokuA33 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
 //	const n = Number(stdins[0].trim());
@@ -11,4 +11,4 @@ const main = () => {
 
 }
 
-main();
+mainTessokuA33();
