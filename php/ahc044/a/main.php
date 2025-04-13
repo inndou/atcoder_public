@@ -53,36 +53,47 @@ for ($i = 0; $i < $n; $i++) {
 }
 
 // 100回のループでok
-$try_max = 100;
-$score_max = calculateScore();
-for($i = 0; $i < 100; $i++) {
+//$try_max = 100;
+$try_max = 10000;
+//$calclute_score_l = $l;
+$calclute_score_l = 5000;
+$score_cur = calculateScore($calclute_score_l);
+$score_max = PHP_INT_MIN;
+$abs_score_max = $abs;
+for($i = 0; $i < $try_max; $i++) {
     $abs_tmps = $abs;
-    $abs = tryChange($abs); // 0.4s 100回
-    $score = calculateScore(); // 13s 100回
-//    // 局所探索法
-//    if($score > $score_max) { // 採用
-//        $score_max = $score;
-//    } else { // 不採用
-//        $abs = $abs_tmps;
-//    }
+//    $abs = tryChange($abs); // 0.4s 100回
+    $abs = tryChangeB($abs); // 0.4s 100回
+    $score = calculateScore($calclute_score_l); // 13s 100回
+    // 局所探索法
+    if($score > $score_max) { // 採用
+        $score_max = $score;
+    } else { // 不採用
+        $abs = $abs_tmps;
+    }
 
 
     // 焼きなまし法
     $temperature = 1000 * (1 - $i / $try_max);
-    if($score > $score_max) { // 採用
-        $score_max = $score;
+    if($score > $score_cur) { // 採用
+        $score_cur = $score;
     } else { // 不採用
-        $probability = exp(($score - $score_max) / $temperature);
+        $probability = exp(($score - $score_cur) / $temperature);
         if($probability > (random_int(0, getrandmax()) / getrandmax())) {
-            $score_max = $score;
+            $score_cur = $score;
         } else {
             $abs = $abs_tmps;
         }
     }
+
+    if($score > $score_max) {
+        $abs_score_max = $abs;
+    }
 }
-$score = calculateScore();
-//echo "score: {$score}" . PHP_EOL;
+$abs = $abs_score_max;
 outputAns();
+//$score = calculateScore($l);
+//echo "score: {$score}" . PHP_EOL;
 
 // tryChange
 function tryChange($abs) {
@@ -102,13 +113,25 @@ function tryChange($abs) {
     return $abs;
 }
 
+function tryChangeB($abs) {
+    $rand_a = random_int(0, 99);
+    $rand_b = random_int(0, 99);
+    $rand_a_sub = random_int(0, 1);
+    $rand_b_sub = random_int(0, 1);
+
+    // 逆にする
+    [$abs[$rand_a][$rand_a_sub], $abs[$rand_b][$rand_b_sub]]
+        = [$abs[$rand_b][$rand_b_sub], $abs[$rand_a][$rand_a_sub]];
+
+    return $abs;
+}
 
 
 
 
 
-function calculateScore(): int {
-    global $l, $abs, $ts;
+function calculateScore(int $l): int {
+    global $abs, $ts;
 
     $score_sum = 0;
     $pos_counts = [];

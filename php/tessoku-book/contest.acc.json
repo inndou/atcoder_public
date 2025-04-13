@@ -215,7 +215,12 @@
       "id": "tessoku_book_af",
       "label": "A32",
       "title": "Game 1",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_af"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_af",
+      "directory": {
+        "path": "a32",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_ag",
@@ -227,7 +232,12 @@
       "id": "tessoku_book_ah",
       "label": "A34",
       "title": "Game 3",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ah"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ah",
+      "directory": {
+        "path": "a34",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_ai",
