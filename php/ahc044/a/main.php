@@ -59,6 +59,13 @@ for($i = 0; $i < 100; $i++) {
     $abs_tmps = $abs;
     $abs = tryChange($abs); // 0.4s 100回
     $score = calculateScore(); // 13s 100回
+//    // 局所探索法
+//    if($score > $score_max) { // 採用
+//        $score_max = $score;
+//    } else { // 不採用
+//        $abs = $abs_tmps;
+//    }
+
 
     // 焼きなまし法
     $temperature = 1000 * (1 - $i / $try_max);
@@ -66,14 +73,16 @@ for($i = 0; $i < 100; $i++) {
         $score_max = $score;
     } else { // 不採用
         $probability = exp(($score - $score_max) / $temperature);
-        if($probability > (random_int(0, getrandmax()) / getrandmax())) { // 採用
+        if($probability > (random_int(0, getrandmax()) / getrandmax())) {
             $score_max = $score;
-        } else { // 負債威容
+        } else {
             $abs = $abs_tmps;
         }
     }
 }
 $score = calculateScore();
+//echo "score: {$score}" . PHP_EOL;
+outputAns();
 
 // tryChange
 function tryChange($abs) {
@@ -97,7 +106,6 @@ function tryChange($abs) {
 
 
 
-outputAns();
 
 function calculateScore(): int {
     global $l, $abs, $ts;
@@ -139,19 +147,6 @@ function outputAns(): void {
         echo "{$a} {$b}" . PHP_EOL;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

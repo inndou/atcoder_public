@@ -9,21 +9,29 @@ int main() {
 	int n, d;
 	std::cin >> n >> d;
 //     std::vector<std::pair<int, int>> xys(n,std::pair<int,int>(0, 0));
-    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>> que;
-	for(int i = 0; i < n; i++) {
-//	 	std::cin >> xys[i].first >> xys[i].second;
+     std::vector<std::vector<int>> xys(d, std::vector<int>());
+//    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>> que;
+	for(int i = 0; i < d; i++) {
         int x, y;
-	 	std::cin >> x >> y;
-        que.push({-y, x});
+	 	std::cin >> x >> y; // x day y money
+        xys[x - 1].push_back(y);
 	}
 
-    for(int time = 0; time < d; time++) {
-        int time_from, money;
-        std::tie(time_from, money) = que.top();
-        if (time_from < time) {
-            std::cout << money << std::endl;
-            que.pop();
+    std::priority_queue<std::pair<int, int>, std::vector<std::pair<int, int>>> que;
+    int ans = 0;
+    for(int day = 0; day < d; day++) {
+        for(auto y: xys[day]) {
+            que.push({y, day});
         }
+
+        if(que.empty()) break;
+
+        int y, x;
+        std::tie(y, x) = que.top();
+        que.pop();
+        ans += y;
+//        std::cout << y << std::endl;
     }
+    std::cout << ans << std::endl;
 }
 

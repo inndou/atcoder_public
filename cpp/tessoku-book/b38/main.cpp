@@ -1,4 +1,6 @@
 #include <iostream>
+#include <vector>
+// #include <cmath>
 
 int main() {
 	 int n;
@@ -8,35 +10,34 @@ int main() {
 	// int n, m;
 	// std::cin >> n >> m;
 	// int as[n];
-     char char_pre = 'C';
-     int char_len = 1;
-     int ans = 0;
-//     std::cout << n << std::endl;
-	 for(int i = 0; i < n; i++) {
-        if(i == n - 1) {
-            char_len++;
-            int plus;
-            plus = char_len * (char_len + 1) / 2;
-            ans += plus;
-            break;
-        }
 
-         if(s[i] == char_pre) {
-             char_len++;
+     std::vector<int> a_mins(n, 1);
+     std::vector<int> b_mins(n, 1);
+     int cnt_cur = 1;
+     for (int i = 0; i < n - 1; i++) {
+         if (s[i] == 'A') {
+             a_mins[i + 1] = cnt_cur + 1;
          } else {
-             if(i != 0) {
-                 int plus;
-                 if(s[i - 1] == 'A') {
-                     plus = char_len * (char_len + 1) / 2;
-                 } else {
-                     plus = char_len + char_len * (char_len + 1) / 2;
-                 }
-                 ans += plus;
-             }
-             char_len = 1;
+             a_mins[i + 1] = 1;
          }
-         char_pre = s[i];
-	 }
+         cnt_cur = a_mins[i + 1];
+     }
+
+     cnt_cur = 1;
+     for (int i = n - 1; i >= 1; i--) {
+         if (s[i - 1] == 'B') {
+             b_mins[i - 1] = cnt_cur + 1;
+         } else {
+             b_mins[i - 1] = 1;
+         }
+         cnt_cur = b_mins[i - 1];
+     }
+
+    int ans = 0;
+    for (int i = 0; i < n; i++)
+    {
+        ans += std::max(a_mins[i], b_mins[i]);
+    }
 
      std::cout << ans << std::endl;
 }
