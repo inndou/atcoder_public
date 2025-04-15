@@ -78,7 +78,7 @@ const mainTessokuA58 = () => {
 			const l = queries[1];
 			const r = queries[2];
 
-			console.log(segmentTree.query(l, r, 1, segmentTree.getSize() + 1, 1));
+			console.log(segmentTree.query(l, r, 1, segmentTree.getLeafSize() + 1, 1));
 		}
 	}
 

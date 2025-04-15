@@ -10,7 +10,6 @@
       "label": "A",
       "title": "Alloy",
       "url": "https://atcoder.jp/contests/abc212/tasks/abc212_a"
-      }
     },
     {
       "id": "abc212_b",
@@ -27,7 +26,12 @@
       "id": "abc212_c",
       "label": "C",
       "title": "Min Difference",
-      "url": "https://atcoder.jp/contests/abc212/tasks/abc212_c"
+      "url": "https://atcoder.jp/contests/abc212/tasks/abc212_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "abc212_d",

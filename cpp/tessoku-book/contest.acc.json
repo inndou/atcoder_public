@@ -1057,13 +1057,23 @@
       "id": "tessoku_book_dm",
       "label": "B40",
       "title": "Divide by 100",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dm"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dm",
+      "directory": {
+        "path": "b40",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_dn",
       "label": "B41",
       "title": "Reverse of Euclid",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dn"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dn",
+      "directory": {
+        "path": "b41",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_do",
@@ -1075,7 +1085,12 @@
       "id": "tessoku_book_dp",
       "label": "B43",
       "title": "Quiz Contest",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dp"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dp",
+      "directory": {
+        "path": "b43",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_dq",
