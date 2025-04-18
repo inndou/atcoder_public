@@ -273,7 +273,12 @@
       "id": "tessoku_book_y",
       "label": "A25",
       "title": "Number of Routes",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_y"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_y",
+      "directory": {
+        "path": "a25",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_z",
@@ -1096,31 +1101,56 @@
       "id": "tessoku_book_dq",
       "label": "B44",
       "title": "Grid Operations",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dq"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dq",
+      "directory": {
+        "path": "b44",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_dr",
       "label": "B45",
       "title": "Blackboard 2",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dr"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dr",
+      "directory": {
+        "path": "b45",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_dx",
       "label": "B51",
       "title": "Bracket",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dx"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dx",
+      "directory": {
+        "path": "b51",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_dy",
       "label": "B52",
       "title": "Ball Simulation",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dy"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dy",
+      "directory": {
+        "path": "b52",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_ea",
       "label": "B54",
       "title": "Counting Same Values",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ea"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ea",
+      "directory": {
+        "path": "b54",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_eb",
