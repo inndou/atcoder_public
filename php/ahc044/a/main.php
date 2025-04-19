@@ -54,23 +54,23 @@ for ($i = 0; $i < $n; $i++) {
 
 // 100回のループでok
 //$try_max = 100;
-$try_max = 10000;
+$try_max = 20000;
 //$calclute_score_l = $l;
-$calclute_score_l = 5000;
+$calclute_score_l = 2000;
 $score_cur = calculateScore($calclute_score_l);
 $score_max = PHP_INT_MIN;
 $abs_score_max = $abs;
 for($i = 0; $i < $try_max; $i++) {
     $abs_tmps = $abs;
-//    $abs = tryChange($abs); // 0.4s 100回
-    $abs = tryChangeB($abs); // 0.4s 100回
+    $abs = tryChange($abs); // 0.4s 100回
+//    $abs = tryChangeB($abs); // 0.4s 100回
     $score = calculateScore($calclute_score_l); // 13s 100回
-    // 局所探索法
-    if($score > $score_max) { // 採用
-        $score_max = $score;
-    } else { // 不採用
-        $abs = $abs_tmps;
-    }
+//    // 局所探索法
+//    if($score > $score_max) { // 採用
+//        $score_max = $score;
+//    } else { // 不採用
+//        $abs = $abs_tmps;
+//    }
 
 
     // 焼きなまし法
@@ -87,6 +87,7 @@ for($i = 0; $i < $try_max; $i++) {
     }
 
     if($score > $score_max) {
+        $score_max = $score;
         $abs_score_max = $abs;
     }
 }
