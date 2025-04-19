@@ -26,7 +26,12 @@
       "id": "abc214_c",
       "label": "C",
       "title": "Distribution",
-      "url": "https://atcoder.jp/contests/abc214/tasks/abc214_c"
+      "url": "https://atcoder.jp/contests/abc214/tasks/abc214_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "abc214_d",

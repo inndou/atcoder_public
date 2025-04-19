@@ -1,8 +1,8 @@
-class SegmentTree {
+class SegmentTreeTessokuA58 {
 	#_leafSize: number;
 	#_trees: number[];
 
-	public getSize() {
+	public getLeafSize() {
 		return this.#_leafSize;
 	}
 
@@ -64,7 +64,7 @@ const mainTessokuA58 = () => {
 //		return stdin.trim();
 //	});
 
-	const segmentTree = new SegmentTree(n);
+	const segmentTree = new SegmentTreeTessokuA58(n);
 	for(let i = 0; i < q; i++) {
 		const queries = stdins[i + 1].trim().split(" ").map(Number);
 
@@ -78,10 +78,9 @@ const mainTessokuA58 = () => {
 			const l = queries[1];
 			const r = queries[2];
 
-			console.log(segmentTree.query(l, r, 1, segmentTree.getSize() + 1, 1));
+			console.log(segmentTree.query(l, r, 1, segmentTree.getLeafSize() + 1, 1));
 		}
 	}
-
 }
 
 mainTessokuA58();
