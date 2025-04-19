@@ -13,56 +13,146 @@ for($i = 0; $i < $q; $i++) {
     } else {
         $l = $queries[1];
         $r = $queries[2];
-        $ans = $segment_tree->fold($l, $r, 1, $segment_tree->getSize() + 1, 1);
+        $ans = $segment_tree->query($l, $r, 1, $segment_tree->getLeafSize() + 1, 1);
         echo $ans . PHP_EOL;
     }
 }
 
 
-class SegmentTree{
-    private int $_size;
+class SegmentTree
+{
+    private int $_leaf_size;
     private array $_trees;
 
-    public function getSize(): int {
-        return $this->_size;
+    /**
+     * @return int
+     */
+    public function getLeafSize(): int
+    {
+        return $this->_leaf_size;
     }
 
+
+    /**
+     * @param int $n
+     */
     public function __construct(int $n)
     {
-        $this->_size = 1;
-        while ($this->_size < $n) {
-            $this->_size *= 2;
+        $this->_leaf_size = 1;
+        while ($this->_leaf_size < $n) {
+            $this->_leaf_size *= 2;
         }
-        $this->_trees = array_fill(1, $this->_size * 2 - 1, 0);
+
+        // 完全二分木(1-indexed)
+        $tree_size = $this->_leaf_size * 2;
+        $this->_trees = array_fill(0, $tree_size + 1, 0);
     }
 
+    /**
+     * @param int $leaf_pos
+     * @param int $leaf_value
+     */
+    public function update(int $leaf_pos, int $leaf_value): void
+    {
+        // 初期値
+        $child_pos = $leaf_pos + $this->_leaf_size - 1;
+        $this->_trees[$child_pos] = $leaf_value;
 
-    public function update($pos, $x) {
-        $pos = $pos + $this->_size - 1;
-        $this->_trees[$pos] = $x;
-        while ($pos > 1) {
-            $pos = intdiv($pos, 2);
-            $this->_trees[$pos] = max($this->_trees[$pos * 2], $this->_trees[$pos * 2 + 1]);
+        $parent_pos = $child_pos;
+        while ($parent_pos > 1) {
+            // 完全二分木類似(1-indexed)
+            $parent_pos = (int)floor($child_pos / 2);
+
+            // 子の値を反映して上昇
+            $left_val = $this->_trees[$parent_pos * 2] ?? 0;
+            $right_val = $this->_trees[$parent_pos * 2 + 1] ?? 0;
+            $this->_trees[$parent_pos] = max($left_val, $right_val);
+
+            $child_pos = $parent_pos;
         }
     }
 
-    public function fold($left, $right, $start, $end, $key) {
+    /**
+     * 区間クエリの実行
+     * @param int $leaf_left_pos
+     * @param int $leaf_right_pos
+     * @param int $segment_left_pos
+     * @param int $segment_right_pos
+     * @param int $segment_root_pos
+     * @return int
+     */
+    public function query(
+        int $leaf_left_pos,
+        int $leaf_right_pos,
+        int $segment_left_pos,
+        int $segment_right_pos,
+        int $segment_root_pos
+    ): int
+    {
         // 範囲外
-        if($right <= $start || $end <= $left) {
+        if ($leaf_right_pos <= $segment_left_pos || $segment_right_pos <= $leaf_left_pos) {
             return PHP_INT_MIN;
         }
 
         // 全部含む
-        if($left <= $start && $end <= $right) {
-            return $this->_trees[$key];
+        if ($leaf_left_pos <= $segment_left_pos && $segment_right_pos <= $leaf_right_pos) {
+            return $this->_trees[$segment_root_pos];
         }
 
-        $middle = intdiv($start + $end, 2);
-        $left_value = $this->fold($left, $right, $start, $middle, $key * 2);
-        $right_value = $this->fold($left, $right, $middle, $end, $key * 2 + 1);
-        return max($left_value, $right_value);
+        // 再帰処理
+        $segment_middle_pos = (int)floor(($segment_left_pos + $segment_right_pos) / 2);
+        $left = $this->query($leaf_left_pos, $leaf_right_pos, $segment_left_pos, $segment_middle_pos, $segment_root_pos * 2);
+        $right = $this->query($leaf_left_pos, $leaf_right_pos, $segment_middle_pos, $segment_right_pos, $segment_root_pos * 2 + 1);
+
+        return max($left, $right);
     }
 }
+
+
+//class SegmentTree{
+//    private int $_size;
+//    private array $_trees;
+//
+//    public function getSize(): int {
+//        return $this->_size;
+//    }
+//
+//    public function __construct(int $n)
+//    {
+//        $this->_size = 1;
+//        while ($this->_size < $n) {
+//            $this->_size *= 2;
+//        }
+//        $this->_trees = array_fill(1, $this->_size * 2 - 1, 0);
+//    }
+//
+//
+//    public function update($pos, $x) {
+//        $pos = $pos + $this->_size - 1;
+//        $this->_trees[$pos] = $x;
+//        while ($pos > 1) {
+//            $pos = intdiv($pos, 2);
+//            $this->_trees[$pos] = max($this->_trees[$pos * 2], $this->_trees[$pos * 2 + 1]);
+//        }
+//    }
+//
+//    public function fold($left, $right, $start, $end, $key) {
+//        // 範囲外
+//        if($right <= $start || $end <= $left) {
+//            return PHP_INT_MIN;
+//        }
+//
+//        // 全部含む
+//        if($left <= $start && $end <= $right) {
+//            return $this->_trees[$key];
+//        }
+//
+//        $middle = intdiv($start + $end, 2);
+//        $left_value = $this->fold($left, $right, $start, $middle, $key * 2);
+//        $right_value = $this->fold($left, $right, $middle, $end, $key * 2 + 1);
+//        return max($left_value, $right_value);
+//    }
+//}
 
 
 //$segment_tree = new SegmentTree($n);

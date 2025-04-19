@@ -42,6 +42,7 @@ class SegmentTreeTessokuA58 {
 			return Number.MIN_SAFE_INTEGER;
 		}
 
+		// 全部含む
 		if(leafLeftPos <= segmentLeftPos && segmentRightPos <= leafRightPos) {
 			return this.#_trees[segmentRootPos];
 		}
