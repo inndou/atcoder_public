@@ -54,9 +54,9 @@ for ($i = 0; $i < $n; $i++) {
 
 // 100回のループでok
 //$try_max = 100;
-$try_max = 20000;
+$try_max = 2000;
 //$calclute_score_l = $l;
-$calclute_score_l = 2000;
+$calclute_score_l = 20000;
 $score_cur = calculateScore($calclute_score_l);
 $score_max = PHP_INT_MIN;
 $abs_score_max = $abs;
