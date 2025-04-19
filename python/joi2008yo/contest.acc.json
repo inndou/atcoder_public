@@ -38,7 +38,12 @@
       "id": "joi2008yo_e",
       "label": "E",
       "title": "おせんべい",
-      "url": "https://atcoder.jp/contests/joi2008yo/tasks/joi2008yo_e"
+      "url": "https://atcoder.jp/contests/joi2008yo/tasks/joi2008yo_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.py"
+      }
     },
     {
       "id": "joi2008yo_f",

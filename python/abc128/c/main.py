@@ -10,24 +10,25 @@ def main() -> None:
     # print(ks_s)
     # print(a_s)
 
+    # import pydevd_pycharm
+    # pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
+
     ans = 0
-    for i in range(1 << m):
-        isOns = [0] * m
-        for j in range(m):
-            if (i >> j & 1) == 1:
-                k, *s_s = ks_s[j]
-                for k in s_s:
-                    isOns[k - 1] += 1
+    for i in range(1 << n): # switch
+        isLightOk = True
+        for j in range(m): # light
+            k, *s_s = ks_s[j]
+            isOnCount = 0
+            for l in s_s: # switch
+                if ((i >> (l - 1)) & 1) == 1:
+                    isOnCount += 1
 
+            if isOnCount % 2 != a_s[j] % 2:
+                isLightOk = False
+                continue
 
-        isOk = True
-        for j in range(m):
-            if a_s[j] % 2 != isOns[j]:
-                isOk = False
-
-        if isOk == True:
+        if isLightOk == True:
             ans += 1
-        # print(isOns)
 
     print(ans)
 
