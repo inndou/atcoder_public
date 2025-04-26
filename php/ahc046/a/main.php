@@ -8,40 +8,46 @@ while ($stdin = trim(fgets(STDIN))) {
 
 $maps = array_fill(0, $n, array_fill(0, $n, ','));
 
-[$start_y, $start_x] = $yxs[0];
-$queue = new SplQueue();
-$queue->enqueue([$start_y, $start_x]);
+for ($i = 1; $i < $m; $i++) {
+    [$start_y, $start_x] = $yxs[$i - 1];
+    [$goal_y, $goal_x] = $yxs[$i];
+    $queue = new SplQueue();
+    $queue->enqueue([$start_y, $start_x]);
 
-$dists = array_fill(0, $n, array_fill(0, $n, PHP_INT_MAX));
-$dists[$start_y][$start_x] = 0;
+    $dists = array_fill(0, $n, array_fill(0, $n, PHP_INT_MAX));
+    $dists[$start_y][$start_x] = 0;
 
-$ys = [1, 0, -1, 0];
-$xs = [0, 1, 0, -1];
+    $ys = [1, 0, -1, 0];
+    $xs = [0, 1, 0, -1];
 
-while ($queue->isEmpty() === false) {
-    [$y, $x] = $queue->dequeue();
-    echo $y . ' ' . $x . PHP_EOL;
-    $dist = $dists[$x][$y];
-    echo $dist . PHP_EOL;
+    while ($queue->isEmpty() === false) {
+        [$y, $x] = $queue->dequeue();
+        $dist = $dists[$y][$x];
 
-    for($i = 0; $i < 4; $i++) {
-        $neighbor_y = $y + $ys[$i];
-        $neighbor_x = $x + $xs[$i];
-
-        // 範囲外
-        if ($neighbor_y < 0 || $n <= $neighbor_y || $neighbor_x < 0 || $n <= $neighbor_x) {
+        if ($y === $goal_y && $x === $goal_x) {
+            echo $dist . PHP_EOL;
             continue;
         }
 
-        // 探索済み
-        if ($dists[$neighbor_y][$neighbor_x] !== PHP_INT_MAX) {
-            continue;
-        }
+        for ($j = 0; $j < 4; $j++) {
+            $neighbor_y = $y + $ys[$j];
+            $neighbor_x = $x + $xs[$j];
 
-        $queue->enqueue([$neighbor_y, $neighbor_x]);
-        $dists[$neighbor_y][$neighbor_x] = $dist + 1;
+            // 範囲外
+            if ($neighbor_y < 0 || $n <= $neighbor_y || $neighbor_x < 0 || $n <= $neighbor_x) {
+                continue;
+            }
+
+            // 探索済み
+            if ($dists[$neighbor_y][$neighbor_x] !== PHP_INT_MAX) {
+                continue;
+            }
+
+            // 一歩ずつ
+            $queue->enqueue([$neighbor_y, $neighbor_x]);
+            $dists[$neighbor_y][$neighbor_x] = $dist + 1;
+        }
     }
 }
-
 
 
