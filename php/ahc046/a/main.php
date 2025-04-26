@@ -2,12 +2,16 @@
 
 [$n, $m] = fscanf(STDIN, "%d %d");
 $yxs = [];
+$yx_trues= [];
 while ($stdin = trim(fgets(STDIN))) {
-	$yxs[] = array_map('intval', explode(' ', $stdin));
+	[$y, $x] = array_map('intval', explode(' ', $stdin));
+    $yxs[] = [$y, $x];
+    $yx_trues[$y][$x] = true;
 }
 
 $maps = array_fill(0, $n, array_fill(0, $n, '.'));
 
+$time = 0;
 for ($i = 1; $i < $m; $i++) {
     [$start_y, $start_x] = $yxs[$i - 1];
     [$goal_y, $goal_x] = $yxs[$i];
@@ -27,6 +31,7 @@ for ($i = 1; $i < $m; $i++) {
         if ($y === $goal_y && $x === $goal_x) {
 //            echo $dist . PHP_EOL;
             $maps = $route_maps;
+            $time += $dist;
             outputAns($action);
 
             continue;
@@ -61,19 +66,61 @@ for ($i = 1; $i < $m; $i++) {
                 }
 
 
-                if($dist % 10 === 5) {
+                if(
+                    (($time < 50) && ($time % 5 === 1))
+                    || (($time >= 50) && ($time < 250) && ($time % 10 === 1))
+                    || (($time >= 250) && ($time < 1000) && ($time % 30 === 1))
+                ) {
+
                     if($direction_char === 'D') {
                         if(
                             isset($route_map_tmps[$y][$x + 1]) === true
                             && $route_map_tmps[$y][$x + 1] !== '#'
-                            && isset($yxs[$y][$x + 1]) === false
+                            && isset($yx_trues[$y][$x + 1]) === false
                         ) {
                             $route_map_tmps[$y][$x + 1] = '#';
                             $wall_action_char = 'A';
                             $wall_direction_char = 'R';
                             $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
                         }
+                    } else if($direction_char === 'R') {
+                        if (
+                            isset($route_map_tmps[$y - 1][$x]) === true
+                            && $route_map_tmps[$y - 1][$x] !== '#'
+                            && isset($yx_trues[$y - 1][$x]) === false
+                        ) {
+                            $route_map_tmps[$y - 1][$x] = '#';
+                            $wall_action_char = 'A';
+                            $wall_direction_char = 'U';
+                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
+                        }
+                    } else if($direction_char === 'U') {
+                        if(
+                            isset($route_map_tmps[$y][$x - 1]) === true
+                            && $route_map_tmps[$y][$x - 1] !== '#'
+                            && isset($yx_trues[$y][$x - 1]) === false
+                        ) {
+                            $route_map_tmps[$y][$x - 1] = '#';
+                            $wall_action_char = 'A';
+                            $wall_direction_char = 'L';
+                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
+                        }
+                    } else if($direction_char === 'L') {
+                        if (
+                            isset($route_map_tmps[$y + 1][$x]) === true
+                            && $route_map_tmps[$y + 1][$x] !== '#'
+                            && isset($yx_trues[$y + 1][$x]) === false
+                        ) {
+                            $route_map_tmps[$y + 1][$x] = '#';
+                            $wall_action_char = 'A';
+                            $wall_direction_char = 'D';
+                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
+                        }
+                    } else {
+                        throw new Exception('Invalid direction char');
                     }
+
+                    $time++;
                 }
 
                 $queue->enqueue([$neighbor_y, $neighbor_x, $action_tmp . $action_char . $direction_char, $route_map_tmps]);
