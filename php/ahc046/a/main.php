@@ -12,7 +12,7 @@ for ($i = 1; $i < $m; $i++) {
     [$start_y, $start_x] = $yxs[$i - 1];
     [$goal_y, $goal_x] = $yxs[$i];
     $queue = new SplQueue();
-    $queue->enqueue([$start_y, $start_x, '']);
+    $queue->enqueue([$start_y, $start_x, '', $maps]);
 
     $dists = array_fill(0, $n, array_fill(0, $n, PHP_INT_MAX));
     $dists[$start_y][$start_x] = 0;
@@ -21,11 +21,12 @@ for ($i = 1; $i < $m; $i++) {
     $xs = [0, 1, 0, -1];
 
     while ($queue->isEmpty() === false) {
-        [$y, $x, $action] = $queue->dequeue();
+        [$y, $x, $action, $route_maps] = $queue->dequeue();
         $dist = $dists[$y][$x];
 
         if ($y === $goal_y && $x === $goal_x) {
 //            echo $dist . PHP_EOL;
+            $maps = $route_maps;
             outputAns($action);
 
             continue;
@@ -33,8 +34,10 @@ for ($i = 1; $i < $m; $i++) {
 
         for ($j = 0; $j < 4; $j++) {
             $direction_char = deployDirectionChar($j);
-            $action_chars = ['M', 'S']; // move, slide
+            $action_tmp = $action;
+            $route_map_tmps = $route_maps;
 
+            $action_chars = ['M', 'S']; // move, slide
             foreach ($action_chars as $action_char) {
                 if($action_char === 'M') {
                     [$neighbor_y, $neighbor_x] = [$y + $ys[$j], $x + $xs[$j]];
@@ -52,7 +55,28 @@ for ($i = 1; $i < $m; $i++) {
                     continue;
                 }
 
-                $queue->enqueue([$neighbor_y, $neighbor_x, $action . $action_char . $direction_char]);
+                // 障害物
+                if($route_map_tmps[$neighbor_y][$neighbor_x] === '#') {
+                    continue;
+                }
+
+
+                if($dist % 10 === 5) {
+                    if($direction_char === 'D') {
+                        if(
+                            isset($route_map_tmps[$y][$x + 1]) === true
+                            && $route_map_tmps[$y][$x + 1] !== '#'
+                            && isset($yxs[$y][$x + 1]) === false
+                        ) {
+                            $route_map_tmps[$y][$x + 1] = '#';
+                            $wall_action_char = 'A';
+                            $wall_direction_char = 'R';
+                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
+                        }
+                    }
+                }
+
+                $queue->enqueue([$neighbor_y, $neighbor_x, $action_tmp . $action_char . $direction_char, $route_map_tmps]);
                 $dists[$neighbor_y][$neighbor_x] = $dist + 1;
             }
         }
