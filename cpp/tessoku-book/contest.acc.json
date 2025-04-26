@@ -1168,7 +1168,12 @@
       "id": "tessoku_book_ed",
       "label": "B57",
       "title": "Calculator",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ed"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ed",
+      "directory": {
+        "path": "b57",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_ee",
@@ -1186,13 +1191,22 @@
       "id": "tessoku_book_eh",
       "label": "B61",
       "title": "Influencer",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_eh"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_eh",
+      "directory": {
+        "path": "b61",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "tessoku_book_ei",
       "label": "B62",
       "title": "Print a Path",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ei"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ei",
+      "directory": {
+        "path": "b62",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc007_3",
