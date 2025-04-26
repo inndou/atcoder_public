@@ -22,15 +22,14 @@ def main() -> None:
         if one_pos[0] != 0:
             continue
 
-        a_s_copy = a_s[one_pos[0]]
+        a_s_copies = a_s.copy()
         cost = 0
         for bill_cur_pos in one_pos[1:]:
+            bill_pre = max(a_s_copies[0:bill_cur_pos])
             bill_cur = a_s[bill_cur_pos]
             if bill_pre >= bill_cur:
                 cost += bill_pre - bill_cur + 1
-                bill_pre = bill_pre + 1
-            else:
-                bill_pre = bill_cur
+                a_s_copies[bill_cur_pos] = bill_pre + 1
 
         cost_min = min(cost_min, cost)
 
