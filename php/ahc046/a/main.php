@@ -6,7 +6,7 @@ while ($stdin = trim(fgets(STDIN))) {
 	$yxs[] = array_map('intval', explode(' ', $stdin));
 }
 
-$maps = array_fill(0, $n, array_fill(0, $n, ','));
+$maps = array_fill(0, $n, array_fill(0, $n, '.'));
 
 for ($i = 1; $i < $m; $i++) {
     [$start_y, $start_x] = $yxs[$i - 1];
@@ -32,25 +32,29 @@ for ($i = 1; $i < $m; $i++) {
         }
 
         for ($j = 0; $j < 4; $j++) {
-            $neighbor_y = $y + $ys[$j];
-            $neighbor_x = $x + $xs[$j];
-
             $direction_char = deployDirectionChar($j);
-            $action_char = 'M'; // move
+            $action_chars = ['M', 'S']; // move, slide
 
-            // 範囲外
-            if ($neighbor_y < 0 || $n <= $neighbor_y || $neighbor_x < 0 || $n <= $neighbor_x) {
-                continue;
+            foreach ($action_chars as $action_char) {
+                if($action_char === 'M') {
+                    [$neighbor_y, $neighbor_x] = [$y + $ys[$j], $x + $xs[$j]];
+                } else if($action_char === 'S') {
+                    [$neighbor_y, $neighbor_x] = guessSlideNeighborPos($y, $x, $direction_char);
+                }
+
+                // 範囲外
+                if ($neighbor_y < 0 || $n <= $neighbor_y || $neighbor_x < 0 || $n <= $neighbor_x) {
+                    continue;
+                }
+
+                // 探索済み
+                if ($dists[$neighbor_y][$neighbor_x] !== PHP_INT_MAX) {
+                    continue;
+                }
+
+                $queue->enqueue([$neighbor_y, $neighbor_x, $action . $action_char . $direction_char]);
+                $dists[$neighbor_y][$neighbor_x] = $dist + 1;
             }
-
-            // 探索済み
-            if ($dists[$neighbor_y][$neighbor_x] !== PHP_INT_MAX) {
-                continue;
-            }
-
-            // 一歩ずつ
-            $queue->enqueue([$neighbor_y, $neighbor_x, $action . $action_char . $direction_char]);
-            $dists[$neighbor_y][$neighbor_x] = $dist + 1;
         }
     }
 }
@@ -73,7 +77,6 @@ function outputAns($action) {
  * @return string
  */
 function deployDirectionChar(int $direction_index): string {
-    $direction_char;
     switch($direction_index) {
         case 0:
             $direction_char = 'D';
@@ -87,6 +90,56 @@ function deployDirectionChar(int $direction_index): string {
         case 3:
             $direction_char = 'L';
             break;
+        default:
+            throw new Exception('Invalid direction index');
     }
     return $direction_char;
 }
+
+/**
+ * スライド移動の隣接座標を取得
+ * @param int $y
+ * @param int $x
+ * @param string $direction_char
+ * @return array
+ */
+function guessSlideNeighborPos(int $y, int $x, string $direction_char): array {
+    global $maps;
+    $k = 1;
+    if($direction_char === 'D') {
+        while(isset($maps[$y + $k][$x]) && $maps[$y + $k][$x] === '.') {
+            $k++;
+        }
+        $k--;
+        $neighbor_y = $y + $k;
+        $neighbor_x = $x;
+    } else if($direction_char === 'R') {
+        while(isset($maps[$y][$x + $k]) && $maps[$y][$x + $k] === '.') {
+            $k++;
+        }
+        $k--;
+        $neighbor_y = $y;
+        $neighbor_x = $x + $k;
+    } else if($direction_char === 'U') {
+        while(isset($maps[$y - $k][$x]) && $maps[$y - $k][$x] === '.') {
+            $k++;
+        }
+        $k--;
+        $neighbor_y = $y - $k;
+        $neighbor_x = $x;
+    } else if($direction_char === 'L') {
+        while(isset($maps[$y][$x - $k]) && $maps[$y][$x - $k] === '.') {
+            $k++;
+        }
+        $k--;
+        $neighbor_y = $y;
+        $neighbor_x = $x - $k;
+    } else {
+        throw new Exception('Invalid direction char');
+    }
+
+    return [$neighbor_y, $neighbor_x];
+}
+
+
+
