@@ -67,9 +67,9 @@ for ($i = 1; $i < $m; $i++) {
 
 
                 if(
-                    (($time < 50) && ($time % 5 === 1))
-                    || (($time >= 50) && ($time < 250) && ($time % 10 === 1))
-                    || (($time >= 250) && ($time < 1000) && ($time % 30 === 1))
+                    (($time < 50) && ($time % 3 === 1))
+                    || (($time >= 50) && ($time < 250) && ($time % 5 === 1))
+                    || (($time >= 250) && ($time % 10 === 1))
                 ) {
 
                     if($direction_char === 'D') {
@@ -120,8 +120,9 @@ for ($i = 1; $i < $m; $i++) {
                         throw new Exception('Invalid direction char');
                     }
 
-                    $time++;
                 }
+
+                $time++;
 
                 $queue->enqueue([$neighbor_y, $neighbor_x, $action_tmp . $action_char . $direction_char, $route_map_tmps]);
                 $dists[$neighbor_y][$neighbor_x] = $dist + 1;
