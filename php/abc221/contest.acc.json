@@ -26,7 +26,12 @@
       "id": "abc221_c",
       "label": "C",
       "title": "Select Mul",
-      "url": "https://atcoder.jp/contests/abc221/tasks/abc221_c"
+      "url": "https://atcoder.jp/contests/abc221/tasks/abc221_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc221_d",

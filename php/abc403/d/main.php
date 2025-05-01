@@ -36,7 +36,7 @@ foreach($as as $a) {
 
 $ans = 0;
 foreach ($dists as $dist_values) {
-    $costs = [0, 0];
+    $dps = [];
     foreach ($dist_values as $key => $value) {
         if($value === 0) {
             // TODO 清算
