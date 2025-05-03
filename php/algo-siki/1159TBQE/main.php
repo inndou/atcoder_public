@@ -8,18 +8,18 @@ dfs(0, $as[0]);
 
 function dfs($parent_pos, $parent_value)
 {
-    global $as;
+    global $ss;
 
     $child_pos = $parent_pos * 2 + 1;
     checkHeap($parent_value, $child_pos);
-    if(isset($as[$child_pos])) {
-        dfs($child_pos, $as[$child_pos]);
+    if(isset($ss[$child_pos])) {
+        dfs($child_pos, $ss[$child_pos]);
     }
 
     $child_pos = $parent_pos * 2 + 2;
     checkHeap($parent_value, $child_pos);
-    if(isset($as[$child_pos])) {
-        dfs($child_pos, $as[$child_pos]);
+    if(isset($ss[$child_pos])) {
+        dfs($child_pos, $ss[$child_pos]);
     }
 }
 
@@ -27,9 +27,9 @@ echo 'Yes' . PHP_EOL;
 
 
 function checkHeap($parent_value, $child_pos) {
-    global $as;
-    if(isset($as[$child_pos])) {
-        if($as[$child_pos] > $parent_value) {
+    global $ss;
+    if(isset($ss[$child_pos])) {
+        if($ss[$child_pos] > $parent_value) {
             echo 'No' . PHP_EOL;
             exit;
         }

@@ -9,17 +9,16 @@
 //}
 
 $mod = pow(10, 9);
-
 $as = array_fill(0, $n + 1, 0);
 for($i = 0; $i < $k; $i++) {
     $as[$i] = 1;
 }
-
+$as[$k] = $k;
 
 for($i = 0; $i <= $n; $i++) {
-    if($i < $k) continue;
+    if ($i <= $k) continue;
     $as[$i - $k - 1] ??= 0;
-    $as[$i] = ($as[$i - 1] * 2 - $as[$i - $k - 1]) % $mod;  ;
+    $as[$i] = ($as[$i - 1] * 2 - $as[$i - $k - 1] + $mod) % $mod;
 }
 echo $as[$n] . PHP_EOL;
 

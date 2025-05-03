@@ -1,7 +1,7 @@
 <?php
 
 //[$n] = fscanf(STDIN, "%d");
-[$n, $m] = fscanf(STDIN, "%d %d");
+[$n, $n] = fscanf(STDIN, "%d %d");
 $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //$as = [];
 //while ($stdin = trim(fgets(STDIN))) {
@@ -16,8 +16,8 @@ for($i = 0; $i < $n; $i++) {
     }
 }
 if($is_one === true) {
-    echo $m . PHP_EOL;
-    for($i = 1; $i <= $m; $i++) {
+    echo $n . PHP_EOL;
+    for($i = 1; $i <= $n; $i++) {
         echo $i . PHP_EOL;
     }
     exit;
@@ -36,7 +36,7 @@ foreach($as as $a) {
 }
 
 // 素数のみに絞る
-$primes = generatePrimes($m);
+$primes = generatePrimes($n);
 foreach($primes as $prime) {
     if(isset($divisor_set[$prime]) === true) {
         $divisor_set[$prime] = false;
@@ -45,7 +45,7 @@ foreach($primes as $prime) {
 $divisor_set = array_filter($divisor_set, function($value) {return $value === false;});
 
 $anss = [];
-for($i = 1; $i <= $m; $i++) {
+for($i = 1; $i <= $n; $i++) {
     $is_ok = true;
     foreach ($divisor_set as $key => $value) {
         if($i % $key === 0) {
