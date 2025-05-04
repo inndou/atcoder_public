@@ -13,24 +13,56 @@ $ps = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
 
 
-$l_cums[0] = 0;
+$l_cums[0] = [0, 0];
 $l_cum_pre = 0;
-for($i = 0; $i < $n; $i++) {
-   $l_cums[$xs[$i]] = $l_cum_pre + $ps[$i];
-   $l_cum_pre += $ps[$i];
+for($i = 1; $i <= $n; $i++) {
+   $l_cums[$i] = [$xs[$i - 1], $l_cum_pre + $ps[$i - 1]];
+   $l_cum_pre += $ps[$i - 1];
 }
 var_dump($l_cums);
 
 $x_reverseds = array_reverse($xs);
 $p_reverseds = array_reverse($ps);
-$r_cums[0] = 0;
+$r_cums[$n] = [0, 0];
 $r_cum_pre = 0;
-for($i = 0; $i < $n; $i++) {
-    $r_cums[$x_reverseds[$i]] = $r_cum_pre + $p_reverseds[$i];
-    $r_cum_pre += $p_reverseds[$i];
+for($i = 1; $i <= $n; $i++) {
+    $r_cums[$i] = [$x_reverseds[$i - 1], $r_cum_pre + $p_reverseds[$i - 1]];
+    $r_cum_pre += $p_reverseds[$i - 1];
 }
-var_dump($r_cums);
+//usort($r_cums, function ($a, $b) {
+//   return $a[0] - $b[0];
+//});
+//var_dump($r_cums);
 
+for($i = 0; $i < $q; $i++) {
+    $stdin = trim(fgets(STDIN));
+	[$l, $r] = array_map('intval', explode(' ', $stdin));
+
+    $left_index = bisecleft($l_cums, $l);
+    $right_index = bisecleft($r_cums, $r);
+    $hoge = '';
+
+
+
+}
+
+
+
+function bisecleft($as, $target) {
+    $ok = -1;
+    $ng = count($as);
+    while ($ng - $ok > 1) {
+        $mid = intdiv($ok + $ng, 2);
+        if ($as[$mid][0] < $target) {
+            $ok = $mid;
+        } else {
+            $ng = $mid;
+        }
+    }
+    $ok++;
+
+    return $ok;
+}
 
 
 
