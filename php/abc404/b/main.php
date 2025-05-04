@@ -44,11 +44,17 @@ echo $ans . PHP_EOL;
 
 // 右90回転
 function rotate90($array) {
-    for($i = 0; $i < count($array); $i++) {
-        for($j = 0; $j < count($array[$i]); $j++) {
-            $result[$j][count($array) - 1 - $i] = $array[$i][$j];
+    $n = count($array);
+    $m = count($array[0]);
+    for($j = 0; $j < $m; $j++) {
+        for($i = 0; $i < $n; $i++) {
+            echo $array[$m - 1 - $i][$j];
+//
+//            $results[$j][$n - 1 - $i] = $array[$i][$j];
         }
+        echo PHP_EOL;
     }
-    return $result;
+//    return $results;
+    $hoge = '';
 }
 
