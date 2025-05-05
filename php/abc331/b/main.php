@@ -16,8 +16,8 @@ function tmp($egg_number, $price) {
 	global $score_prev;
 	tmp($egg_number + 6, $price + $score_prev);
 
-	global $m;
-	tmp($egg_number + 8, $price + $m);
+	global $n;
+	tmp($egg_number + 8, $price + $n);
 
 	global $l;
 	tmp($egg_number + 12, $price + $l);
