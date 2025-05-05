@@ -16,12 +16,19 @@ while ($stdin = trim(fgets(STDIN))) {
 
     [$t, $d] = $queries;
     [$q, $r] = $qrs[$t - 1];
-    for($day = $d; $day <= pow(10, 9); $day++) {
-        if($day % $q === $r) {
-            echo $day . PHP_EOL;
-            break;
-        }
-    }
+    echo intdiv($d - $r + $q - 1, $q) * $q + $r . PHP_EOL;
+//    if((($d - $r) / $q) == 0){
+//        $mul = 0;
+//    } else {
+//        $mul = (int)(floor(($d - $r) / $q)) + 1;
+//    }
+//    echo $q * $mul + $r . PHP_EOL;
+//    for($day = $d; $day <= pow(10, 9); $day++) {
+//        if($day % $q === $r) {
+//            echo $day . PHP_EOL;
+//            break;
+//        }
+//    }
 }
 
 
