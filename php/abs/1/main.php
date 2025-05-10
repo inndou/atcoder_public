@@ -1,7 +1,7 @@
 <?php
 
-[$a] = fscanf(STDIN, "%d");
-[$b, $c] = fscanf(STDIN, "%d %d");
+[$lx] = fscanf(STDIN, "%d");
+[$ly, $lz] = fscanf(STDIN, "%d %d");
 [$s] = fscanf(STDIN, "%s");
 
-echo ($a + $b + $c) . ' ' . $s . PHP_EOL;
+echo ($lx + $ly + $lz) . ' ' . $s . PHP_EOL;

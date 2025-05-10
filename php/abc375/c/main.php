@@ -8,10 +8,20 @@ while ($stdin = trim(fgets(STDIN))) {
 	$maps[] = str_split($stdin);
 }
 
-for($i = 0; $i < $n; $i++) {
-	for($j = 0; $j < $n; $j++) {
+$k = 1;
+for($i = 1; $i <= $n; $i++) {
+	for($j = 1; $j <= $n; $j++) {
 		// TODO: ここで条件分岐を行う
-		echo $maps[$j][$i];
+        $x = $j;
+        $y = $n + 1 - $i;
+//        $x = $i;
+//        $y = $j;
+        if($x < $k || $n + 1 - $k < $x || $y < $k || $n + 1 - $k < $y) {
+            echo $maps[$i - 1][$j - 1];
+        } else {
+            echo $maps[$x - 1][$y - 1];
+        }
+        $k++;
 	}
 	echo PHP_EOL;
 }
