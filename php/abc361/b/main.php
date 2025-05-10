@@ -8,15 +8,15 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-[$a, $b, $c, $d, $e, $f] = fscanf(STDIN, "%d %d %d %d %d %d");
+[$a, $b, $c, $d, $ry, $rz] = fscanf(STDIN, "%d %d %d %d %d %d");
 [$g, $h, $i, $j, $k, $l] = fscanf(STDIN, "%d %d %d %d %d %d");
 
 
 // 交差なし
 if (
 	(max($a, $d) <= min($g, $j) || min($a, $d) >= max($g, $j))
-	|| (max($b, $e) <= min($h, $k) || min($b, $e) >= max($h, $k))
-	|| (max($c, $f) <= min($i, $l) || min($c, $f) >= max($i, $l))
+	|| (max($b, $ry) <= min($h, $k) || min($b, $ry) >= max($h, $k))
+	|| (max($c, $rz) <= min($i, $l) || min($c, $rz) >= max($i, $l))
 ) {
 	echo 'No' . PHP_EOL;
 	exit;

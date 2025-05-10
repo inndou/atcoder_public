@@ -18,13 +18,13 @@ for ($i = 0; $i < $mg; $i++) {
     $uvs[] = [$u, $v];
 }
 [$mh] = fscanf(STDIN, "%d");
-$abs = [];
+$abs_tmps = [];
 for ($i = 0; $i < $mh; $i++) {
     [$a, $b] = array_map('intval', explode(' ',trim(fgets(STDIN))));
     $a--;
     $b--;
-    $abs[$a][$b] = true;
-    $abs[$b][$a] = true;
+    $abs_tmps[$a][$b] = true;
+    $abs_tmps[$b][$a] = true;
 //    $abs[] = [$a, $b];
 }
 $as = [];
@@ -32,56 +32,85 @@ while ($stdin = trim(fgets(STDIN))) {
 	$as[] = array_map('intval', explode(' ', $stdin));
 }
 
-$mh_to_mg_converters = [
-    3,
-    0,
-    1,
-    4,
-    2
-];
-$mg_to_mh_converters = array_flip($mh_to_mg_converters);
+$permutations = generateAllPermutations(implode(range(0, $n - 1)));
+$ans_min = PHP_INT_MAX;
+foreach ($permutations as $permutation_values) {
+    $abs = $abs_tmps;
+    $mh_to_mg_converters = str_split($permutation_values);
+    $mg_to_mh_converters = array_flip($mh_to_mg_converters);
 
 //var_dump($uvs);
-$exist = 0;
-$not_exist = 0;
-$pairs = [];
-$uv_tmps = $uvs;
-foreach($uvs as $key => [$u, $v]) {
-    if(isset($abs[$mh_to_mg_converters[$u]])) {
-        if(isset($abs[$mh_to_mg_converters[$u]][$mh_to_mg_converters[$v]])) {
-            $exist++;
-            unset($abs[$mh_to_mg_converters[$u]][$mh_to_mg_converters[$v]]);
-            unset($abs[$mh_to_mg_converters[$v]][$mh_to_mg_converters[$u]]);
+    $exist = 0;
+    $not_exist = 0;
+    $pairs = [];
+    $uv_tmps = $uvs;
+    foreach ($uvs as $key => [$u, $v]) {
+        if (isset($abs[$mh_to_mg_converters[$u]])) {
+            if (isset($abs[$mh_to_mg_converters[$u]][$mh_to_mg_converters[$v]])) {
+                $exist++;
+                unset($abs[$mh_to_mg_converters[$u]][$mh_to_mg_converters[$v]]);
+                unset($abs[$mh_to_mg_converters[$v]][$mh_to_mg_converters[$u]]);
+            } else {
+                $not_exist++;
+                $pairs[] = [$mh_to_mg_converters[$u], $mh_to_mg_converters[$v]];
+            }
         } else {
             $not_exist++;
             $pairs[] = [$mh_to_mg_converters[$u], $mh_to_mg_converters[$v]];
         }
-    } else {
-        $not_exist++;
-        $pairs[] = [$mh_to_mg_converters[$u], $mh_to_mg_converters[$v]];
     }
+
+    $ab_set = [];
+    foreach ($abs as $a => $bs) {
+        foreach ($bs as $b => $bool) {
+            [$x, $y] = [$a, $b];
+            if ($x < $y) [$x, $y] = [$y, $x];
+            if (isset($ab_set["{$x}:{$y}"])) continue;
+            $pairs[] = [$a, $b];
+            $ab_set["{$x}:{$y}"] = true;
+        }
+    }
+
+    $ans = 0;
+    foreach ($pairs as [$x, $y]) {
+        if ($x > $y) {
+            [$x, $y] = [$y, $x];
+        }
+        $ans += $as[$x][$y - $x - 1];
+    }
+    $ans_min = min($ans_min, $ans);
 }
 
-$ab_set = [];
-foreach ($abs as $a => $bs) {
-    foreach ($bs as $b => $bool) {
-        [$x, $y] = [$a, $b];
-        if($x < $y) [$x, $y] = [$y, $x];
-        if(isset($ab_set["{$x}:{$y}"])) continue;
-        $pairs[] = [$a, $b];
-        $ab_set["{$x}:{$y}"] = true;
-    }
-}
+echo $ans_min . PHP_EOL;
 
-$ans = 0;
-foreach ($pairs as [$x, $y]) {
-    if($x > $y) {
-        [$x, $y] = [$y, $x];
-    }
-    $ans += $as[$x][$y - $x - 1];
-}
-echo $ans . PHP_EOL;
 
+function generateAllPermutations(string $text): array {
+    global $memo;
+
+    $text_length = strlen($text);
+
+    // 再起完了条件
+    if(isset($memo[$text])) {
+        return $memo[$text];
+    }
+    if ($text_length < 2) {
+        return [$text];
+    }
+
+    $permutations = [];
+    for ($i = 0; $i < $text_length; $i++) {
+        $char = $text[$i]; // 1文字選択
+        $remain_char = substr($text, 0, $i) . substr($text, $i + 1); // 残りの文字列
+
+        $all_permutations = generateAllPermutations($remain_char);
+        $memo[$remain_char] = $all_permutations;
+        foreach ($all_permutations as $permutation) {
+            $permutations[] = $char . $permutation;
+        }
+    }
+
+    return $permutations;
+}
 
 
 //[$m_g] = fscanf(STDIN, "%d");

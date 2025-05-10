@@ -1,7 +1,7 @@
 <?php
 
 //[$n] = fscanf(STDIN, "%d");
-[$n, $d] = fscanf(STDIN, "%d %d");
+[$n, $rx] = fscanf(STDIN, "%d %d");
 $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //$as = [];
 //while ($stdin = trim(fgets(STDIN))) {
@@ -10,7 +10,7 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
 $a_max = max($as);
 
-if($d === 0) {
+if($rx === 0) {
     $dists = [];
     foreach($as as $a) {
         $dists[$a] ??= 0;
@@ -27,10 +27,10 @@ if($d === 0) {
     exit;
 }
 
-$dists = array_fill(0, $d, array_fill(0, intdiv(($a_max + $d), $d), 0));
+$dists = array_fill(0, $rx, array_fill(0, intdiv(($a_max + $rx), $rx), 0));
 foreach($as as $a) {
-    $first = $a % $d;
-    $second = intdiv($a, $d);
+    $first = $a % $rx;
+    $second = intdiv($a, $rx);
     $dists[$first][$second]++;
 }
 
