@@ -9,7 +9,12 @@
       "id": "abc001_1",
       "label": "A",
       "title": "積雪深差",
-      "url": "https://atcoder.jp/contests/abc001/tasks/abc001_1"
+      "url": "https://atcoder.jp/contests/abc001/tasks/abc001_1",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "abc001_2",

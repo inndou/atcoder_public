@@ -13,83 +13,136 @@ while ($stdin = trim(fgets(STDIN))) {
 // 盤面の状態を表すクラス
 class BeamNode
 {
-    public $score;
-    public $x;
-    public $lastmove;
-    public $lastpos;
+    private int $_score = 0;
+    private array $_vectors;
+    private string $_action_pre = '';
+    private int $_position_pre = -1;
+
+
+
+    public function getScore(): int
+    {
+        return $this->_score;
+    }
+
+    public function setScore(int $score): void
+    {
+        $this->_score = $score;
+    }
+
+    public function getVectors(): array
+    {
+        return $this->_vectors;
+    }
+
+    public function setVectors(array $vectors): void
+    {
+        $this->_vectors = $vectors;
+    }
+
+    public function getActionPre(): string
+    {
+        return $this->_action_pre;
+    }
+
+    public function setActionPre(string $action_pre): void
+    {
+        $this->_action_pre = $action_pre;
+    }
+
+    public function getPositionPre(): int
+    {
+        return $this->_position_pre;
+    }
+
+    public function setPositionPre(int $position_pre): void
+    {
+        $this->_position_pre = $position_pre;
+    }
+
+
 
     public function __construct(int $n)
     {
-        $this->score = 0;
-        $this->x = array_fill(0, $n, 0);
-        $this->lastmove = '?';
-        $this->lastpos = -1;
+        $this->_vectors = array_fill(0, $n, 0);
     }
 }
 
 /**
  * ビームサーチを行う
- * @param int $n 配列長
- * @param int $t 操作回数
- * @return string[]    各手の選択 ('A' or 'B') の配列
+ * @param array $queries
+ * @param int $beam_node_vector_length  BeamNodeのvectorsのサイズ
+ * ex. ルービックキューブの場合など、count($queries)と異なる場合がある
+ * @param int $beam_width
+ * @return array
  */
-function beam_search(int $n, int $t, array $pqrs): array
+function beam_search(array $queries, int $beam_node_vector_length, int $beam_width): array
 {
-    $beam_width = 10000;
-    // ビームの初期化
-    $beam_nodes = array_fill(0, $t + 1, []);
-    $beam_nodes[0][0] = new BeamNode($n);
+    // 初期化
+    $query_length = count($queries);
+    $beam_nodes = array_fill(0, $query_length + 1, []);
+    $beam_nodes[0][0] = new BeamNode($beam_node_vector_length);
 
-    // メインループ
-    for ($i = 0; $i < $t; $i++) {
-        [$p, $q, $r] = $pqrs[$i];
+    // クエリ処理
+    for ($i = 0; $i < $query_length; $i++) {
+        [$p, $q, $r] = $queries[$i];
         $candidates = [];
         foreach ($beam_nodes[$i] as $index => $beam_node) {
             // 操作 A
             $beam_node_a = clone $beam_node;
-            $beam_node_a->lastmove = 'A';
-            $beam_node_a->lastpos = $index;
-            $beam_node_a->x[$p]++;
-            $beam_node_a->x[$q]++;
-            $beam_node_a->x[$r]++;
-            $beam_node_a->score += count(array_filter($beam_node_a->x, fn($v) => $v === 0));
+            $beam_node_a->setActionPre('A');
+            $beam_node_a->setPositionPre($index);
+            $vectors = $beam_node_a->getVectors();
+            $vectors[$p]++;
+            $vectors[$q]++;
+            $vectors[$r]++;
+            $beam_node_a->setVectors($vectors);
+            $beam_node_a->setScore(
+                $beam_node_a->getScore() + count(array_filter($beam_node_a->getVectors(), fn($v) => $v === 0))
+            );
 
             // 操作 B
             $beam_node_b = clone $beam_node;
-            $beam_node_b->lastmove = 'B';
-            $beam_node_b->lastpos = $index;
-            $beam_node_b->x[$p]--;
-            $beam_node_b->x[$q]--;
-            $beam_node_b->x[$r]--;
-            $beam_node_b->score += count(array_filter($beam_node_b->x, fn($v) => $v === 0));
+            $beam_node_b->setActionPre('B');
+            $beam_node_b->setPositionPre($index);
+            $vectors = $beam_node_b->getVectors();
+            $vectors[$p]--;
+            $vectors[$q]--;
+            $vectors[$r]--;
+            $beam_node_b->setVectors($vectors);
+            $beam_node_b->setScore(
+                $beam_node_b->getScore() + count(array_filter($beam_node_a->getVectors(), fn($v) => $v === 0))
+            );
 
             $candidates[] = $beam_node_a;
             $candidates[] = $beam_node_b;
         }
-        // スコア順にソート(降順)
-        usort($candidates, fn($s1, $s2) => $s2->score <=> $s1->score);
-        // ビーム幅制限
+
+        // 並び替え(スコア順)
+        usort($candidates, fn($beam_node_1, $beam_node_2) => $beam_node_2->getScore() <=> $beam_node_1->getScore());
+
+        // $beam_widthで切り上げ
         $beam_nodes[$i + 1] = array_slice($candidates, 0, $beam_width);
     }
 
-    // 結果の復元
-    $current = 0;
-    $answer = array_fill(0, $t, '');
-    for ($i = $t; $i > 0; $i--) {
-        $st = $beam_nodes[$i][$current];
-        $answer[$i - 1] = $st->lastmove;
-        $current = $st->lastpos;
+    // 1位のアクションの復元
+    $anss = array_fill(0, $query_length, '');
+    $index_cur = 0;
+    for ($i = $query_length; $i > 0; $i--) {
+        $beam_node = $beam_nodes[$i][$index_cur];
+        $anss[$i - 1] = $beam_node->getActionPre();
+        $index_cur = $beam_node->getPositionPre();
     }
-    return $answer;
+    return $anss;
 }
 
 
-// 配列長 N=20 と仮定(問題設定に合わせて調整)
-$answer = beam_search(20, $t, $pqrs);
+$beam_node_vector_length = 20;
+$beam_width = 1000;
+$anss = beam_search($pqrs, $beam_node_vector_length, $beam_width);
 
-// 出力
-foreach ($answer as $c) {
-    echo $c, "\n";
+foreach ($anss as $ans) {
+    echo $ans . PHP_EOL;
 }
 
 
