@@ -10,8 +10,8 @@ while ($stdin = trim(fgets(STDIN))) {
 
 
 
-// 盤面の状態を表すクラス
-class BeamNode
+// 状態を表すクラス
+class SearchState
 {
     private int $_score = 0;
     private array $_vectors;
@@ -71,17 +71,17 @@ class BeamNode
 /**
  * ビームサーチを行う
  * @param array $queries
- * @param int $beam_node_vector_length  BeamNodeのvectorsのサイズ
+ * @param int $search_state_vector_length  BeamNodeのvectorsのサイズ
  * ex. ルービックキューブの場合など、count($queries)と異なる場合がある
  * @param int $beam_width
  * @return array
  */
-function beam_search(array $queries, int $beam_node_vector_length, int $beam_width): array
+function beam_search(array $queries, int $search_state_vector_length, int $beam_width): array
 {
     // 初期化
     $query_length = count($queries);
     $beam_nodes = array_fill(0, $query_length + 1, []);
-    $beam_nodes[0][0] = new BeamNode($beam_node_vector_length);
+    $beam_nodes[0][0] = new SearchState($search_state_vector_length);
 
     // クエリ処理
     for ($i = 0; $i < $query_length; $i++) {
