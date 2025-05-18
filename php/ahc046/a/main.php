@@ -1,217 +1,168 @@
 <?php
+// --------------------------------------------------
+// A - Skating with Blocks solver with improved Beam Search
+// Differential map updates + pruning of unnecessary 'A' actions
+// --------------------------------------------------
 
-[$n, $m] = fscanf(STDIN, "%d %d");
-$yxs = [];
-$yx_trues= [];
-while ($stdin = trim(fgets(STDIN))) {
-	[$y, $x] = array_map('intval', explode(' ', $stdin));
-    $yxs[] = [$y, $x];
-    $yx_trues[$y][$x] = true;
+// 1. 入力読み込み
+list($n, $m) = fscanf(STDIN, "%d %d
+");
+$goals = [];
+for ($i = 0; $i < $m; $i++) {
+    $line = trim(fgets(STDIN));
+    if ($line === '') { $i--; continue; }
+    list($y, $x) = array_map('intval', explode(' ', $line));
+    $goals[] = [$y, $x];
 }
 
-$maps = array_fill(0, $n, array_fill(0, $n, '.'));
+// 2. Action クラス
+class Action {
+    public string $type; // 'M','S','A'
+    public string $dir;  // 'U','D','L','R'
 
-$time = 0;
-for ($i = 1; $i < $m; $i++) {
-    [$start_y, $start_x] = $yxs[$i - 1];
-    [$goal_y, $goal_x] = $yxs[$i];
-    $queue = new SplQueue();
-    $queue->enqueue([$start_y, $start_x, '', $maps]);
+    public function __construct(string $type, string $dir) {
+        $this->type = $type;
+        $this->dir  = $dir;
+    }
 
-    $dists = array_fill(0, $n, array_fill(0, $n, PHP_INT_MAX));
-    $dists[$start_y][$start_x] = 0;
+    public function __toString(): string {
+        return "{$this->type} {$this->dir}\n";
+    }
+}
 
-    $ys = [1, 0, -1, 0];
-    $xs = [0, 1, 0, -1];
+// 3. State クラス
+class State {
+    public int   $y;
+    public int   $x;
+    public int   $nextGoalIdx;
+    public array $mods;
+    public array $actions;
+    public int   $score;
 
-    while ($queue->isEmpty() === false) {
-        [$y, $x, $action, $route_maps] = $queue->dequeue();
-        $dist = $dists[$y][$x];
+    public function __construct(int $y, int $x) {
+        $this->y           = $y;
+        $this->x           = $x;
+        $this->nextGoalIdx = 1;
+        $this->mods        = [];
+        $this->actions     = [];
+        $this->score       = 1;
+    }
 
-        if ($y === $goal_y && $x === $goal_x) {
-//            echo $dist . PHP_EOL;
-            $maps = $route_maps;
-            $time += $dist;
-            outputAns($action);
+    public function __clone() {
+        // 配列のコピーを保証 (copy-on-write)
+        $this->mods    = $this->mods;
+        $this->actions = $this->actions;
+    }
 
-            continue;
+    // 目的地到達チェック & スコア更新
+    public function tryVisit(array $goals): void {
+        if (
+            $this->nextGoalIdx < count($goals)
+            && $this->y === $goals[$this->nextGoalIdx][0]
+            && $this->x === $goals[$this->nextGoalIdx][1]
+        ) {
+            $this->nextGoalIdx++;
         }
+        $this->score = $this->nextGoalIdx;
+    }
+}
 
-        for ($j = 0; $j < 4; $j++) {
-            $direction_char = deployDirectionChar($j);
-            $action_tmp = $action;
-            $route_map_tmps = $route_maps;
+// 4. ユーティリティ関数
+function moveOffset(int $y, int $x, string $dir): array {
+    return match ($dir) {
+        'U' => [$y - 1, $x],
+        'D' => [$y + 1, $x],
+        'L' => [$y, $x - 1],
+        'R' => [$y, $x + 1],
+        default => throw new Exception("Unknown dir: $dir"),
+    };
+}
 
-            $action_chars = ['M', 'S']; // move, slide
-            foreach ($action_chars as $action_char) {
-                if($action_char === 'M') {
-                    [$neighbor_y, $neighbor_x] = [$y + $ys[$j], $x + $xs[$j]];
-                } else if($action_char === 'S') {
-                    [$neighbor_y, $neighbor_x] = guessSlideNeighborPos($y, $x, $direction_char);
+define('DIRS', ['U' => [-1,0], 'D' => [1,0], 'L' => [0,-1], 'R' => [0,1]]);
+function slidePos(int $y, int $x, string $dir, int $n, array $mods): array {
+    [$dy, $dx] = DIRS[$dir];
+    $k = 1;
+    while (true) {
+        $ny = $y + $dy * $k;
+        $nx = $x + $dx * $k;
+        if (
+            $ny < 0 || $ny >= $n
+            || $nx < 0 || $nx >= $n
+            || isset($mods["$ny:$nx"])
+        ) {
+            return [$y + $dy * ($k - 1), $x + $dx * ($k - 1)];
+        }
+        $k++;
+    }
+}
+
+function isBlocked(int $y, int $x, int $n, array $mods): bool {
+    if ($y < 0 || $y >= $n || $x < 0 || $x >= $n) return true;
+    return isset($mods["$y:$x"]);
+}
+
+// 5. 改良ビームサーチ
+function beam_search(int $n, array $goals, int $beamWidth = 1000): array {
+    $init = new State($goals[0][0], $goals[0][1]);
+    $beam = [$init];
+    $T = count($goals);
+
+    while (true) {
+        $candidates = [];
+        foreach ($beam as $st) {
+            // 全目的地到達
+            if ($st->nextGoalIdx === $T) {
+                return $st->actions;
+            }
+            foreach (['U','D','L','R'] as $dir) {
+                // 移動
+                [$my, $mx] = moveOffset($st->y, $st->x, $dir);
+                $canM = !isBlocked($my, $mx, $n, $st->mods);
+                if ($canM) {
+                    $next = clone $st;
+                    $next->y = $my;
+                    $next->x = $mx;
+                    $next->actions[] = new Action('M', $dir);
+                    $next->tryVisit($goals);
+                    $candidates[] = $next;
                 }
-
-                // 範囲外
-                if ($neighbor_y < 0 || $n <= $neighbor_y || $neighbor_x < 0 || $n <= $neighbor_x) {
-                    continue;
+                // 滑走
+                [$sy, $sx] = slidePos($st->y, $st->x, $dir, $n, $st->mods);
+                $canS = ($sy !== $st->y || $sx !== $st->x);
+                if ($canS) {
+                    $next = clone $st;
+                    $next->y = $sy;
+                    $next->x = $sx;
+                    $next->actions[] = new Action('S', $dir);
+                    $next->tryVisit($goals);
+                    $candidates[] = $next;
                 }
-
-                // 探索済み
-                if ($dists[$neighbor_y][$neighbor_x] !== PHP_INT_MAX) {
-                    continue;
-                }
-
-                // 障害物
-                if($route_map_tmps[$neighbor_y][$neighbor_x] === '#') {
-                    continue;
-                }
-
-
-                if(
-                    (($time < 50) && ($time % 3 === 1))
-                    || (($time >= 50) && ($time < 250) && ($time % 5 === 1))
-                    || (($time >= 250) && ($time % 10 === 1))
-                ) {
-
-                    if($direction_char === 'D') {
-                        if(
-                            isset($route_map_tmps[$y][$x + 1]) === true
-                            && $route_map_tmps[$y][$x + 1] !== '#'
-                            && isset($yx_trues[$y][$x + 1]) === false
-                        ) {
-                            $route_map_tmps[$y][$x + 1] = '#';
-                            $wall_action_char = 'A';
-                            $wall_direction_char = 'R';
-                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
+                // ブロック変更 (A) は M/S ができない場合のみ
+                if (!$canM && !$canS) {
+                    $next = clone $st;
+                    [$ty, $tx] = moveOffset($st->y, $st->x, $dir);
+                    if ($ty >= 0 && $ty < $n && $tx >= 0 && $tx < $n) {
+                        $key = "$ty:$tx";
+                        if (isset($next->mods[$key])) {
+                            unset($next->mods[$key]);
+                        } else {
+                            $next->mods[$key] = true;
                         }
-                    } else if($direction_char === 'R') {
-                        if (
-                            isset($route_map_tmps[$y - 1][$x]) === true
-                            && $route_map_tmps[$y - 1][$x] !== '#'
-                            && isset($yx_trues[$y - 1][$x]) === false
-                        ) {
-                            $route_map_tmps[$y - 1][$x] = '#';
-                            $wall_action_char = 'A';
-                            $wall_direction_char = 'U';
-                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
-                        }
-                    } else if($direction_char === 'U') {
-                        if(
-                            isset($route_map_tmps[$y][$x - 1]) === true
-                            && $route_map_tmps[$y][$x - 1] !== '#'
-                            && isset($yx_trues[$y][$x - 1]) === false
-                        ) {
-                            $route_map_tmps[$y][$x - 1] = '#';
-                            $wall_action_char = 'A';
-                            $wall_direction_char = 'L';
-                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
-                        }
-                    } else if($direction_char === 'L') {
-                        if (
-                            isset($route_map_tmps[$y + 1][$x]) === true
-                            && $route_map_tmps[$y + 1][$x] !== '#'
-                            && isset($yx_trues[$y + 1][$x]) === false
-                        ) {
-                            $route_map_tmps[$y + 1][$x] = '#';
-                            $wall_action_char = 'A';
-                            $wall_direction_char = 'D';
-                            $action_tmp = $action_tmp . $wall_action_char . $wall_direction_char;
-                        }
-                    } else {
-                        throw new Exception('Invalid direction char');
+                        $next->actions[] = new Action('A', $dir);
+                        $next->tryVisit($goals);
+                        $candidates[] = $next;
                     }
-
                 }
-
-                $time++;
-
-                $queue->enqueue([$neighbor_y, $neighbor_x, $action_tmp . $action_char . $direction_char, $route_map_tmps]);
-                $dists[$neighbor_y][$neighbor_x] = $dist + 1;
             }
         }
+        // スコア降順ソート & ビーム幅制限
+        usort($candidates, fn($a, $b) => $b->score <=> $a->score);
+        $beam = array_slice($candidates, 0, $beamWidth);
     }
 }
 
-
-function outputAns($action) {
-    for($i = 0; $i < strlen($action); $i++) {
-        echo $action[$i];
-        if($i % 2 === 0) {
-            echo ' ';
-        } else {
-            echo PHP_EOL;
-        }
-    }
+// 6. 実行 & 出力
+$actions = beam_search($n, $goals, 1);
+foreach ($actions as $act) {
+    echo $act;
 }
-
-/**
- * 方角の文字の振り分け
- * @param int $direction_index
- * @return string
- */
-function deployDirectionChar(int $direction_index): string {
-    switch($direction_index) {
-        case 0:
-            $direction_char = 'D';
-            break;
-        case 1:
-            $direction_char = 'R';
-            break;
-        case 2:
-            $direction_char = 'U';
-            break;
-        case 3:
-            $direction_char = 'L';
-            break;
-        default:
-            throw new Exception('Invalid direction index');
-    }
-    return $direction_char;
-}
-
-/**
- * スライド移動の隣接座標を取得
- * @param int $y
- * @param int $x
- * @param string $direction_char
- * @return array
- */
-function guessSlideNeighborPos(int $y, int $x, string $direction_char): array {
-    global $maps;
-    $k = 1;
-    if($direction_char === 'D') {
-        while(isset($maps[$y + $k][$x]) && $maps[$y + $k][$x] === '.') {
-            $k++;
-        }
-        $k--;
-        $neighbor_y = $y + $k;
-        $neighbor_x = $x;
-    } else if($direction_char === 'R') {
-        while(isset($maps[$y][$x + $k]) && $maps[$y][$x + $k] === '.') {
-            $k++;
-        }
-        $k--;
-        $neighbor_y = $y;
-        $neighbor_x = $x + $k;
-    } else if($direction_char === 'U') {
-        while(isset($maps[$y - $k][$x]) && $maps[$y - $k][$x] === '.') {
-            $k++;
-        }
-        $k--;
-        $neighbor_y = $y - $k;
-        $neighbor_x = $x;
-    } else if($direction_char === 'L') {
-        while(isset($maps[$y][$x - $k]) && $maps[$y][$x - $k] === '.') {
-            $k++;
-        }
-        $k--;
-        $neighbor_y = $y;
-        $neighbor_x = $x - $k;
-    } else {
-        throw new Exception('Invalid direction char');
-    }
-
-    return [$neighbor_y, $neighbor_x];
-}
-
-
-
