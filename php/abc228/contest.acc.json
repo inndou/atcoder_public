@@ -32,7 +32,12 @@
       "id": "abc228_d",
       "label": "D",
       "title": "Linear Probing",
-      "url": "https://atcoder.jp/contests/abc228/tasks/abc228_d"
+      "url": "https://atcoder.jp/contests/abc228/tasks/abc228_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc228_e",

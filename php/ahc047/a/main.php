@@ -32,8 +32,8 @@ function initializeByChainProbability(array $targets): array {
     $batch_size = 1;
     $char_kind_num = 6;
     $char_chains = [];
-    $base_percentage = 0;
-    $switch = 10;
+    $base_percentage = 2;
+    $switch = 50;
 
 
     $char_nums_0 = [

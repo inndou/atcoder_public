@@ -1,29 +1,79 @@
 <?php
-
-
-
-
 [$n] = fscanf(STDIN, "%d");
 
-$memos = [];
-function divide($num) {
-	global $memos;
+$queue = new SplPriorityQueue();
+$queue->insert($n, $n);
 
-	// 再帰完了条件
-	if(isset($memos[$num]) === true) {
-		return $memos[$num];
-	}
-	if($num < 2) {
-		return 0;
-	}
+$dists[$n] = 1;
+$ans = 0;
+$count = 0;
+while(true) {
+    if(count($dists) === 0) {
+        echo $ans . PHP_EOL;
+        break;
+    }
 
-	$cost = $num;
-	$cost += divide(intdiv($num, 2));
-
-	$cost += divide(intdiv($num - 1 + 2, 2));
-
-	$memos[$num] = $cost;
-	return $cost;
+    $x = array_key_first($dists);
+    $dists[$x]--;
+    if($dists[$x] === 0) {
+        unset($dists[$x]);
+    }
+    $ans += $x;
+    $x1 = intdiv($x + 1, 2);
+    if($x1 !== 1) {
+        $dists[$x1] ??= 0;
+        $dists[$x1]++;
+    }
+    $x2 = intdiv($x, 2);
+    if($x2 !== 1) {
+        $dists[$x2] ??= 0;
+        $dists[$x2]++;
+    }
+    $count++;
 }
+echo $count . PHP_EOL;
 
-echo divide($n) . PHP_EOL;
+
+//$ans = 0;
+//while(true) {
+//    if($queue->isEmpty() === true || $queue->top() === 1) {
+//        echo $ans . PHP_EOL;
+//        break;
+//    }
+//    $x = $queue->extract();
+//
+//    $ans += $x;
+//    $x1 = intdiv($x + 1, 2);
+//    if($x1 !== 1) {
+//        $queue->insert($x1, $x1);
+//    }
+//    $x2 = intdiv($x, 2);
+//    if($x2 !== 1) {
+//        $queue->insert($x2, $x2);
+//    }
+//}
+
+
+
+//$memos = [];
+//function divide($num) {
+//	global $memos;
+//
+//	// 再帰完了条件
+//	if(isset($memos[$num]) === true) {
+//		return $memos[$num];
+//	}
+//	if($num < 2) {
+//		return 0;
+//	}
+//
+//	$cost = $num;
+//	$cost += divide(intdiv($num, 2));
+//
+//	$cost += divide(intdiv($num - 1 + 2, 2));
+//
+//	$memos[$num] = $cost;
+//	return $cost;
+//}
+//
+//echo divide($n) . PHP_EOL;
