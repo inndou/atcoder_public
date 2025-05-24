@@ -24,7 +24,7 @@ $visiteds[0] = true;
 search(0);
 
 function search($node) {
-    global $n, $dps, $visiteds, $traces;
+    global $n, $dps, $placeds, $traces;
 
     $traces[] = $node + 1;
 
@@ -36,7 +36,7 @@ function search($node) {
     $is_visited = false;
     foreach($dps[$node] as $neighbor_node) {
         // 探索済み
-        if($visiteds[$neighbor_node] === true) {
+        if($placeds[$neighbor_node] === true) {
             continue;
         }
 
@@ -44,7 +44,7 @@ function search($node) {
             $traces[] = $node + 1;
         }
 
-        $visiteds[$neighbor_node] = true;
+        $placeds[$neighbor_node] = true;
         $is_visited = true;
         search($neighbor_node);
     }

@@ -25,9 +25,9 @@ foreach ($maps as $s => $t) {
 echo 'Yes' . PHP_EOL;
 
 function search($s, $start_s) {
-	global $dps, $visiteds;
+	global $dps, $placeds;
 
-	$visiteds[$s] = true;
+	$placeds[$s] = true;
 
 	// 再帰完了条件
 	if(isset($dps[$s]) === false) {

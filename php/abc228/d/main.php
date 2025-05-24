@@ -5,18 +5,36 @@
 //$as = explode(' ', trim(fgets(STDIN)));
 //$as = [];
 
+$n = 1048577;
 
 $bit = new BinaryIndexedTree($n);
 
-for ($i = 0; $i < $n; $i++) {
-    $bit->add($i, -1);
-}
+//for ($i = 0; $i < $n; $i++) {
+//    $bit->add($i, -1);
+//}
 
+$as = array_fill(0, $n, -1);
 
-$queries = [];
 while ($stdin = trim(fgets(STDIN))) {
 	[$t, $x] = array_map('intval', explode(' ', $stdin));
-    $queries[] = [$t, $x];
+
+    if($t === 1) {
+        $h = $x;
+        $pos = $h % $n;
+        $suffix_count = $bit->rangeSum($pos, $n - 1);
+        if($suffix_count > 0) {
+            $target = $target = ($h > 0 ? $bit->sum($h - 1) : 0) + 1;
+        } else {
+            $target = 1;
+        }
+    } else {
+        $pos = $x % $n;
+        echo $as[$pos] . PHP_EOL;
+    }
+
+    $pos = $bit->lowerBound($target);
+    $as[$pos] = $x;
+    $bit->add($pos, -1); // -1
 }
 
 
@@ -30,6 +48,10 @@ class BinaryIndexedTree {
         $this->_n = $n;
         // 1-indexed
         $this->_trees = array_fill(1, $n + 1, 0);
+        for ($i = 1; $i <= $n; $i++) {
+            // i & -i が、そのノードが管理する区間長
+            $this->_trees[$i] = $i & -$i;
+        }
     }
 
     /**
@@ -100,16 +122,16 @@ class BinaryIndexedTree {
     }
 }
 
-for ($i = 0; $i < $q; $i++) {
-    $queries = array_map('intval', explode(' ', trim(fgets(STDIN))));
-    if ($queries[0] === 0) {
-        $p = $queries[1];
-        $x = $queries[2];
-        $bit->add($p, $x);
-    } else {
-        $l = $queries[1];
-        $r = $queries[2];
-        echo $bit->rangeSum($l, $r). PHP_EOL;
-    }
-}
+//for ($i = 0; $i < $q; $i++) {
+//    $queries = array_map('intval', explode(' ', trim(fgets(STDIN))));
+//    if ($queries[0] === 0) {
+//        $p = $queries[1];
+//        $x = $queries[2];
+//        $bit->add($p, $x);
+//    } else {
+//        $l = $queries[1];
+//        $r = $queries[2];
+//        echo $bit->rangeSum($l, $r). PHP_EOL;
+//    }
+//}
 

@@ -18,7 +18,7 @@ while ([$a, $b, $c] = fscanf(STDIN, "%d %d %d")) {
 
 // TODO 1~10^5の初期値
 function hoge($node_prev, $node_cur, $value_cur) {
-	global $graphs, $trees, $visiteds;
+	global $graphs, $trees, $placeds;
 
 	// 再帰完了城家
 	if($value_cur < 0) {
@@ -34,7 +34,7 @@ function hoge($node_prev, $node_cur, $value_cur) {
 		}
 		$trees[$key] = true;
 	}
-	$visiteds[$node_cur] = $value_cur;
+	$placeds[$node_cur] = $value_cur;
 
 	foreach ($graphs[$node_cur] as $node_neigh => $value_neigh) {
 		countHouse($node_cur, $node_neigh, $value_neigh - $value_cur);

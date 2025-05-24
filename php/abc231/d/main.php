@@ -25,13 +25,13 @@ for($i = 0; $i < $n; $i++) {
 }
 
 function search($node) {
-    global $visiteds, $dps, $end_count;
+    global $placeds, $dps, $end_count;
 
     // 再帰完了条件
-    if($visiteds[$node] === true) {
+    if($placeds[$node] === true) {
         return;
     }
-    $visiteds[$node] = true;
+    $placeds[$node] = true;
     if(isset($dps[$node]) === false) {
         $end_count = 2;
         return;
