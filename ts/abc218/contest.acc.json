@@ -26,7 +26,12 @@
       "id": "abc218_c",
       "label": "C",
       "title": "Shapes",
-      "url": "https://atcoder.jp/contests/abc218/tasks/abc218_c"
+      "url": "https://atcoder.jp/contests/abc218/tasks/abc218_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "abc218_d",
