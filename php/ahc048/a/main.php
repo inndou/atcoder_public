@@ -31,21 +31,30 @@ for ($i = 0; $i < $h; $i++) {
 
 $wall_maker = new WallMaker($n);
 $walls = $wall_maker->initialWall(1);
-$wall_maker->outputAllWall($walls);
 
 $palette_maker = new PaletteMaker($n, $cmy_owns);
+$palettes = $palette_maker->initialPalette($k);
+
+// パレットの修正
+$removed_walls[] = $palette_maker->uniteCell($walls, [0, 0], [0, 1]);
+
+$wall_maker->outputAllWall($walls); // 壁の出力
+$palette_maker->outputInitialPalette($palettes); // 初回のパレットの出力
+//$wall_maker->outputRemovedWall($removed_walls); // 初回の壁の削除の出力(壁の出力と同時に出力されるので、コメントアウト)
+
 foreach ($cmy_targets as $target_connt => $colors) {
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
     if(count($nearest_root_cells) === 0) { // パレットが空になったら再補充
         $palette_maker->initialPalette($k, count($cmy_targets) - $target_connt);
-        $palette_maker->outputInitialPalette(count($cmy_targets) - $target_connt);
+        $palette_maker->outputInitialPalette( [], count($cmy_targets) - $target_connt); // パレットの出力
     }
+
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
     $colors = $palette_maker->pickRootCellColor($nearest_root_cells);
     $i = $nearest_root_cells[0];
     $j = $nearest_root_cells[1];
 
-    // パレットの出力
+    // 渡すのの出力
     echo "2 {$i} {$j}" . PHP_EOL;
 }
 
@@ -64,6 +73,81 @@ class PaletteMaker {
         $this->_cml_owns = $cmos; // 色の情報
         // union_findの初期化
         $this->_union_find = new UnionFind($this->_n** 2);
+    }
+
+    function uniteCell(array &$walls, array $cell_xs, array $cell_ys): array {
+        $x_node = $this->convertIJToNode($cell_xs[0], $cell_xs[1]);
+        $y_node = $this->convertIJToNode($cell_ys[0], $cell_ys[1]);
+
+        // 隣のセルであるか
+        if( abs($cell_xs[0] - $cell_ys[0]) + abs($cell_xs[1] - $cell_ys[1]) !== 1 ) {
+            return $walls;
+        }
+
+        // 小さい順に入れ替える
+        if($cell_xs[0] > $cell_ys[0] || ($cell_xs[0] === $cell_ys[0] && $cell_xs[1] > $cell_ys[1])) {
+            [$cell_xs, $cell_ys] = [$cell_ys, $cell_xs];
+        }
+
+        // 別々の$root_cellに属するか
+        if( $this->_union_find->getIsUnited($x_node, $y_node) === true ) {
+            return $walls;
+        }
+
+        // 壁があるか
+        if( $cell_xs[0] === $cell_ys[0] ) {
+            if($walls[$cell_xs[0]] === 0) { // 横の壁;
+                return $walls;
+            }
+        } else { // 縦の壁
+            if($walls[$cell_xs[1]] === 0) { // 縦の壁
+                return $walls;
+            }
+        }
+
+        // $root_cellを連結する
+        $xy_nodes = [$x_node => true, $y_node => true];
+        $this->_union_find->unite($x_node, $y_node);
+        $root_node = $this->_union_find->find($x_node);
+        $root_node_size = $this->_union_find->getRootNodeSize($root_node);
+        [$root_i, $root_j] = $this->convertNodeToIJ($root_node);
+        unset($xy_nodes[$root_node]);
+        $remove_root_node = key($xy_nodes);
+        [$remove_root_i, $remove_root_j] = $this->convertNodeToIJ($remove_root_node);
+        // 残す方に結合
+        // $colors
+        $this->_root_cell_palettes[$root_i][$root_j]->_colors
+            = array_merge($this->_root_cell_palettes[$root_i][$root_j]->_colors, $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_colors);
+        // $cells
+        $this->_root_cell_palettes[$root_i][$root_j]->_cells
+            = array_merge($this->_root_cell_palettes[$root_i][$root_j]->_cells, $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_cells);
+        // $volume
+        $this->_root_cell_palettes[$root_i][$root_j]->_volume
+            += $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume;
+        // $volume_max
+        $this->_root_cell_palettes[$root_i][$root_j]->_volume_max
+            += $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume_max;
+        // 省略する方のパレットを削除
+        unset($this->_root_cell_palettes[$remove_root_i][$remove_root_j]);
+
+        // 壁を省略する
+        if ($cell_xs[0] === $cell_ys[0]) { // 横の壁
+            $walls[$cell_xs[0]][$cell_xs[1]] = 0;
+        } else { // 縦の壁
+            $walls[$cell_xs[1]][$cell_xs[0]] = 0;
+        }
+
+        return [$cell_xs, $cell_ys];
+    }
+
+    private function convertIJToNode(int $i, int $j): int {
+        return $i * $this->_n + $j; // 0 ~ 399
+    }
+
+    private function convertNodeToIJ(int $node): array {
+        $i = intdiv($node, $this->_n); // 0 ~ 19
+        $j = $node % $this->_n; // 0 ~ 19
+        return [$i, $j];
     }
 
     function findNearestColorRootCell(array $colors, int $volume_rest_min = 1): array {
@@ -108,13 +192,14 @@ class PaletteMaker {
     /**
      * 初期パレットを作成
      * @param $tube_type_num 4 < k < 20 絵の具の種類
-     * @return void
+     * @return array
      */
-    public function initialPalette($tube_type_num, $initialize_count_max = 400): void {
+    public function initialPalette($tube_type_num, $initialize_count_max = 400): array {
+        $this->_root_cell_palettes = []; // パレットの初期化
 
         for($cell_count = 0; $cell_count < $this->_n ** 2; $cell_count++) {
             if ($cell_count >= $initialize_count_max) {
-                return; // 出力数の上限に達したら終了
+                return $this->_root_cell_palettes; // 出力数の上限に達したら終了
             }
 
             // チューブの種類毎
@@ -137,6 +222,8 @@ class PaletteMaker {
             $united_cell->_volume_max = 1; // 1g
             $this->_root_cell_palettes[$i][$j] = $united_cell;
         }
+
+        return $this->_root_cell_palettes;
     }
 
     /**
@@ -144,7 +231,10 @@ class PaletteMaker {
      * @param int $paint_max
      * @return void
      */
-    public function outputInitialPalette($output_count_max = 400): void {
+    public function outputInitialPalette(array $root_cell_palettes, $output_count_max = 400): void {
+        if(count($root_cell_palettes) === 0) {
+            $root_cell_palettes = $this->_root_cell_palettes; // パレットの初期化
+        }
         $output_count = 0;
         for($i = 0; $i < $this->_n; $i++) {
             for ($j = 0; $j < $this->_n; $j++) {
@@ -152,7 +242,7 @@ class PaletteMaker {
                     return; // 出力数の上限に達したら終了
                 }
 
-                $united_cell = $this->_root_cell_palettes[$i][$j];
+                $united_cell = $root_cell_palettes[$i][$j];
                 // パレットの出力
                 echo "1 {$i} {$j} {$united_cell->_initial_tube_type}" . PHP_EOL;
                 $output_count++;
@@ -167,7 +257,6 @@ class UnitedCell {
     public array $_root_cells = [];
     public array $_cells = [];
     public int $_volume = 0;
-    public int $_volume_rest = 0;
     public int $_volume_max = 0;
 }
 
@@ -189,7 +278,7 @@ class WallMaker {
 
     // 初期壁を作成
     public function initialWall($base_wall = 0): array {
-        $this->_walls = [];
+        $this->_walls = []; // 壁の初期化
         for($i = 0; $i < $this->_n - 1; $i++) { // 19 * 20a
             $wall_values = [];
             for ($j = 0; $j < $this->_n; $j++) {
@@ -210,36 +299,31 @@ class WallMaker {
 
     // 壁を出力
     public function outputAllWall($walls = []): void {
-        if(count($walls) !== 0) {
-            $this->_walls = $walls;
+        if(count($walls) === 0) {
+            $walls = $this->_walls; // 壁の初期化
         }
-        foreach ($this->_walls as $wall_values) {
+        foreach ($walls as $wall_values) {
             echo implode(' ', $wall_values) . PHP_EOL;
         }
     }
-}
 
-function makeDeliverColors(int $deliver_max): array
-{
-    $pass_colors = [];
-    for ($i = 0; $i < $deliver_max; $i++) {
-        $pass_colors[] = [2, 0, 0];
-    }
+    public function outputRemovedWall(array $removed_walls): void {
+        if(count($removed_walls) === 0) {
+            return;
+        }
+        $points = [];
+        foreach ($removed_walls as $removed_wall_values) {
+            foreach ($removed_wall_values as $wall_values) {
+                $i = $wall_values[0];
+                $j = $wall_values[1];
+                $points[] = $i;
+                $points[] = $j;
+            }
 
-    return $pass_colors;
-}
-function outputDeliverColors(array $pass_colors): void {
-    global $h, $t, $pass_count;
-    foreach ($pass_colors as $colors) {
-        echo implode(' ', $colors) . PHP_EOL;
-
-        $pass_count++;
-        if( $pass_count >= min($t, $h) ) {
-            exit;
+            echo "4 " . implode(' ', $points) . PHP_EOL;
         }
     }
 }
-
 
 
 
