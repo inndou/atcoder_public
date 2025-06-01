@@ -36,7 +36,17 @@ $palette_maker = new PaletteMaker($n, $cmy_owns);
 $palettes = $palette_maker->initialPalette($k);
 
 // パレットの修正
-$removed_walls[] = $palette_maker->uniteCell($walls, [0, 0], [0, 1]);
+$removed_walls = [];
+for($i = 0; $i < $n; $i++) {
+    for ($j = 0; $j < $n - 1; $j++) {
+//        if($j % 3 === 1 || $j % 3 === 0) { // 横の壁
+            $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i, $j + 1]);
+//        }
+    }
+    if($i % 2 === 0) {
+        $removed_walls[] = $palette_maker->uniteCell($walls, [$i, 0], [$i + 1, 0]);
+    }
+}
 
 $wall_maker->outputAllWall($walls); // 壁の出力
 $palette_maker->outputInitialPalette($palettes); // 初回のパレットの出力
@@ -76,8 +86,8 @@ class PaletteMaker {
     }
 
     function uniteCell(array &$walls, array $cell_xs, array $cell_ys): array {
-        $x_node = $this->convertIJToNode($cell_xs[0], $cell_xs[1]);
-        $y_node = $this->convertIJToNode($cell_ys[0], $cell_ys[1]);
+        $node_x = $this->convertIJToNode($cell_xs[0], $cell_xs[1]);
+        $node_y = $this->convertIJToNode($cell_ys[0], $cell_ys[1]);
 
         // 隣のセルであるか
         if( abs($cell_xs[0] - $cell_ys[0]) + abs($cell_xs[1] - $cell_ys[1]) !== 1 ) {
@@ -90,7 +100,7 @@ class PaletteMaker {
         }
 
         // 別々の$root_cellに属するか
-        if( $this->_union_find->getIsUnited($x_node, $y_node) === true ) {
+        if( $this->_union_find->getIsUnited($node_x, $node_y) === true ) {
             return $walls;
         }
 
@@ -100,19 +110,21 @@ class PaletteMaker {
                 return $walls;
             }
         } else { // 縦の壁
-            if($walls[$cell_xs[1]] === 0) { // 縦の壁
+            if($walls[$cell_xs[0] + 20] === 0) { // 縦の壁
                 return $walls;
             }
         }
 
         // $root_cellを連結する
-        $xy_nodes = [$x_node => true, $y_node => true];
-        $this->_union_find->unite($x_node, $y_node);
-        $root_node = $this->_union_find->find($x_node);
+        $root_node_x = $this->_union_find->find($node_x);
+        $root_node_y = $this->_union_find->find($node_y);
+        $root_node_xys = [$root_node_x => true, $root_node_y => true];
+        $this->_union_find->unite($node_x, $node_y);
+        $root_node = $this->_union_find->find($node_x);
         $root_node_size = $this->_union_find->getRootNodeSize($root_node);
         [$root_i, $root_j] = $this->convertNodeToIJ($root_node);
-        unset($xy_nodes[$root_node]);
-        $remove_root_node = key($xy_nodes);
+        unset($root_node_xys[$root_node]);
+        $remove_root_node = key($root_node_xys);
         [$remove_root_i, $remove_root_j] = $this->convertNodeToIJ($remove_root_node);
         // 残す方に結合
         // $colors
@@ -134,7 +146,7 @@ class PaletteMaker {
         if ($cell_xs[0] === $cell_ys[0]) { // 横の壁
             $walls[$cell_xs[0]][$cell_xs[1]] = 0;
         } else { // 縦の壁
-            $walls[$cell_xs[1]][$cell_xs[0]] = 0;
+            $walls[$cell_xs[0] + 20][$cell_xs[1]] = 0;
         }
 
         return [$cell_xs, $cell_ys];
@@ -279,17 +291,17 @@ class WallMaker {
     // 初期壁を作成
     public function initialWall($base_wall = 0): array {
         $this->_walls = []; // 壁の初期化
-        for($i = 0; $i < $this->_n - 1; $i++) { // 19 * 20a
+        for($i = 0; $i < $this->_n; $i++) { // 19 * 20a
             $wall_values = [];
-            for ($j = 0; $j < $this->_n; $j++) {
+            for ($j = 0; $j < $this->_n - 1; $j++) {
                 $wall_values[] = $base_wall;
             }
             $this->_walls[] = $wall_values;
         }
 
-        for ($i = 0; $i < $this->_n; $i++) { // 20 * 19
+        for ($i = 0; $i < $this->_n - 1; $i++) { // 20 * 19
             $wall_values = [];
-            for ($j = 0; $j < $this->_n - 1; $j++) {
+            for ($j = 0; $j < $this->_n; $j++) {
                 $wall_values[] = $base_wall;
             }
             $this->_walls[] = $wall_values;
