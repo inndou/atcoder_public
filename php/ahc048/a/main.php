@@ -40,11 +40,44 @@ $removed_walls = [];
 for($i = 0; $i < $n; $i++) {
     for ($j = 0; $j < $n - 1; $j++) {
 //        if($j % 3 === 1 || $j % 3 === 0) { // 横の壁
+//        if($j % 5 === 0 || $j % 5 === 1 || $j % 5 === 2 || $j % 5 === 3) { // 横の壁
+//        if(
+//            $j % 10 === 0
+//            || $j % 10 === 1
+//            || $j % 10 === 2
+//            || $j % 10 === 3
+//            || $j % 10 === 4
+//            || $j % 10 === 5
+//            || $j % 10 === 6
+//            || $j % 10 === 7
+//            || $j % 10 === 8
+//        ) { // 横の壁
+        if(
+            $j  === 0
+            || $j === 1
+            || $j === 2
+            || $j === 3
+            || $j === 4
+            || $j === 5
+            || $j === 6
+            || $j === 7
+            || $j === 8
+            || $j === 10
+            || $j === 11
+            || $j === 12
+            || $j === 13
+            || $j === 15
+            || $j === 16
+            || $j === 18
+        ) { // 横の壁
             $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i, $j + 1]);
-//        }
+        }
     }
     if($i % 2 === 0) {
         $removed_walls[] = $palette_maker->uniteCell($walls, [$i, 0], [$i + 1, 0]);
+        $removed_walls[] = $palette_maker->uniteCell($walls, [$i, 10], [$i + 1, 10]);
+        $removed_walls[] = $palette_maker->uniteCell($walls, [$i, 15], [$i + 1, 15]);
+        $removed_walls[] = $palette_maker->uniteCell($walls, [$i, 18], [$i + 1, 18]);
     }
 }
 
@@ -52,11 +85,27 @@ $wall_maker->outputAllWall($walls); // 壁の出力
 $palette_maker->outputInitialPalette($palettes); // 初回のパレットの出力
 //$wall_maker->outputRemovedWall($removed_walls); // 初回の壁の削除の出力(壁の出力と同時に出力されるので、コメントアウト)
 
-foreach ($cmy_targets as $target_connt => $colors) {
+foreach ($cmy_targets as $target_count => $colors) {
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
-    if(count($nearest_root_cells) === 0) { // パレットが空になったら再補充
-        $palette_maker->initialPalette($k, count($cmy_targets) - $target_connt);
-        $palette_maker->outputInitialPalette( [], count($cmy_targets) - $target_connt); // パレットの出力
+
+//    if(count($nearest_root_cells) === 0) { // パレットが空になったら再補充 TODO 100ぐらいで再補充 ランダムで色の追加
+//        $palette_maker->initialPalette($k, count($cmy_targets) - $target_count);
+//        $palette_maker->outputInitialPalette( [], count($cmy_targets) - $target_count); // パレットの出力
+//    }
+
+    if(count($nearest_root_cells) === 0 || ($target_count >= 300 && $target_count % 100 === 0)) {
+        for($k = 0; $k < 100; $k++) {
+            $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
+            $i = random_int(0, 19); // 0 ~ 19
+            $j = random_int(0, 19); // 0 ~ 19
+            $add_tube_success = $palette_maker->addTube($i, $j, $tube_type);
+            if(!$add_tube_success) {
+                // 追加できなかった場合、再度ランダムに選択
+                $k--;
+                continue;
+            }
+            echo "1 {$i} {$j} {$tube_type}" . PHP_EOL;
+        }
     }
 
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
@@ -74,13 +123,13 @@ foreach ($cmy_targets as $target_connt => $colors) {
 
 class PaletteMaker {
     private int $_n; // 20 パレットサイズ
-    private array $_cml_owns; // 4 < k < 20 チューブの絵の具の種類
+    private array $_cmy_owns; // 4 < k < 20 チューブの絵の具の種類
     private array $_root_cell_palettes = []; // パレット
     private UnionFind $_union_find;
 
     public function __construct($n, $cmos) {
         $this->_n = $n;
-        $this->_cml_owns = $cmos; // 色の情報
+        $this->_cmy_owns = $cmos; // 色の情報
         // union_findの初期化
         $this->_union_find = new UnionFind($this->_n** 2);
     }
@@ -129,7 +178,12 @@ class PaletteMaker {
         // 残す方に結合
         // $colors
         $this->_root_cell_palettes[$root_i][$root_j]->_colors
-            = array_merge($this->_root_cell_palettes[$root_i][$root_j]->_colors, $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_colors);
+            = $this->mixColors(
+                $this->_root_cell_palettes[$root_i][$root_j]->_colors,
+                $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_colors,
+                $this->_root_cell_palettes[$root_i][$root_j]->_volume,
+                $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume
+            );
         // $cells
         $this->_root_cell_palettes[$root_i][$root_j]->_cells
             = array_merge($this->_root_cell_palettes[$root_i][$root_j]->_cells, $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_cells);
@@ -150,6 +204,17 @@ class PaletteMaker {
         }
 
         return [$cell_xs, $cell_ys];
+    }
+
+    /**
+     * 色の混合
+     */
+    private function mixColors($colors1, $colors2, $volume1, $volume2): array {
+        $mixed_colors = [];
+        for($i = 0; $i < 3; $i++) {
+            $mixed_colors[] = ($colors1[$i] * $volume1 + $colors2[$i] * $volume2) / ($volume1 + $volume2);
+        }
+        return $mixed_colors;
     }
 
     private function convertIJToNode(int $i, int $j): int {
@@ -227,7 +292,7 @@ class PaletteMaker {
 
             $united_cell = new UnitedCell();
             $united_cell->_initial_tube_type = $tube_type_count; // 初期チューブの種類
-            $united_cell->_colors = $this->_cml_owns[$tube_type_count]; // 色の情報
+            $united_cell->_colors = $this->_cmy_owns[$tube_type_count]; // 色の情報
             $united_cell->_root_cells[] = $cell;
             $united_cell->_cells[] = $cell;
             $united_cell->_volume = 1; // 1g
@@ -260,6 +325,33 @@ class PaletteMaker {
                 $output_count++;
             }
         }
+    }
+
+    public function addTube(int $i, int $j, int $tube_type): bool {
+        // 追加の情報
+        $colors = $this->_cmy_owns[$tube_type];
+        $volume = 1;
+
+        // 追加先の情報
+        $node = $this->convertIJToNode($i, $j);
+        $root_node = $this->_union_find->find($node);
+        [$root_i, $root_j] = $this->convertNodeToIJ($root_node);
+
+        if ($this->_root_cell_palettes[$root_i][$root_j]->_volume === $this->_root_cell_palettes[$root_i][$root_j]->_volume_max) {
+            // スペースが足りない場合、抜け出す
+            return false;
+        }
+
+        // 追加
+        $this->_root_cell_palettes[$root_i][$root_j]->_colors
+            = $this->mixColors(
+                $this->_root_cell_palettes[$root_i][$root_j]->_colors,
+                $colors,
+                $this->_root_cell_palettes[$root_i][$root_j]->_volume,
+                $volume
+            );
+        $this->_root_cell_palettes[$root_i][$root_j]->_volume += $volume;
+        return true;
     }
 }
 
