@@ -91,9 +91,9 @@ $palette_maker->outputInitialPalette($palettes); // 初回のパレットの出�
 foreach ($cmy_targets as $target_count => $colors) {
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
 
+    // ----------------------- チューブを追加 -----------------------
     if(count($nearest_root_cells) === 0 || ($target_count >= 300 && $target_count % 100 === 0)) {
         for($k = 0; $k < 100; $k++) {
-            // ----------------------- チューブを追加 -----------------------
             $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
             $i = random_int(0, 19); // 0 ~ 19
             $j = random_int(0, 19); // 0 ~ 19
@@ -105,6 +105,29 @@ foreach ($cmy_targets as $target_count => $colors) {
                 continue;
             }
             $palette_maker->outputAddedTube($added_tubes); // チューブの出力
+        }
+    }
+
+    // ----------------------- 壁の省略 -----------------------
+    $removed_wall_count = 0;
+    if($target_count % 100 === 0) {
+        for ($k = 0; $k < 1; $k++) {
+            // バリデーション
+            if( $removed_wall_count >= 200) {
+                throw new Exception('Removed wall count exceeded limit.');
+            }
+
+            $i = random_int(0, 18); // 0 ~ 18
+            $j = random_int(0, 19); // 0 ~ 19
+            $removed_walls = [];
+            $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
+            if (count($removed_walls[0]) === 0) {
+                // 省略できなかった場合、再度ランダムに選択
+                $k--;
+                $removed_wall_count++;
+                continue;
+            }
+            $wall_maker->outputRemovedWall($removed_walls); // 壁の出力
         }
     }
 
@@ -135,12 +158,20 @@ class PaletteMaker {
     }
 
     function uniteCell(array &$walls, array $cell_xs, array $cell_ys): array {
+        // バリデーション
+        if(
+            $cell_xs[0] < 0 || $cell_xs[1] < 0 || $cell_ys[0] < 0 || $cell_ys[1] < 0
+            || $cell_xs[0] >= $this->_n || $cell_xs[1] >= $this->_n || $cell_ys[0] >= $this->_n || $cell_ys[1] >= $this->_n
+        ) {
+            throw new Exception('Invalid cell coordinates.');
+        }
+
         $node_x = $this->convertIJToNode($cell_xs[0], $cell_xs[1]);
         $node_y = $this->convertIJToNode($cell_ys[0], $cell_ys[1]);
 
         // 隣のセルであるか
         if( abs($cell_xs[0] - $cell_ys[0]) + abs($cell_xs[1] - $cell_ys[1]) !== 1 ) {
-            return $walls;
+            return [];
         }
 
         // 小さい順に入れ替える
@@ -150,17 +181,17 @@ class PaletteMaker {
 
         // 別々の$root_cellに属するか
         if( $this->_union_find->getIsUnited($node_x, $node_y) === true ) {
-            return $walls;
+            return [];
         }
 
         // 壁があるか
         if( $cell_xs[0] === $cell_ys[0] ) {
             if($walls[$cell_xs[0]] === 0) { // 横の壁;
-                return $walls;
+                return [];
             }
         } else { // 縦の壁
             if($walls[$cell_xs[0] + 20] === 0) { // 縦の壁
-                return $walls;
+                return [];
             }
         }
 
@@ -210,6 +241,9 @@ class PaletteMaker {
      * 色の混合
      */
     private function mixColors($colors1, $colors2, $volume1, $volume2): array {
+        if( $volume1 + $volume2 <= 0 ) {
+            return [0, 0, 0]; // 色の初期化
+        }
         $mixed_colors = [];
         for($i = 0; $i < 3; $i++) {
             $mixed_colors[] = ($colors1[$i] * $volume1 + $colors2[$i] * $volume2) / ($volume1 + $volume2);
