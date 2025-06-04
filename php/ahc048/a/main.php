@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 //[$n] = fscanf(STDIN, "%d");
 /*
  * n: 20 パレットサイズ
@@ -39,6 +41,7 @@ $palettes = $palette_maker->initialPalette($k);
 $removed_walls = [];
 for($i = 0; $i < $n; $i++) {
     for ($j = 0; $j < $n - 1; $j++) {
+        // ----------------------- 壁を追加 -----------------------
 //        if($j % 3 === 1 || $j % 3 === 0) { // 横の壁
 //        if($j % 5 === 0 || $j % 5 === 1 || $j % 5 === 2 || $j % 5 === 3) { // 横の壁
 //        if(
@@ -88,23 +91,20 @@ $palette_maker->outputInitialPalette($palettes); // 初回のパレットの出�
 foreach ($cmy_targets as $target_count => $colors) {
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
 
-//    if(count($nearest_root_cells) === 0) { // パレットが空になったら再補充 TODO 100ぐらいで再補充 ランダムで色の追加
-//        $palette_maker->initialPalette($k, count($cmy_targets) - $target_count);
-//        $palette_maker->outputInitialPalette( [], count($cmy_targets) - $target_count); // パレットの出力
-//    }
-
     if(count($nearest_root_cells) === 0 || ($target_count >= 300 && $target_count % 100 === 0)) {
         for($k = 0; $k < 100; $k++) {
+            // ----------------------- チューブを追加 -----------------------
             $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
             $i = random_int(0, 19); // 0 ~ 19
             $j = random_int(0, 19); // 0 ~ 19
-            $add_tube_success = $palette_maker->addTube($i, $j, $tube_type);
-            if(!$add_tube_success) {
+            $added_tubes = [];
+            $added_tubes[] = $palette_maker->addTube($i, $j, $tube_type);
+            if(count($added_tubes[0]) === 0) {
                 // 追加できなかった場合、再度ランダムに選択
                 $k--;
                 continue;
             }
-            echo "1 {$i} {$j} {$tube_type}" . PHP_EOL;
+            $palette_maker->outputAddedTube($added_tubes); // チューブの出力
         }
     }
 
@@ -327,7 +327,7 @@ class PaletteMaker {
         }
     }
 
-    public function addTube(int $i, int $j, int $tube_type): bool {
+    public function addTube(int $i, int $j, int $tube_type): array {
         // 追加の情報
         $colors = $this->_cmy_owns[$tube_type];
         $volume = 1;
@@ -339,7 +339,7 @@ class PaletteMaker {
 
         if ($this->_root_cell_palettes[$root_i][$root_j]->_volume === $this->_root_cell_palettes[$root_i][$root_j]->_volume_max) {
             // スペースが足りない場合、抜け出す
-            return false;
+            return [];
         }
 
         // 追加
@@ -351,7 +351,20 @@ class PaletteMaker {
                 $volume
             );
         $this->_root_cell_palettes[$root_i][$root_j]->_volume += $volume;
-        return true;
+        return [$i, $j, $tube_type];
+    }
+
+    public function outputAddedTube(array $added_tubes): void {
+        if(count($added_tubes) === 0) {
+            return;
+        }
+        foreach ($added_tubes as $added_tube_values) {
+            $i = $added_tube_values[0];
+            $j = $added_tube_values[1];
+            $tube_type = $added_tube_values[2];
+
+            echo "1 {$i} {$j} {$tube_type}" . PHP_EOL;
+        }
     }
 }
 
