@@ -131,13 +131,12 @@ foreach ($cmy_targets as $target_count => $colors) {
         }
     }
 
+    // ----------------------- 色の選択 -----------------------
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
     $colors = $palette_maker->pickRootCellColor($nearest_root_cells);
     $i = $nearest_root_cells[0];
     $j = $nearest_root_cells[1];
-
-    // 渡すのの出力
-    echo "2 {$i} {$j}" . PHP_EOL;
+    $palette_maker->outputPickedCell([$nearest_root_cells]); // 渡すセルの出力
 }
 
 
@@ -292,11 +291,27 @@ class PaletteMaker {
      * @param array $root_cells
      * @return array
      */
-    function pickRootCellColor(array $root_cells): array {
+    public function pickRootCellColor(array $root_cells): array {
         [$i, $j] = $root_cells;
         $united_cell = $this->_root_cell_palettes[$i][$j];
         $united_cell->_volume--; // 1g減らす
         return $united_cell->_colors;
+    }
+
+    /**
+     * 渡すセルの出力
+     * @param array $picked_cells
+     */
+    public function outputPickedCell(array $picked_cells): void {
+        if(count($picked_cells) === 0) {
+            return; // セルがない場合、抜け出す
+        }
+        foreach ($picked_cells as $picked_cell_values) {
+            $i = $picked_cell_values[0];
+            $j = $picked_cell_values[1];
+
+            echo "2 {$i} {$j}" . PHP_EOL;
+        }
     }
 
 
