@@ -2,6 +2,8 @@
 
 declare(strict_types = 1);
 
+mt_srand(12345);
+
 //[$n] = fscanf(STDIN, "%d");
 /*
  * n: 20 パレットサイズ
@@ -95,8 +97,8 @@ foreach ($cmy_targets as $target_count => $colors) {
     if(count($nearest_root_cells) === 0 || ($target_count >= 300 && $target_count % 100 === 0)) {
         for($k = 0; $k < 100; $k++) {
             $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
-            $i = random_int(0, 19); // 0 ~ 19
-            $j = random_int(0, 19); // 0 ~ 19
+            $i = mt_rand(0, 19); // 0 ~ 19
+            $j = mt_rand(0, 19); // 0 ~ 19
             $added_tubes = [];
             $added_tubes[] = $palette_maker->addTube($i, $j, $tube_type);
             if(count($added_tubes[0]) === 0) {
@@ -108,6 +110,27 @@ foreach ($cmy_targets as $target_count => $colors) {
         }
     }
 
+//    // ----------------------- 壁の追加 -----------------------
+//    if($target_count % 100 === 0) {
+//        for ($k = 0; $k < 1; $k++) {
+//            // バリデーション
+//            if( count($removed_walls) >= 200) {
+//                throw new Exception('Removed wall count exceeded limit.');
+//            }
+//
+//            $i = mt_rand(0, 18); // 0 ~ 18
+//            $j = mt_rand(0, 19); // 0 ~ 19
+//            $added_walls = [];
+//            $added_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
+//            if (count($added_walls[0]) === 0) {
+//                // 追加できなかった場合、再度ランダムに選択
+//                $k--;
+//                continue;
+//            }
+//            $wall_maker->outputAddedWall($added_walls); // 壁の出力
+//        }
+//    }
+
     // ----------------------- 壁の省略 -----------------------
     $removed_wall_count = 0;
     if($target_count % 100 === 0) {
@@ -117,8 +140,8 @@ foreach ($cmy_targets as $target_count => $colors) {
                 throw new Exception('Removed wall count exceeded limit.');
             }
 
-            $i = random_int(0, 18); // 0 ~ 18
-            $j = random_int(0, 19); // 0 ~ 19
+            $i = mt_rand(0, 18); // 0 ~ 18
+            $j = mt_rand(0, 19); // 0 ~ 19
             $removed_walls = [];
             $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
             if (count($removed_walls[0]) === 0) {
@@ -178,53 +201,54 @@ class PaletteMaker {
             [$cell_xs, $cell_ys] = [$cell_ys, $cell_xs];
         }
 
-        // 別々の$root_cellに属するか
-        if( $this->_union_find->getIsUnited($node_x, $node_y) === true ) {
-            return [];
-        }
-
         // 壁があるか
-        if( $cell_xs[0] === $cell_ys[0] ) {
-            if($walls[$cell_xs[0]] === 0) { // 横の壁;
+        if( $cell_xs[0] === $cell_ys[0] ) { // iが同じ場合、横の壁
+            if($walls[$cell_xs[0]][$cell_xs[1]] === 0) { // 横の壁;
                 return [];
             }
-        } else { // 縦の壁
-            if($walls[$cell_xs[0] + 20] === 0) { // 縦の壁
+        } else {
+            if($walls[$cell_xs[0] + 20][$cell_xs[1]] === 0) { // 縦の壁
                 return [];
             }
         }
 
-        // $root_cellを連結する
-        $root_node_x = $this->_union_find->find($node_x);
-        $root_node_y = $this->_union_find->find($node_y);
-        $root_node_xys = [$root_node_x => true, $root_node_y => true];
-        $this->_union_find->unite($node_x, $node_y);
-        $root_node = $this->_union_find->find($node_x);
-        $root_node_size = $this->_union_find->getRootNodeSize($root_node);
-        [$root_i, $root_j] = $this->convertNodeToIJ($root_node);
-        unset($root_node_xys[$root_node]);
-        $remove_root_node = key($root_node_xys);
-        [$remove_root_i, $remove_root_j] = $this->convertNodeToIJ($remove_root_node);
-        // 残す方に結合
-        // $colors
-        $this->_root_cell_palettes[$root_i][$root_j]->_colors
-            = $this->mixColors(
+        // 壁を作成後に別々の$root_cellに属するか
+        /*
+         * 壁を作成後に同一の$root_cellに属する場合、何もしない
+         */
+        if( $this->_union_find->getIsUnited($node_x, $node_y) === false ) {
+            // $root_cellを連結する
+            $root_node_x = $this->_union_find->find($node_x);
+            $root_node_y = $this->_union_find->find($node_y);
+            $root_node_xys = [$root_node_x => true, $root_node_y => true];
+            $this->_union_find->unite($node_x, $node_y);
+            $root_node = $this->_union_find->find($node_x);
+            $root_node_size = $this->_union_find->getRootNodeSize($root_node);
+            [$root_i, $root_j] = $this->convertNodeToIJ($root_node);
+            unset($root_node_xys[$root_node]);
+            $remove_root_node = key($root_node_xys);
+            [$remove_root_i, $remove_root_j] = $this->convertNodeToIJ($remove_root_node);
+            // 残す方に結合
+            // $colors
+            $this->_root_cell_palettes[$root_i][$root_j]->_colors
+                = $this->mixColors(
                 $this->_root_cell_palettes[$root_i][$root_j]->_colors,
                 $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_colors,
                 $this->_root_cell_palettes[$root_i][$root_j]->_volume,
                 $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume
             );
-        // $cells
-        $this->_root_cell_palettes[$root_i][$root_j]->_cells
-            = array_merge($this->_root_cell_palettes[$root_i][$root_j]->_cells, $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_cells);
-        // $volume
-        $this->_root_cell_palettes[$root_i][$root_j]->_volume
-            += $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume;
-        // $volume_max
-        $this->_root_cell_palettes[$root_i][$root_j]->_volume_max
-            += $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume_max;
-        // 省略する方のパレットを削除
-        unset($this->_root_cell_palettes[$remove_root_i][$remove_root_j]);
+            // $cells
+            $this->_root_cell_palettes[$root_i][$root_j]->_cells
+                = array_merge($this->_root_cell_palettes[$root_i][$root_j]->_cells, $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_cells);
+            // $volume
+            $this->_root_cell_palettes[$root_i][$root_j]->_volume
+                += $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume;
+            // $volume_max
+            $this->_root_cell_palettes[$root_i][$root_j]->_volume_max
+                += $this->_root_cell_palettes[$remove_root_i][$remove_root_j]->_volume_max;
+            // 省略する方のパレットを削除
+            unset($this->_root_cell_palettes[$remove_root_i][$remove_root_j]);
+        }
 
         // 壁を省略する
         if ($cell_xs[0] === $cell_ys[0]) { // 横の壁
@@ -333,7 +357,7 @@ class PaletteMaker {
             $j = $cell_count % $this->_n; // 0 ~ 19
 
             // チューブの決定
-            $tube_type_count = random_int(0, $tube_type_num - 1);
+            $tube_type_count = mt_rand(0, $tube_type_num - 1);
 
             $cell = new Cell();
             $cell->_i = $i;
