@@ -35,7 +35,6 @@ for($i = 0; $i < $t; $i++) {
         if($is_started === true && $j !== $start) {
             $base_char = $s[$start];
             if($s[$j] > $base_char) {
-                $end = $j + 1;
                 $has_end = true;
                 break;
             } else {

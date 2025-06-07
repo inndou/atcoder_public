@@ -21,4 +21,8 @@ for($i = 0; $i < $n; $i++) {
     }
 }
 
+if($ans === PHP_INT_MIN) {
+    echo 0 . PHP_EOL;
+    exit;
+}
 echo $ans . PHP_EOL;

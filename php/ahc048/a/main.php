@@ -90,68 +90,77 @@ $wall_maker->outputAllWall($walls); // 壁の出力
 $palette_maker->outputInitialPalette($palettes); // 初回のパレットの出力
 //$wall_maker->outputRemovedWall($removed_walls); // 初回の壁の削除の出力(壁の出力と同時に出力されるので、コメントアウト)
 
+$actions = [];
+foreach ($cmy_targets as $target_count => $colors) {
+    // ----------------------- チューブを追加 -----------------------
+    $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
+    $i = mt_rand(0, 19); // 0 ~ 19
+    $j = mt_rand(0, 19); // 0 ~ 19
+    $actions[] = [1, $i, $j, $tube_type];
+
+    // ----------------------- 壁の追加 -----------------------
+
+}
+
+
+
+
 foreach ($cmy_targets as $target_count => $colors) {
     $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
 
     // ----------------------- チューブを追加 -----------------------
-    if(count($nearest_root_cells) === 0 || ($target_count >= 300 && $target_count % 100 === 0)) {
-        for($k = 0; $k < 100; $k++) {
-            $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
-            $i = mt_rand(0, 19); // 0 ~ 19
-            $j = mt_rand(0, 19); // 0 ~ 19
-            $added_tubes = [];
-            $added_tubes[] = $palette_maker->addTube($i, $j, $tube_type);
-            if(count($added_tubes[0]) === 0) {
-                // 追加できなかった場合、再度ランダムに選択
-                $k--;
-                continue;
-            }
+    // 1 $i $j $tupe_type
+    while (true) {
+        if($target_count < 150) {
+            break;
+        }
+        $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
+        $i = mt_rand(0, 19); // 0 ~ 19
+        $j = mt_rand(0, 19); // 0 ~ 19
+        $added_tubes = [];
+        $added_tubes[] = $palette_maker->addTube($i, $j, $tube_type);
+        if (count($added_tubes[0]) > 0) {
             $palette_maker->outputAddedTube($added_tubes); // チューブの出力
+            break;
         }
     }
 
-//    // ----------------------- 壁の追加 -----------------------
-//    if($target_count % 100 === 0) {
-//        for ($k = 0; $k < 1; $k++) {
-//            // バリデーション
-//            if( count($removed_walls) >= 200) {
-//                throw new Exception('Removed wall count exceeded limit.');
-//            }
-//
-//            $i = mt_rand(0, 18); // 0 ~ 18
-//            $j = mt_rand(0, 19); // 0 ~ 19
-//            $added_walls = [];
-//            $added_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
-//            if (count($added_walls[0]) === 0) {
-//                // 追加できなかった場合、再度ランダムに選択
-//                $k--;
-//                continue;
-//            }
-//            $wall_maker->outputAddedWall($added_walls); // 壁の出力
-//        }
-//    }
+    // ----------------------- 壁の追加 -----------------------
+    while (true) {
+        $added_wall_count = 0;
+        // バリデーション
+        if( $added_wall_count >= 200) {
+            throw new Exception('Removed wall count exceeded limit.');
+        }
+
+        $i = mt_rand(0, 18); // 0 ~ 18
+        $j = mt_rand(0, 19); // 0 ~ 19
+        $added_walls = [];
+        $added_walls[] = $palette_maker->separateCell($walls, [$i, $j], [$i + 1, $j]);
+        if (count($added_walls[0]) > 0) {
+            $wall_maker->outputChangedWall($added_walls); // 壁の出力
+            break;
+        }
+        $added_wall_count++;
+    }
 
     // ----------------------- 壁の省略 -----------------------
-    $removed_wall_count = 0;
-    if($target_count % 100 === 0) {
-        for ($k = 0; $k < 1; $k++) {
-            // バリデーション
-            if( $removed_wall_count >= 200) {
-                throw new Exception('Removed wall count exceeded limit.');
-            }
-
-            $i = mt_rand(0, 18); // 0 ~ 18
-            $j = mt_rand(0, 19); // 0 ~ 19
-            $removed_walls = [];
-            $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
-            if (count($removed_walls[0]) === 0) {
-                // 省略できなかった場合、再度ランダムに選択
-                $k--;
-                $removed_wall_count++;
-                continue;
-            }
-            $wall_maker->outputRemovedWall($removed_walls); // 壁の出力
+    while (true) {
+        $removed_wall_count = 0;
+        // バリデーション
+        if( $removed_wall_count >= 200) {
+            throw new Exception('Removed wall count exceeded limit.');
         }
+
+        $i = mt_rand(0, 18); // 0 ~ 18
+        $j = mt_rand(0, 19); // 0 ~ 19
+        $removed_walls = [];
+        $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
+        if (count($removed_walls[0]) > 0) {
+            $wall_maker->outputChangedWall($removed_walls); // 壁の出力
+            break;
+        }
+        $removed_wall_count++;
     }
 
     // ----------------------- 色の選択 -----------------------
@@ -177,6 +186,124 @@ class PaletteMaker {
         $this->_cmy_owns = $cmos; // 色の情報
         // union_findの初期化
         $this->_union_find = new UnionFind($this->_n** 2);
+    }
+
+    function separateCell(array &$walls, array $cell_xs, array $cell_ys): array {
+        // バリデーション
+        if(
+            $cell_xs[0] < 0 || $cell_xs[1] < 0 || $cell_ys[0] < 0 || $cell_ys[1] < 0
+            || $cell_xs[0] >= $this->_n || $cell_xs[1] >= $this->_n || $cell_ys[0] >= $this->_n || $cell_ys[1] >= $this->_n
+        ) {
+            throw new Exception('Invalid cell coordinates.');
+        }
+
+        $node_x = $this->convertIJToNode($cell_xs[0], $cell_xs[1]);
+        $node_y = $this->convertIJToNode($cell_ys[0], $cell_ys[1]);
+
+        // 隣のセルであるか
+        if( abs($cell_xs[0] - $cell_ys[0]) + abs($cell_xs[1] - $cell_ys[1]) !== 1 ) {
+            return [];
+        }
+
+        // 小さい順に入れ替える
+        if($cell_xs[0] > $cell_ys[0] || ($cell_xs[0] === $cell_ys[0] && $cell_xs[1] > $cell_ys[1])) {
+            [$cell_xs, $cell_ys] = [$cell_ys, $cell_xs];
+        }
+
+        // 壁がないか
+        if( $cell_xs[0] === $cell_ys[0] ) { // iが同じ場合、横の壁
+            if($walls[$cell_xs[0]][$cell_xs[1]] === 1) { // 横の壁;
+                return [];
+            }
+        } else {
+            if($walls[$cell_xs[0] + 20][$cell_xs[1]] === 1) { // 縦の壁
+                return [];
+            }
+        }
+
+        // 壁を作成後に別々の$root_cellに属するか
+        /*
+         * 壁を作成後に同一の$root_cellに属する場合、何もしない
+         */
+        $root_node = $this->_union_find->find($node_x); // $node_yも同様
+        [$separate_root_i, $separate_root_j] = $this->convertNodeToIJ($root_node);
+        $united_cell_pre = $this->_root_cell_palettes[$separate_root_i][$separate_root_j];
+
+        // union_findの初期化
+        $this->_union_find = new UnionFind($this->_n** 2);
+
+        // 壁を追加する
+        if ($cell_xs[0] === $cell_ys[0]) { // 横の壁
+            $walls[$cell_xs[0]][$cell_xs[1]] = 1;
+        } else { // 縦の壁
+            $walls[$cell_xs[0] + 20][$cell_xs[1]] = 1;
+        }
+
+        // 壁がない箇所を連結する
+        for($i = 0; $i < $this->_n; $i++) {
+            for ($j = 0; $j < $this->_n - 1; $j++) {
+                if ($walls[$i][$j] === 0) { // 横の壁
+                    $node_a = $this->convertIJToNode($i, $j);
+                    $node_b = $this->convertIJToNode($i, $j + 1);
+                    $this->_union_find->unite($node_a, $node_b);
+                }
+            }
+        }
+        for($i = 0; $i < $this->_n - 1; $i++) {
+            for ($j = 0; $j < $this->_n; $j++) {
+                if ($walls[$i + 20][$j] === 0) { // 縦の壁
+                    $node_a = $this->convertIJToNode($i, $j);
+                    $node_b = $this->convertIJToNode($i + 1, $j);
+                    $this->_union_find->unite($node_a, $node_b);
+                }
+            }
+        }
+
+        if( $this->_union_find->getIsUnited($node_x, $node_y) === false ) {
+            $root_node_x = $this->_union_find->find($node_x);
+            $root_node_y = $this->_union_find->find($node_y);
+            $root_node_x_size = $this->_union_find->getRootNodeSize($root_node_x);
+            $root_node_y_size = $this->_union_find->getRootNodeSize($root_node_y);
+            [$separate_root_x_i, $separate_root_x_j] = $this->convertNodeToIJ($root_node_x);
+            [$separate_root_y_i, $separate_root_y_j] = $this->convertNodeToIJ($root_node_y);
+
+            // 双方に分離
+            $this->_root_cell_palettes[$separate_root_x_i][$separate_root_x_j] = new UnitedCell();
+            $this->_root_cell_palettes[$separate_root_y_i][$separate_root_y_j] = new UnitedCell();
+
+            // $colors
+            $this->_root_cell_palettes[$separate_root_x_i][$separate_root_x_j]->_colors = $united_cell_pre->_colors;
+            $this->_root_cell_palettes[$separate_root_y_i][$separate_root_y_j]->_colors = $united_cell_pre->_colors;
+            // $cells
+            foreach ($united_cell_pre->_cells as $cell_value) {
+                $i = $cell_value->_i;
+                $j = $cell_value->_j;
+
+                $cell = new Cell();
+                $cell->_i = $i;
+                $cell->_j = $j;
+                $node_cell = $this->convertIJToNode($i, $j);
+
+                if($this->_union_find->getIsUnited($root_node_x, $node_cell) === true) {
+                    $this->_root_cell_palettes[$separate_root_x_i][$separate_root_x_j]->_cells[] = $cell;
+                } else {
+                    $this->_root_cell_palettes[$separate_root_y_i][$separate_root_y_j]->_cells[] = $cell;
+                }
+            }
+            // $volume_max
+            $this->_root_cell_palettes[$separate_root_x_i][$separate_root_x_j]->_volume_max
+                = count($this->_root_cell_palettes[$separate_root_x_i][$separate_root_x_j]->_cells);
+            $this->_root_cell_palettes[$separate_root_y_i][$separate_root_y_j]->_volume_max
+                = count($this->_root_cell_palettes[$separate_root_y_i][$separate_root_y_j]->_cells);
+            // $volume
+            $volume_pre = $united_cell_pre->_volume;
+            $this->_root_cell_palettes[$separate_root_x_i][$separate_root_x_j]->_volume
+                = $volume_pre * $root_node_x_size / ($root_node_x_size + $root_node_y_size);
+            $this->_root_cell_palettes[$separate_root_y_i][$separate_root_y_j]->_volume
+                = $volume_pre * $root_node_y_size / ($root_node_x_size + $root_node_y_size);
+        }
+
+        return [$cell_xs, $cell_ys];
     }
 
     function uniteCell(array &$walls, array $cell_xs, array $cell_ys): array {
@@ -212,9 +339,9 @@ class PaletteMaker {
             }
         }
 
-        // 壁を作成後に別々の$root_cellに属するか
+        // 壁を略前に別々の$root_cellに属するか
         /*
-         * 壁を作成後に同一の$root_cellに属する場合、何もしない
+         * 壁を省略前に同一の$root_cellに属する場合、何もしない(壁の作成のみ)
          */
         if( $this->_union_find->getIsUnited($node_x, $node_y) === false ) {
             // $root_cellを連結する
@@ -410,7 +537,7 @@ class PaletteMaker {
         $root_node = $this->_union_find->find($node);
         [$root_i, $root_j] = $this->convertNodeToIJ($root_node);
 
-        if ($this->_root_cell_palettes[$root_i][$root_j]->_volume === $this->_root_cell_palettes[$root_i][$root_j]->_volume_max) {
+        if ($this->_root_cell_palettes[$root_i][$root_j]->_volume > $this->_root_cell_palettes[$root_i][$root_j]->_volume_max - 1) {
             // スペースが足りない場合、抜け出す
             return [];
         }
@@ -446,7 +573,7 @@ class UnitedCell {
     public array $_colors = [];
     public array $_root_cells = [];
     public array $_cells = [];
-    public int $_volume = 0;
+    public float $_volume = 0;
     public int $_volume_max = 0;
 }
 
@@ -497,7 +624,7 @@ class WallMaker {
         }
     }
 
-    public function outputRemovedWall(array $removed_walls): void {
+    public function outputChangedWall(array $removed_walls): void {
         if(count($removed_walls) === 0) {
             return;
         }
@@ -597,9 +724,13 @@ class UnionFind {
             return false;
         }
 
-        // 根の頂点数が多きいものに小さいものを連結(木を低く保つ)
-        // (根の頂点数が小さいものの代表値(根)が大きいものになる)
-        if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
+//        // 根の頂点数が多きいものに小さいものを連結(木を低く保つ)
+//        // (根の頂点数が小さいものの代表値(根)が大きいものになる)
+//        if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
+//            [$root_x, $root_y] = [$root_y, $root_x];
+//        }
+        // 再現性をもたらすために、アルゴリズムの修正
+        if ($root_x < $root_y) {
             [$root_x, $root_y] = [$root_y, $root_x];
         }
 
