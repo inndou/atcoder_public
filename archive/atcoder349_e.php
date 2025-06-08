@@ -18,21 +18,21 @@ $takahashi_score = 0;
 $aoki_score = 0;
 function hoge ($i, $j, $user) {
 	global $uvc;
-	global $colors;
+	global $target_colors;
 	global $takahashi_score;
 	global $aoki_score;
-	if($colors[$i][$j] !== 'white') {
+	if($target_colors[$i][$j] !== 'white') {
 		return;
 	}
 
 	for($k = 0; $k < 3; $k++) {
 		for ($l = 0; $l < 3; $l++) {
 			if ($user === 'Takahashi') {
-				$colors[$k][$l] = 'red';
+				$target_colors[$k][$l] = 'red';
 				$takahashi_score += $uvc[$k][$l];
 				recurse($k, $l, 'Aoki');
 			} else {
-				$colors[$k][$l] = 'blue';
+				$target_colors[$k][$l] = 'blue';
 				$aoki_score += $uvc[$k][$l];
 				recurse($k, $l, 'Takahashi');
 			}

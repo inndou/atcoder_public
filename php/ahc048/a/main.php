@@ -90,87 +90,183 @@ $wall_maker->outputAllWall($walls); // 壁の出力
 $palette_maker->outputInitialPalette($palettes); // 初回のパレットの出力
 //$wall_maker->outputRemovedWall($removed_walls); // 初回の壁の削除の出力(壁の出力と同時に出力されるので、コメントアウト)
 
-$actions = [];
-foreach ($cmy_targets as $target_count => $colors) {
-    // ----------------------- チューブを追加 -----------------------
-    $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
-    $i = mt_rand(0, 19); // 0 ~ 19
-    $j = mt_rand(0, 19); // 0 ~ 19
-    $actions[] = [1, $i, $j, $tube_type];
-
-    // ----------------------- 壁の追加 -----------------------
-
-}
-
-
-
-
-foreach ($cmy_targets as $target_count => $colors) {
-    $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
-
-    // ----------------------- チューブを追加 -----------------------
-    // 1 $i $j $tupe_type
-    while (true) {
-        if($target_count < 150) {
-            break;
+$random_selector = new RandomSelector($cmy_owns); // ランダムセレクターの初期化
+$action_sheets = [];
+foreach ($cmy_targets as $target_count => $target_colors) {
+    if($target_count >= 300 && $target_count % 100 === 0) {
+        for ($k = 0; $k < 100; $k++) {
+            // ----------------------- チューブを追加 -----------------------
+            [$i, $j, $tube_type] = $random_selector->selectRandomTube();
+            $action_sheets[$target_count][] = [1, $i, $j, $tube_type];
         }
-        $tube_type = array_rand($cmy_owns); // ランダムにチューブの種類を選択
+    }
+
+    if(false) { // TODO 仮に単純化のために省略している
+        // ----------------------- 壁の追加 -----------------------
+        $i = mt_rand(0, 18); // 0 ~ 18
+        $j = mt_rand(0, 19); // 0 ~ 19
+        $action_sheets[$target_count][] = [4, $i, $j, $i + 1, $j]; // 縦の壁
+        // ----------------------- 壁の追加 -----------------------
         $i = mt_rand(0, 19); // 0 ~ 19
-        $j = mt_rand(0, 19); // 0 ~ 19
-        $added_tubes = [];
-        $added_tubes[] = $palette_maker->addTube($i, $j, $tube_type);
-        if (count($added_tubes[0]) > 0) {
-            $palette_maker->outputAddedTube($added_tubes); // チューブの出力
-            break;
-        }
-    }
-
-    // ----------------------- 壁の追加 -----------------------
-    while (true) {
-        $added_wall_count = 0;
-        // バリデーション
-        if( $added_wall_count >= 200) {
-            throw new Exception('Removed wall count exceeded limit.');
-        }
-
+        $j = mt_rand(0, 18); // 0 ~ 18
+        $action_sheets[$target_count][] = [4, $i, $j, $i, $j + 1]; // 横の壁
+        // ----------------------- 壁の省略 -----------------------
         $i = mt_rand(0, 18); // 0 ~ 18
         $j = mt_rand(0, 19); // 0 ~ 19
-        $added_walls = [];
-        $added_walls[] = $palette_maker->separateCell($walls, [$i, $j], [$i + 1, $j]);
-        if (count($added_walls[0]) > 0) {
-            $wall_maker->outputChangedWall($added_walls); // 壁の出力
-            break;
-        }
-        $added_wall_count++;
-    }
-
-    // ----------------------- 壁の省略 -----------------------
-    while (true) {
-        $removed_wall_count = 0;
-        // バリデーション
-        if( $removed_wall_count >= 200) {
-            throw new Exception('Removed wall count exceeded limit.');
-        }
-
-        $i = mt_rand(0, 18); // 0 ~ 18
-        $j = mt_rand(0, 19); // 0 ~ 19
-        $removed_walls = [];
-        $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
-        if (count($removed_walls[0]) > 0) {
-            $wall_maker->outputChangedWall($removed_walls); // 壁の出力
-            break;
-        }
-        $removed_wall_count++;
+        $action_sheets[$target_count][] = [5, $i, $j, $i + 1, $j]; // 縦の壁
+        // ----------------------- 壁の省略 -----------------------
+        $i = mt_rand(0, 19); // 0 ~ 19
+        $j = mt_rand(0, 18); // 0 ~ 18
+        $action_sheets[$target_count][] = [5, $i, $j, $i, $j + 1]; // 横の壁
     }
 
     // ----------------------- 色の選択 -----------------------
-    $nearest_root_cells = $palette_maker->findNearestColorRootCell($colors);
-    $colors = $palette_maker->pickRootCellColor($nearest_root_cells);
-    $i = $nearest_root_cells[0];
-    $j = $nearest_root_cells[1];
-    $palette_maker->outputPickedCell([$nearest_root_cells]); // 渡すセルの出力
+    // 常時追加
 }
 
+$palette_maker_base = serialize($palette_maker); // ベースのパレットメーカーをクローン
+$loop_num = 200;
+$score_min = PHP_INT_MAX;
+$action_sheet_mins = $action_sheets;
+$action_number_total = 0;
+foreach ($action_sheets as $action_sheet) {
+    $action_number_total += count($action_sheet);
+}
+
+// 8857787
+
+for($loop_count = 0; $loop_count < $loop_num; $loop_count++) {
+    $action_sheets = $action_sheet_mins; // アクションシートの初期化
+    $action_count_total = 0;
+    $change_action_count = random_int(0, $action_number_total - 1);
+
+    // ランダムにactionの入れ替え
+    if($loop_count  !== 0) { // 初回との比較
+        foreach ($action_sheets as $target_count => $action_rows) {
+            if(count($action_rows) === 0) continue; // アクションがない場合はスキップ
+
+            foreach ($action_rows as $action_count => $actions) {
+                if($action_count_total !== $change_action_count) {// 指定したアクション総数出ない場合、スキップ
+                    $action_count_total ++;
+                    continue;
+                }
+
+                $query = $actions[0];
+
+                if($query === 1) { // チューブの変更
+                    // 1 $i $j $tupe_type
+                    [$i, $j, $tube_type] = $random_selector->selectRandomTube(); // ランダムにチューブの位置と種類を選択
+                    $action_sheets[$target_count][$action_count] = [1, $i, $j, $tube_type]; // チューブの追加
+                }
+
+                $action_count_total ++;
+            }
+        }
+
+    }
+
+
+    $error_score = 0; // エラーのスコア
+    $add_cube_count = 0; // チューブの追加数
+    $outputs = []; // 出力の初期化
+    $palette_maker = unserialize($palette_maker_base); // パレットメーカーをクローン
+    foreach ($cmy_targets as $target_count => $target_colors) {
+        $nearest_root_cells = $palette_maker->findNearestColorRootCell($target_colors);
+        if (count($nearest_root_cells) === 0) {
+            $added_tubes[] = $palette_maker->addTube(0, 0, 0); // 仮にチューブを追加
+            continue;
+        }
+
+        if (isset($action_sheets[$target_count])) {
+            $action_rows = $action_sheets[$target_count];
+            foreach ($action_rows as $actions) {
+                $query = $actions[0];
+
+                if ($query === 1) { // チューブの追加
+                    // 1 $i $j $tupe_type
+                    [$i, $j, $tube_type] = array_slice($actions, 1);
+                    $added_tubes = [];
+                    $added_tubes[] = $palette_maker->addTube($i, $j, $tube_type);
+                    if (count($added_tubes[0]) > 0) {
+                        $outputs[] = $palette_maker->outputAddedTube($added_tubes); // チューブの出力
+                        $add_cube_count++;
+                    }
+                } else if ($query === 4) { // 壁の追加
+                    // 4 $i1 $j1 $i2 $2j
+                    $added_walls = [];
+                    $added_walls[] = $palette_maker->separateCell($walls, [$i, $j], [$i + 1, $j]);
+                    if (count($added_walls[0]) > 0) {
+                        $outputs[] = $wall_maker->outputChangedWall($added_walls); // 壁の出力
+                    }
+                } else if ($query === 5) { // 壁の省略
+                    // 5 $i1 $j1 $i2 $2j
+                    $removed_walls = [];
+                    $removed_walls[] = $palette_maker->uniteCell($walls, [$i, $j], [$i + 1, $j]);
+                    if (count($removed_walls[0]) > 0) {
+                        $outputs[] = $wall_maker->outputChangedWall($removed_walls); // 壁の出力
+                    }
+                }
+            }
+        }
+
+        // ----------------------- 色の選択 -----------------------
+        $nearest_root_cells = $palette_maker->findNearestColorRootCell($target_colors);
+        $colors = $palette_maker->pickRootCellColor($nearest_root_cells);
+        $i = $nearest_root_cells[0];
+        $j = $nearest_root_cells[1];
+        $outputs[] = $palette_maker->outputPickedCell([$nearest_root_cells]); // 渡すセルの出力
+        $error_score += sqrt(
+            ($target_colors[0] - $colors[0]) ** 2
+            + ($target_colors[1] - $colors[1]) ** 2
+            + ($target_colors[2] - $colors[2]) ** 2
+        ); // エラーのスコアを計算
+    }
+
+
+    $add_cube_count += 400; // 初期のチューブの追加数
+    $score = calculateScore($error_score, $d, $add_cube_count, $h); // スコアの出力
+
+    if($score < $score_min) {
+        $score_min = $score; // スコアの更新
+        $action_sheet_mins = $action_sheets; // アクションシートの更新
+    }
+}
+
+foreach ($outputs as $output) {
+    if($output === '') continue;
+    echo $output . PHP_EOL; // 出力
+}
+
+/**
+ * @param $error_score
+ * @param $d // チューブから1g出すコスト
+ * @param $add_tube_count
+ * @param $h // 作成すべき色の数
+ * @return int
+ */
+function calculateScore($error_score, $d, $add_tube_count, $h): int {
+    return 1 + $d * ($add_tube_count - $h) + intval(round($error_score * (10 ** 4)));
+}
+
+class RandomSelector{
+    private array $_cmy_owns;
+
+    public function __construct(array $cmy_owns) {
+        $this->_cmy_owns = $cmy_owns; // 色の情報
+
+    }
+
+    /**
+     * ランダムにチューブの位置と種類を選択する
+     * @return array [i, j, tube_type]
+     */
+    public function selectRandomTube(): array {
+        $tube_type = array_rand($this->_cmy_owns);
+        $i = mt_rand(0, 19); // 0 ~ 19
+        $j = mt_rand(0, 19); // 0 ~ 19
+        return [$i, $j, $tube_type];
+    }
+}
 
 
 // ------------------------- PaletteMaker ----------------------------------
@@ -188,7 +284,7 @@ class PaletteMaker {
         $this->_union_find = new UnionFind($this->_n** 2);
     }
 
-    function separateCell(array &$walls, array $cell_xs, array $cell_ys): array {
+    public function separateCell(array &$walls, array $cell_xs, array $cell_ys): array {
         // バリデーション
         if(
             $cell_xs[0] < 0 || $cell_xs[1] < 0 || $cell_ys[0] < 0 || $cell_ys[1] < 0
@@ -453,16 +549,19 @@ class PaletteMaker {
      * 渡すセルの出力
      * @param array $picked_cells
      */
-    public function outputPickedCell(array $picked_cells): void {
+    public function outputPickedCell(array $picked_cells, $need_output_instance = false): string {
         if(count($picked_cells) === 0) {
-            return; // セルがない場合、抜け出す
+            return ''; // セルがない場合、抜け出す
         }
         foreach ($picked_cells as $picked_cell_values) {
             $i = $picked_cell_values[0];
             $j = $picked_cell_values[1];
 
-            echo "2 {$i} {$j}" . PHP_EOL;
+            if($need_output_instance) {
+                echo "2 {$i} {$j}" . PHP_EOL;
+            }
         }
+        return "2 {$i} {$j}";
     }
 
 
@@ -554,17 +653,20 @@ class PaletteMaker {
         return [$i, $j, $tube_type];
     }
 
-    public function outputAddedTube(array $added_tubes): void {
+    public function outputAddedTube(array $added_tubes, $need_output_instance = false): string {
         if(count($added_tubes) === 0) {
-            return;
+            return ''; // チューブがない場合、抜け出す
         }
         foreach ($added_tubes as $added_tube_values) {
             $i = $added_tube_values[0];
             $j = $added_tube_values[1];
             $tube_type = $added_tube_values[2];
 
-            echo "1 {$i} {$j} {$tube_type}" . PHP_EOL;
+            if($need_output_instance) {
+                echo "1 {$i} {$j} {$tube_type}" . PHP_EOL;
+            }
         }
+        return "1 {$i} {$j} {$tube_type}";
     }
 }
 
@@ -624,9 +726,9 @@ class WallMaker {
         }
     }
 
-    public function outputChangedWall(array $removed_walls): void {
+    public function outputChangedWall(array $removed_walls, $need_output_instance = false): string {
         if(count($removed_walls) === 0) {
-            return;
+            return '';
         }
         $points = [];
         foreach ($removed_walls as $removed_wall_values) {
@@ -637,8 +739,11 @@ class WallMaker {
                 $points[] = $j;
             }
 
-            echo "4 " . implode(' ', $points) . PHP_EOL;
+            if($need_output_instance) {
+                echo "4 " . implode(' ', $points) . PHP_EOL;
+            }
         }
+        return "4 " . implode(' ', $points);
     }
 }
 
