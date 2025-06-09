@@ -102,18 +102,25 @@ foreach ($cmy_targets as $target_count => $target_colors) {
     }
 
     // ----------------------- 壁の追加 -----------------------
-    [$i, $j, $i2, $j2] = $random_selector->selectHorizontalWall();
-    $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 横の壁
+    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
+        [$i, $j, $i2, $j2] = $random_selector->selectHorizontalWall();
+        $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 上下の間にある壁
+    }
     // ----------------------- 壁の追加 -----------------------
-//    [$i, $j, $i2, $j2] = $random_selector->selectVerticalWall();
-//    $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 縦の壁
-    // TODO 仮に単純化のために省略している
-//        // ----------------------- 壁の省略 -----------------------
+    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
+        [$i, $j, $i2, $j2] = $random_selector->selectVerticalWall();
+        $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 左右の間にある壁
+    }
+//    // ----------------------- 壁の省略 -----------------------
+//    if(random_int(0, 99) < 10) { // 壁の追加が多すぎる場合、volumeが足りなくなる
 //        [$i, $j, $i2, $j2] = $random_selector->selectHorizontalWall();
-//        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 横の壁
-//        // ----------------------- 壁の省略 -----------------------
+//        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 上下の間にある壁
+//    }
+//    // ----------------------- 壁の省略 -----------------------
+//    if(random_int(0, 99) < 10) { // 壁の追加が多すぎる場合、volumeが足りなくなる
 //        [$i, $j, $i2, $j2] = $random_selector->selectVerticalWall();
-//        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 縦の壁
+//        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 左右の間にある壁
+//    }
 
     // ----------------------- 色の選択 -----------------------
     // 常時追加
@@ -344,11 +351,11 @@ class PaletteMaker {
 
         // 壁がないか
         if( $cell_xs[0] === $cell_ys[0] ) { // iが同じ場合、横の壁
-            if($walls[$cell_xs[0]][$cell_xs[1]] === 1) { // 横の壁;
+            if($walls[$cell_xs[0]][$cell_xs[1]] === 1) { // 左右の間にある壁
                 return [];
             }
         } else {
-            if($walls[$cell_xs[0] + 20][$cell_xs[1]] === 1) { // 縦の壁
+            if($walls[$cell_xs[0] + 20][$cell_xs[1]] === 1) { // 上下の間にある壁
                 return [];
             }
         }
@@ -365,16 +372,16 @@ class PaletteMaker {
         $this->_union_find = new UnionFind($this->_n** 2);
 
         // 壁を追加する
-        if ($cell_xs[0] === $cell_ys[0]) { // 横の壁
+        if ($cell_xs[0] === $cell_ys[0]) { // 左右の間にある壁
             $walls[$cell_xs[0]][$cell_xs[1]] = 1;
-        } else { // 縦の壁
-            $walls[$cell_xs[0] + 20][$cell_xs[1]] = 1;
+        } else {
+            $walls[$cell_xs[0] + 20][$cell_xs[1]] = 1; // 上下の間にある壁
         }
 
         // 壁がない箇所を連結する
         for($i = 0; $i < $this->_n; $i++) {
             for ($j = 0; $j < $this->_n - 1; $j++) {
-                if ($walls[$i][$j] === 0) { // 横の壁
+                if ($walls[$i][$j] === 0) { // 左右の間にある壁
                     $node_a = $this->convertIJToNode($i, $j);
                     $node_b = $this->convertIJToNode($i, $j + 1);
                     $this->_union_find->unite($node_a, $node_b);
@@ -383,7 +390,7 @@ class PaletteMaker {
         }
         for($i = 0; $i < $this->_n - 1; $i++) {
             for ($j = 0; $j < $this->_n; $j++) {
-                if ($walls[$i + 20][$j] === 0) { // 縦の壁
+                if ($walls[$i + 20][$j] === 0) { // 上下の間にある壁
                     $node_a = $this->convertIJToNode($i, $j);
                     $node_b = $this->convertIJToNode($i + 1, $j);
                     $this->_union_find->unite($node_a, $node_b);
