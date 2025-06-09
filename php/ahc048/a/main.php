@@ -153,10 +153,24 @@ for($loop_count = 0; $loop_count < $loop_num; $loop_count++) {
 
                 $query = $actions[0];
 
-                if($query === 1) { // チューブの変更
+                if($query === 1) { // チューブ
+                    $change_action_detail_count = random_int(0, 2);
                     // 1 $i $j $tupe_type
-                    [$i, $j, $tube_type] = $random_selector->selectRandomTube(); // ランダムにチューブの位置と種類を選択
-                    $action_sheets[$target_count][$action_count] = [1, $i, $j, $tube_type]; // チューブの追加
+                    if($change_action_detail_count === 0) {
+                        // アクションの省略
+                        array_splice($action_sheets[$target_count], $action_count, 1);
+                        $action_number_total--;
+                    } else if($change_action_detail_count === 1) {
+                        // アクションの変更
+                        [$i, $j, $tube_type] = $random_selector->selectRandomTube(); // ランダムにチューブの位置と種類を選択
+                        $action_sheets[$target_count][$action_count] = [1, $i, $j, $tube_type]; // チューブの追加
+                    } else if($change_action_detail_count === 2) {
+                        // アクションの追加(場所は移動)
+                        [$i, $j, $tube_type] = $random_selector->selectRandomTube(); // ランダムにチューブの位置と種類を選択
+                        $change_target_count = random_int(0, $n - 1); // ランダムにターゲットを選択
+                        $action_sheets[$change_target_count][] = [1, $i, $j, $tube_type]; // チューブの追加
+                        $action_number_total++;
+                    }
                 }
 
                 $action_count_total ++;
