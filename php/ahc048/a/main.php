@@ -101,33 +101,33 @@ foreach ($cmy_targets as $target_count => $target_colors) {
         }
     }
 
-    // ----------------------- 壁の追加 -----------------------
-    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
-        [$i, $j, $i2, $j2] = $random_selector->selectRandomHorizontalWall();
-        $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 上下の間にある壁
-    }
-    // ----------------------- 壁の追加 -----------------------
-    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
-        [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall();
-        $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 左右の間にある壁
-    }
-    // ----------------------- 壁の省略 -----------------------
-    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
-        [$i, $j, $i2, $j2] = $random_selector->selectRandomHorizontalWall();
-        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 上下の間にある壁
-    }
-    // ----------------------- 壁の省略 -----------------------
-    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
-        [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall();
-        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 左右の間にある壁
-    }
+//    // ----------------------- 壁の追加 -----------------------
+//    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
+//        [$i, $j, $i2, $j2] = $random_selector->selectRandomHorizontalWall();
+//        $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 上下の間にある壁
+//    }
+//    // ----------------------- 壁の追加 -----------------------
+//    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
+//        [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall();
+//        $action_sheets[$target_count][] = [4, $i, $j, $i2, $j2]; // 左右の間にある壁
+//    }
+//    // ----------------------- 壁の省略 -----------------------
+//    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
+//        [$i, $j, $i2, $j2] = $random_selector->selectRandomHorizontalWall();
+//        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 上下の間にある壁
+//    }
+//    // ----------------------- 壁の省略 -----------------------
+//    if(random_int(0, 99) < 5) { // 壁の追加が多すぎる場合、volumeが足りなくなる
+//        [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall();
+//        $action_sheets[$target_count][] = [5, $i, $j, $i2, $j2]; // 左右の間にある壁
+//    }
 
     // ----------------------- 色の選択 -----------------------
     // 常時追加
 }
 
-$palette_maker_base = serialize($palette_maker); // パレットメーカーのベースを保存
-$loop_num = 200;
+$palette_maker_base = clone $palette_maker; // パレットメーカーのベースを保存
+$loop_num = 280;
 $score_min = PHP_INT_MAX;
 $action_sheet_mins = $action_sheets;
 $action_number_total = 0;
@@ -174,7 +174,7 @@ for($loop_count = 0; $loop_count < $loop_num; $loop_count++) {
                         $action_sheets[$change_target_count][] = [1, $i, $j, $tube_type]; // チューブの追加
                         $action_number_total++;
                     }
-                } else if($query === 2) {
+                } else if($query === 4 || $query === 5) { // 壁の追加または省略
                     $change_action_detail_count = random_int(0, 2);
                     if($change_action_detail_count === 0) {
                         // アクションの省略
@@ -187,7 +187,7 @@ for($loop_count = 0; $loop_count < $loop_num; $loop_count++) {
                         } else {
                             [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall(); // ランダムに左右の間にある壁の位置を選択
                         }
-                        $action_sheets[$target_count][$action_count] = [4, $i, $j, $i2, $j2];
+                        $action_sheets[$target_count][$action_count] = [$query, $i, $j, $i2, $j2];
                     } else if($change_action_detail_count === 2) {
                         // アクションの追加(場所は移動)
                         if(random_int(0, 1) === 0) {
@@ -196,10 +196,32 @@ for($loop_count = 0; $loop_count < $loop_num; $loop_count++) {
                             [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall(); // ランダムに左右の間にある壁の位置を選択
                         }
                         $change_target_count = random_int(0, $n - 1); // ランダムにターゲットを選択
-                        $action_sheets[$change_target_count][] = [4, $i, $j, $i2, $j2]; // チューブの削除
+                        $action_sheets[$change_target_count][] = [$query, $i, $j, $i2, $j2]; // チューブの削除
                         $action_number_total++;
                     }
                 }
+
+                if($change_action_count % 3 === 0) {
+                    // アクションの追加
+                    $hoge = random_int(0, 3);
+                    if ($hoge === 0) {
+                        [$i, $j, $i2, $j2] = $random_selector->selectRandomHorizontalWall(); // ランダムに上下の間にある壁の位置を選択
+                        $hoga = 4;
+                    } else if( $hoge === 1) {
+                        [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall(); // ランダムに左右の間にある壁の位置を選択
+                        $hoga = 4;
+                    } else if ($hoge === 2) {
+                        [$i, $j, $i2, $j2] = $random_selector->selectRandomHorizontalWall(); // ランダムに上下の間にある壁の位置を選択
+                        $hoga = 5;
+                    } else if( $hoge === 3) {
+                        [$i, $j, $i2, $j2] = $random_selector->selectRandomVerticalWall(); // ランダムに左右の間にある壁の位置を選択
+                        $hoga = 5;
+                    }
+                    $change_target_count = random_int(0, $n - 1); // ランダムにターゲットを選択
+                    $action_sheets[$change_target_count][] = [$hoga, $i, $j, $i2, $j2]; // チューブの削除
+                    $action_number_total++;
+                }
+
 
                 $action_count_total ++;
             }
@@ -211,7 +233,7 @@ for($loop_count = 0; $loop_count < $loop_num; $loop_count++) {
     $error_score = 0; // エラーのスコア
     $add_cube_count = 0; // チューブの追加数
     $outputs = []; // 出力の初期化
-    $palette_maker = unserialize($palette_maker_base); // パレットメーカーをクローン
+    $palette_maker = clone $palette_maker_base; // パレットメーカーをクローン
     $walls = $wall_bases; // 壁のベースをクローン
     foreach ($cmy_targets as $target_count => $target_colors) {
         $nearest_root_cells = $palette_maker->findNearestColorRootCell($target_colors);
@@ -732,6 +754,37 @@ class PaletteMaker {
             }
         }
         return "1 {$i} {$j} {$tube_type}";
+    }
+
+    public function __clone()
+    {
+        // UnionFind はオブジェクトなので clone する
+        $this->_union_find = clone $this->_union_find;
+
+        // _root_cell_palettes は二维配列で UnitedCell インスタンスを保持しているので
+        // 全ての UnitedCell と、さらにその中の Cell 配列も clone してやる
+        $newPalettes = [];
+        foreach ($this->_root_cell_palettes as $i => $row) {
+            foreach ($row as $j => $uCell) {
+                // UnitedCell を複製
+                $newCell = clone $uCell;
+
+                // UnitedCell::_cells (Cell インスタンスの配列) も深く複製
+                $newCell->_cells = array_map(
+                    fn(Cell $c) => clone $c,
+                    $uCell->_cells
+                );
+
+                // UnitedCell::_root_cells も同様に複製
+                $newCell->_root_cells = array_map(
+                    fn(Cell $c) => clone $c,
+                    $uCell->_root_cells
+                );
+
+                $newPalettes[$i][$j] = $newCell;
+            }
+        }
+        $this->_root_cell_palettes = $newPalettes;
     }
 }
 
