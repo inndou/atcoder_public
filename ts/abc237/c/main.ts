@@ -11,10 +11,24 @@ const mainAbc237c = () => {
 
 	// const aSuffix = s.match(/a*$/);
 	// const aSuffixLen = aSuffix[0].length
+	let aPrefixLen = 0;
+	for(let i = 0; i < s.length; i++) {
+		if(s[i] === "a") {
+			aPrefixLen++;
+		} else {
+			break;
+		}
+	}
 	// const aPrefix = s.match(/^a*/);
 	// const aPrefixLen = aPrefix[0].length
-	const aSuffixLen = 1000;
-	const aPrefixLen = 1000;
+	let aSuffixLen = 0;
+	for(let i = s.length - 1; i >= 0; i--) {
+		if(s[i] === "a") {
+			aSuffixLen++;
+		} else {
+			break;
+		}
+	}
 	if(aSuffixLen === aPrefixLen) {
 		if(s === [...s].reverse().join("")){
 			console.log("Yes");
