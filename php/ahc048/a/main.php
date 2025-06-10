@@ -127,7 +127,7 @@ foreach ($cmy_targets as $target_count => $target_colors) {
 }
 
 $palette_maker_base = clone $palette_maker; // パレットメーカーのベースを保存
-$loop_num = 280;
+$loop_num = 285;
 $score_min = PHP_INT_MAX;
 $action_sheet_mins = $action_sheets;
 $action_number_total = 0;
