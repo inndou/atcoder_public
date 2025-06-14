@@ -33,10 +33,10 @@ for($i = 0; $i < $n; $i++) {
 echo $ans . PHP_EOL;
 
 function extractHeapTop($queue, $i_cur) {
-    global $k;
+    global $dist;
     while (!$queue->isEmpty()) {
         [$subset_min_max, $i] = $queue->top();
-        if($i <= $i_cur - $k) {
+        if($i <= $i_cur - $dist) {
             $queue->extract();
         } else {
             return $subset_min_max;

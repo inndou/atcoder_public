@@ -1,13 +1,16 @@
-from bisect import bisect_left
-
 n = int(input())
+
+# import pydevd_pycharm
+# pydevd_pycharm.settrace('localhost', port=18181, stdoutToServer=True, stderrToServer=True)
 
 graphs = [ [] for _ in range(n) ]
 for i in range(n):
     u, k, *vs = list(map(int, input().strip().split(' ')))
-    graphs[u - 1] = vs
+    for v in vs:
+        graphs[u - 1].append(v)
 
-print(graphs)
+for i in range(n):
+    graphs[i].sort()
 
 outputs = [ [] for _ in range(n) ]
 visited = [ False for _ in range(n) ]
@@ -18,27 +21,22 @@ def dfs(n: int, node: int, cnt: int):
         return cnt
     visited[node] = True
 
-    has_node = False
+    outputs[node].append(cnt)
+    cnt += 1
     for neighbor_node in graphs[node]:
-        if visited[neighbor_node - 1]:
-            return cnt
-        outputs[neighbor_node - 1].append(cnt)
-        cnt += 1
         cnt = dfs(n, neighbor_node - 1, cnt)
-        outputs[neighbor_node - 1].append(cnt)
-        has_node = True
 
-    if has_node:
-        return cnt + 1
-    else:
-        return cnt
+    outputs[node].append(cnt)
+    return cnt + 1
 
+cnt = 1
+for key, value in enumerate(visited):
+    if not value:
+        cnt = dfs(n, key, cnt)
 
+for key, values in enumerate(outputs):
+    print(key + 1, *values)
 
-outputs[0].append(1)
-cnt = dfs(n, 0, 2)
-outputs[0].append(cnt)
-print(outputs)
 
 
 

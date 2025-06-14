@@ -9,7 +9,12 @@
       "id": "abc340_a",
       "label": "A",
       "title": "Arithmetic Progression",
-      "url": "https://atcoder.jp/contests/abc340/tasks/abc340_a"
+      "url": "https://atcoder.jp/contests/abc340/tasks/abc340_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc340_b",
@@ -18,6 +23,7 @@
       "url": "https://atcoder.jp/contests/abc340/tasks/abc340_b",
       "directory": {
         "path": "b",
+        "testdir": "test",
         "submit": "main.php"
       }
     },
