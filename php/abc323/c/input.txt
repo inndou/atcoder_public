@@ -1,10 +1,9 @@
-5 5
-1000 1500 2000 2000 2500
-xxxxx
-oxxxx
-xxxxx
-oxxxx
-oxxxx
+3 4
+1000 500 700 2000
+xxxo
+ooxx
+oxox
+
 
 
 

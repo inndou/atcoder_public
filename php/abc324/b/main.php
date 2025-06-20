@@ -8,18 +8,35 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-for($i = 0; 3 ** $i  <= $n; $i++) {
-    if($n % (3 ** $i) !== 0) {
-        continue;
-    }
 
-    $cundidate = intdiv($n, 3 ** $i);
-    for($j = 0; 2 ** $j <= $cundidate; $j++) {
-        if((2 ** $j) === $cundidate) {
-            echo 'Yes' . PHP_EOL;
-            exit;
-        }
-    }
-}
 
-echo 'No' . PHP_EOL;
+
+
+
+//for($x = 0; 2 ** $x <= $n; $x++) {
+//    for($y = 0; 3 ** $y <= $n; $y++) {
+//        if((2 ** $x) * (3 ** $y) === $n) {
+//            echo 'Yes' . PHP_EOL;
+//            exit;
+//        }
+//    }
+//}
+//echo 'No' . PHP_EOL;
+
+
+
+//for($i = 0; 3 ** $i  <= $n; $i++) {
+//    if($n % (3 ** $i) !== 0) {
+//        continue;
+//    }
+//
+//    $cundidate = intdiv($n, 3 ** $i);
+//    for($j = 0; 2 ** $j <= $cundidate; $j++) {
+//        if((2 ** $j) === $cundidate) {
+//            echo 'Yes' . PHP_EOL;
+//            exit;
+//        }
+//    }
+//}
+//
+//echo 'No' . PHP_EOL;

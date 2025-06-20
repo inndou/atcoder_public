@@ -8,26 +8,45 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$cums = array_fill(0, 49, 0);
-for($i = 0; $i  < $n; $i++) {
+$wxs = [];
+for($i = 0; $i < $n; $i++){
     [$w, $x] = fscanf(STDIN, "%d %d");
-    $cums[$x + 9] += $w;
-    $cums[$x + 18] -= $w;
+    $wxs[] = [$w, $x];
 }
 
-$sum = 0;
-$sums = array_fill(0, 24, 0);
-for($i = 0; $i  <= 48; $i++) {
-    $sum += $cums[$i];
-    $sums[$i % 24] += $sum;
+$ans = 0;
+for ($i = 0; $i < 24; $i++) {
+    $sum = 0;
+    for($j = 0; $j < $n; $j++) {
+        [$w, $x] = $wxs[$j];
+        if(($i + $x) % 24 >= 9 && 18 > ($i + $x) % 24){
+            $sum += $w;
+        }
+    }
+    $ans = max($ans, $sum);
 }
+echo $ans . PHP_EOL;
 
-$sum_max = PHP_INT_MIN;
-for($i = 0; $i  < 24; $i++) {
-    $sum_max = max($sum_max, $sums[$i]);
-}
-echo $sum_max . PHP_EOL;
-
+//$cums = array_fill(0, 49, 0);
+//for($i = 0; $i  < $n; $i++) {
+//    [$w, $x] = fscanf(STDIN, "%d %d");
+//    $cums[$x + 9] += $w;
+//    $cums[$x + 18] -= $w;
+//}
+//
+//$sum = 0;
+//$sums = array_fill(0, 24, 0);
+//for($i = 0; $i  <= 48; $i++) {
+//    $sum += $cums[$i];
+//    $sums[$i % 24] += $sum;
+//}
+//
+//$sum_max = PHP_INT_MIN;
+//for($i = 0; $i  < 24; $i++) {
+//    $sum_max = max($sum_max, $sums[$i]);
+//}
+//echo $sum_max . PHP_EOL;
+//
 
 
 //[$n] = fscanf(STDIN, "%d");

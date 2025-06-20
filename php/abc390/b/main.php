@@ -9,19 +9,29 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //}
 
 
-for($i = 2; $i < $n; $i++) {
-    if($as[$i] * $as[$i - 2] !== pow($as[$i - 1], 2)) {
+for($i = 0; $i < $n - 2; $i++) {
+    if($as[$i] * $as[$i + 2] != $as[$i + 1] * $as[$i + 1]) {
         echo 'No' . PHP_EOL;
         exit;
     }
 }
+echo 'Yes' . PHP_EOL;
 
-//$value_pre = $dists[0];
-//for($i = 1; $i < count($dists); $i++) {
-//    if(gmp_strval($value_pre) != gmp_strval($dists[$i])) {
+
+
+//for($i = 2; $i < $n; $i++) {
+//    if($as[$i] * $as[$i - 2] !== pow($as[$i - 1], 2)) {
 //        echo 'No' . PHP_EOL;
 //        exit;
 //    }
 //}
-
-echo 'Yes' . PHP_EOL;
+//
+////$value_pre = $dists[0];
+////for($i = 1; $i < count($dists); $i++) {
+////    if(gmp_strval($value_pre) != gmp_strval($dists[$i])) {
+////        echo 'No' . PHP_EOL;
+////        exit;
+////    }
+////}
+//
+//echo 'Yes' . PHP_EOL;
