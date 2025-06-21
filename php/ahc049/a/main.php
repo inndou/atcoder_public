@@ -67,16 +67,25 @@ while (true) {
     for ($i = 0; $i < 100; $i++) {
         $cardboard_indexes = array_keys($cardboard_index_maps);
         if (count($cardboard_indexes) > 0) {
+            $is_over = false;
+            $has_challenge = false;
             $next_pickup_pos = $cardboard_index_maps[$cardboard_indexes[array_rand($cardboard_indexes)]];
-            $human_cardboards = $cardboard_lists[$human_cardboard_indexes[count($human_cardboard_indexes) - 1]];
-            $durability_los = calculateDurabilityLos(
-                $human_cardboards,
-                $pickup_pos,
-                $cardboard_lists[$map_cardboard_indexes[$next_pickup_pos[0]][$next_pickup_pos[1]]],
-                $next_pickup_pos,
-                $entrance_pos
-            );
-            if ($human_cardboards['durability'] > $durability_los) {
+            foreach($human_cardboard_indexes as $human_cardboard_index) {
+                $has_challenge = true;
+                $human_cardboards = $cardboard_lists[$human_cardboard_index];
+                $durability_los = calculateDurabilityLos(
+                    $human_cardboards,
+                    $pickup_pos,
+                    $cardboard_lists[$map_cardboard_indexes[$next_pickup_pos[0]][$next_pickup_pos[1]]],
+                    $next_pickup_pos,
+                    $entrance_pos
+                );
+                if ($human_cardboards['durability'] <= $durability_los) {
+                    $is_over = true;
+                    break;
+                }
+            }
+            if ($is_over === false && $has_challenge === true) {
                 $actions = array_merge($actions, walk($pickup_pos, $next_pickup_pos));
                 $actions[] = pickupCardboard($next_pickup_pos); // ピックアップ
                 $pickup_pos = $next_pickup_pos; // 目的地を更新
@@ -95,30 +104,58 @@ foreach ($actions as $action) {
 }
 
 
-function walk($a_pos, $b_pos): array {
+function walk(array $a_pos, array $b_pos): array {
+    global $human_cardboard_indexes, $cardboard_lists;
+
     $actions = [];
+
+    // 縦移動
     if ($a_pos[0] < $b_pos[0]) {
         for ($i = $a_pos[0]; $i < $b_pos[0]; $i++) {
             $actions[] = 'D';
+            applyDurabilityLoss();
         }
     } elseif ($a_pos[0] > $b_pos[0]) {
         for ($i = $a_pos[0]; $i > $b_pos[0]; $i--) {
             $actions[] = 'U';
+            applyDurabilityLoss();
         }
     }
 
+    // 横移動
     if ($a_pos[1] < $b_pos[1]) {
         for ($i = $a_pos[1]; $i < $b_pos[1]; $i++) {
             $actions[] = 'R';
+            applyDurabilityLoss();
         }
     } elseif ($a_pos[1] > $b_pos[1]) {
         for ($i = $a_pos[1]; $i > $b_pos[1]; $i--) {
             $actions[] = 'L';
+            applyDurabilityLoss();
         }
     }
 
     return $actions;
 }
+
+/**
+ * 持っている段ボールそれぞれの耐久力を、
+ * その箱の上に載っている合計重量分だけ減少させる
+ */
+function applyDurabilityLoss(): void {
+    global $human_cardboard_indexes, $cardboard_lists;
+
+    foreach ($human_cardboard_indexes as $idx) {
+        // upper_weight フィールドに「この箱の上に載っている重さ」が保持されている想定
+        $loss = $cardboard_lists[$idx]['upper_weight'];
+        $cardboard_lists[$idx]['durability'] -= $loss;
+
+        if ($cardboard_lists[$idx]['durability'] <= 0) {
+            throw new Exception("Box {$idx} is crushed during move");
+        }
+    }
+}
+
 
 function pickupCardboard($pickup_pos): string {
     global $map_cardboard_indexes, $cardboard_index_maps, $human_cardboard_indexes, $cardboard_lists;

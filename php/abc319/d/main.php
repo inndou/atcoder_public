@@ -8,30 +8,41 @@ $ls = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
+for($width = 0; $width < 100; $width++) {
+    $height = calcHeightFromWidth($width);
+    if($height <= $m) {
+        echo $width . PHP_EOL;
+        exit;
+    }
+}
+
 function calcHeightFromWidth($w) {
     global $n, $ls;
     $line_char_num = 0;
     $height = 1;
     for($i = 0; $i < $n; $i++) {
+        if($ls[$i] > $w) {
+            return PHP_INT_MAX;
+        }
+
         if($i === 0) {
-            if(strlen($ls[$i]) > $w) {
-                return PHP_INT_MAX;
-            }
-            $line_char_num = strlen($ls[$i]);
+            $line_char_num = $ls[$i];
         } else {
-            if($line_char_num + strlen($ls[$i]) + 1 <= $w) {
+            if($line_char_num + $ls[$i] + 1 <= $w) {
                 // 追加できる
-                $line_char_num += strlen($ls[$i]) + 1;
+                $line_char_num += $ls[$i] + 1;
             } else {
                 // 新しい行を作る
                 $height++;
-                if(strlen($ls[$i]) > $w) {
+                if($ls[$i] > $w) {
                     return PHP_INT_MAX;
                 }
-                $line_char_num = strlen($ls[$i]);
+                $line_char_num = $ls[$i];
             }
         }
     }
+
+    return $height;
 }
 
 
