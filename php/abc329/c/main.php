@@ -9,21 +9,42 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-
-$anss = [];
+$dists = [];
 for($i = 0; $i < $n;) {
     $j = $i;
-    $ans = '';
     while($j < $n && $s[$i] === $s[$j]) {
-        $ans .= $s[$i];
-//       $ans = str_repeat($s[$i], $j - $i + 1);
-        $cnt = $j - $i + 1;
-       $anss[$s[$i] . ':' . $cnt] = true;
-       $j++;
+        $dists[$s[$i]] ??= 0;
+        $dists[$s[$i]]  = max($dists[$s[$i]], $j - $i + 1);
+        $j++;
     }
 
     $i = $j;
 }
 
+$ans = 0;
+foreach ($dists as $char => $value) {
+    $ans += $value;
+}
+echo $ans . PHP_EOL;
 
-echo count($anss) . PHP_EOL;
+
+
+
+
+//$anss = [];
+//for($i = 0; $i < $n;) {
+//    $j = $i;
+//    $ans = '';
+//    while($j < $n && $s[$i] === $s[$j]) {
+//        $ans .= $s[$i];
+////       $ans = str_repeat($s[$i], $j - $i + 1);
+//        $cnt = $j - $i + 1;
+//       $anss[$s[$i] . ':' . $cnt] = true;
+//       $j++;
+//    }
+//
+//    $i = $j;
+//}
+//
+//
+//echo count($anss) . PHP_EOL;

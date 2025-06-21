@@ -8,23 +8,17 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
-//$value_nums = [];
-//for($value = 0; $value < count($as); $value++) {
-//    $value_nums[$value] ??= 0;
-//    $value_nums[$value]++;
-//}
 sort($as);
 
-
-$ans = 0;
 $j = 1;
+$ans = 0;
 for ($i = 0; $i < $n; $i++) {
-    while ($j < $n && $as[$j] - $as[$i] < $m) {
+    while($j < $n && $as[$j] - $as[$i] < $m) {
         $j++;
     }
 
     if($j > $i) {
-        $ans = max($ans, $j - $i);
+        $ans = max($j - $i, $ans);
     } else {
         $j++;
     }
@@ -33,32 +27,57 @@ echo $ans . PHP_EOL;
 
 
 
-//$l = bisecleft($x, $as);
+////$value_nums = [];
+////for($value = 0; $value < count($as); $value++) {
+////    $value_nums[$value] ??= 0;
+////    $value_nums[$value]++;
+////}
+//sort($as);
 //
 //
-//function bysecLeft($x, &$as) {
-//    $ok = -1;
-//    $ng = count($as);
-//    while ($ng - $ok > 1) {
-//        $mid = intdiv($ok + $ng, 2);
-//        if($as[$mid] < $x) {
-//            $ok = $mid;
-//        } else {
-//            $ng = $mid;
-//        }
+//$ans = 0;
+//$j = 1;
+//for ($i = 0; $i < $n; $i++) {
+//    while ($j < $n && $as[$j] - $as[$i] < $m) {
+//        $j++;
 //    }
-//    return $ok + 1;
-//}
-//function bysecRight($x, &$as) {
-//    $ok = -1;
-//    $ng = count($as);
-//    while ($ng - $ok > 1) {
-//        $mid = intdiv($ok + $ng, 2);
-//        if($as[$mid] <= $x) {
-//            $ok = $mid;
-//        } else {
-//            $ng = $mid;
-//        }
+//
+//    if($j > $i) {
+//        $ans = max($ans, $j - $i);
+//    } else {
+//        $j++;
 //    }
-//    return $ok + 1;
 //}
+//echo $ans . PHP_EOL;
+//
+//
+//
+////$l = bisecleft($x, $as);
+////
+////
+////function bysecLeft($x, &$as) {
+////    $ok = -1;
+////    $ng = count($as);
+////    while ($ng - $ok > 1) {
+////        $mid = intdiv($ok + $ng, 2);
+////        if($as[$mid] < $x) {
+////            $ok = $mid;
+////        } else {
+////            $ng = $mid;
+////        }
+////    }
+////    return $ok + 1;
+////}
+////function bysecRight($x, &$as) {
+////    $ok = -1;
+////    $ng = count($as);
+////    while ($ng - $ok > 1) {
+////        $mid = intdiv($ok + $ng, 2);
+////        if($as[$mid] <= $x) {
+////            $ok = $mid;
+////        } else {
+////            $ng = $mid;
+////        }
+////    }
+////    return $ok + 1;
+////}

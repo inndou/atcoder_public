@@ -1,6 +1,16 @@
-#include <iostream>
+// #include <iostream>
+#include <bits/stdc++.h>
 #include <atcoder/all>
 using namespace std;
+using namespace atcoder;
+
+using ll   = long long;
+using vi   = vector<int>;
+using vll  = vector<ll>;
+using pii  = pair<int,int>;
+using pll  = pair<ll,ll>;
+
+#define rep(i,n)       for(int i = 0; i < (int)(n); ++i)
 
 int main() {
 	// int n;
