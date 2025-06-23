@@ -10,22 +10,33 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-
-
 $ans = PHP_INT_MAX;
-for($x = 0; $x < 2 * 10 ** 6; $x++) {
-    $y = intval(sqrt(abs($x ** 2 - $d)));
-    $ans = calculateAns($x, $y, $d, $ans);
-    $ans = calculateAns($x, $y + 1, $d, $ans);
-    $ans = calculateAns($x, $y - 1, $d, $ans);
-}
+for ($x = 0; $x * $x < $d; ++$x) {
+    $y = intval(sqrt(abs($x * $x - $d)));
 
-function calculateAns($x, $y, $d, $ans){
-    $ans = min($ans, abs($x ** 2 + $y ** 2 - $d));
-    return $ans;
+    $ans = min($ans, abs($x * $x + ($y) ** 2 - $d));
+    $ans = min($ans, abs($x * $x + ($y + 1) ** 2 - $d));
+    $ans = min($ans, abs($x * $x + ($y - 1) ** 2 - $d));
 }
 
 echo $ans . PHP_EOL;
+
+
+
+//$ans = PHP_INT_MAX;
+//for($x = 0; $x < 2 * 10 ** 6; $x++) {
+//    $y = intval(sqrt(abs($x ** 2 - $d)));
+//    $ans = calculateAns($x, $y, $d, $ans);
+//    $ans = calculateAns($x, $y + 1, $d, $ans);
+//    $ans = calculateAns($x, $y - 1, $d, $ans);
+//}
+//
+//function calculateAns($x, $y, $d, $ans){
+//    $ans = min($ans, abs($x ** 2 + $y ** 2 - $d));
+//    return $ans;
+//}
+//
+//echo $ans . PHP_EOL;
 
 
 

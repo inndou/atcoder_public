@@ -8,13 +8,21 @@ $ls = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
-for($width = 0; $width < 100; $width++) {
-    $height = calcHeightFromWidth($width);
-    if($height <= $m) {
-        echo $width . PHP_EOL;
-        exit;
+
+$ok = array_sum($ls) + $n;
+$ng = 0;
+while($ok - $ng > 1) {
+    $mid = intdiv(($ok + $ng), 2);
+    if(calcHeightFromWidth($mid) <= $m) {
+        $ok = $mid;
+    } else {
+        $ng = $mid;
     }
 }
+
+echo $ok . PHP_EOL;
+
+
 
 function calcHeightFromWidth($w) {
     global $n, $ls;

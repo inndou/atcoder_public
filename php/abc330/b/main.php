@@ -5,17 +5,33 @@
 [$n, $l ,$r] = fscanf(STDIN, "%d %d %d");
 $as = explode(' ', trim(fgets(STDIN)));
 
+sort($as);
 $anss = [];
 foreach ($as as $a) {
-    if ($a < $l) {
-        $anss[] = $l;
-    } else if($a > $r) {
+    if ($r < $a) {
         $anss[] = $r;
+    } else if ($l > $a) {
+        $anss[] = $l;
     } else {
         $anss[] = $a;
     }
 }
 echo implode(' ', $anss) . PHP_EOL;
+
+
+
+//
+//$anss = [];
+//foreach ($as as $a) {
+//    if ($a < $l) {
+//        $anss[] = $l;
+//    } else if($a > $r) {
+//        $anss[] = $r;
+//    } else {
+//        $anss[] = $a;
+//    }
+//}
+//echo implode(' ', $anss) . PHP_EOL;
 
 
 //$ans = [];
