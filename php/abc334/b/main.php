@@ -3,18 +3,27 @@
 
 [$a, $m, $l, $r] = fscanf(STDIN, "%d %d %d %d");
 
-
-
-if($l > $a) {
-    $ans = intdiv(($r - $a), $m) - intdiv(($l - $a - 1), $m);
-} else if($r < $a) {
-    $ans = intdiv(($a - $l), $m) - intdiv(($a - $r - 1), $m);
+$ans = 0;
+if($l <= $a && $a <= $r) {
+    $ans += intdiv($r - $a, $m);
+    $ans += intdiv($a - $l, $m);
+    $ans ++;
 } else {
-    $ans = intdiv(($a - $l), $m) + intdiv(($r - $a), $m) + 1;
+    $ans += intdiv($r - $l, $m);
 }
-
 echo $ans . PHP_EOL;
-//echo strlen(PHP_INT_MAX) . PHP_EOL;
+
+
+//if($l > $a) {
+//    $ans = intdiv(($r - $a), $m) - intdiv(($l - $a - 1), $m);
+//} else if($r < $a) {
+//    $ans = intdiv(($a - $l), $m) - intdiv(($a - $r - 1), $m);
+//} else {
+//    $ans = intdiv(($a - $l), $m) + intdiv(($r - $a), $m) + 1;
+//}
+//
+//echo $ans . PHP_EOL;
+////echo strlen(PHP_INT_MAX) . PHP_EOL;
 
 
 //if($l < $a && $a < $r) {

@@ -1,19 +1,59 @@
 <?php
+
+// TODO 6/27 ok
+
 [$n] = fscanf(STDIN, "%d");
 
 $queue = new SplPriorityQueue();
 $queue->insert($n, $n);
 
-$ans = 0;
-while ($queue->top() !== 1) {
-    $value = $queue->extract();
-    $ans += $value;
-    $queue->insert(intdiv($value, 2), intdiv($value, 2));
-    $queue->insert(intdiv($value + 1, 2), intdiv($value + 1, 2));
+
+$dps = [];
+$cost = dfs($n);
+echo $cost . PHP_EOL;
+
+function dfs($x) {
+    global $dps;
+
+    // 再帰完了条件
+    if($x < 2) {
+        return 0;
+    }
+
+    $cost = 0;
+    $value = intdiv($x, 2);
+    if(isset($dps[$value])) {
+        $cost += $dps[$value];
+    } else {
+        $dps[$value] = dfs($value);
+        $cost += $dps[$value];
+    }
+
+    $value = intdiv($x + 1, 2);
+    if(isset($dps[$value])) {
+        $cost += $dps[$value];
+    } else {
+        $dps[$value] = dfs($value);
+        $cost += $dps[$value];
+    }
+
+    $cost += $x;
+    return $cost;
 }
 
-echo $ans . PHP_EOL;
-
+//$queue = new SplPriorityQueue();
+//$queue->insert($n, $n);
+//
+//$ans = 0;
+//while ($queue->top() !== 1) {
+//    $value = $queue->extract();
+//    $ans += $value;
+//    $queue->insert(intdiv($value, 2), intdiv($value, 2));
+//    $queue->insert(intdiv($value + 1, 2), intdiv($value + 1, 2));
+//}
+//
+//echo $ans . PHP_EOL;
+//
 //$queue = new SplPriorityQueue();
 //$queue->insert($n, $n);
 //
