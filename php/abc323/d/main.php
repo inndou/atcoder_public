@@ -12,27 +12,28 @@ for ($i = 0; $i < $n; $i++) {
     while ($base % 2 === 0) {
         $base = intdiv($base, 2);
     }
-    $base_scs[$base] ??= [];
-    $base_scs[$base][$s] ??= 0;
-    $base_scs[$base][$s] += intval($c);
+    $base_scs[strval($base)] ??= [];
+    $base_scs[strval($base)][$s] ??= 0;
+    $base_scs[strval($base)][$s] += intval($c);
 }
 
 
 $LIMIT =60;
 $ans = 0;
 foreach ($base_scs as $base => $scs) {
+    $base = gmp_intval($base);
     $array = [];
     for($i = 0; $i < $LIMIT; $i++) {
-        if($base > 10 ** 20) {
+        if($base > gmp_pow(10, 19)) {
             continue;
         }
-
-        if(isset($scs[$base])) {
-            $array[$base] = $scs[$base];
+        $key = gmp_strval($base);
+        if(isset($scs[$key])) {
+            $array[$key] = $scs[$key];
         } else {
-            $array[$base] = 0;
+            $array[$key] = 0;
         }
-        $base *= 2;
+        $base = gmp_mul($base, 2);
     }
 
     foreach ($array as $s => $c) {
