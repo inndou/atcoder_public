@@ -24,8 +24,8 @@ for($i = 0; $i < $s_len; $i++) {
         array_pop($stacks);
         array_pop($stacks);
 
-        $s_pre2 = $ss[count($ss) - 2] ?? '';
-        $s_pre1 = $ss[count($ss) - 1] ?? '';
+        $s_pre2 = $stacks[count($stacks) - 2] ?? '';
+        $s_pre1 = $stacks[count($stacks) - 1] ?? '';
     } else {
         $stacks[] = $ss[$i];
 
@@ -34,7 +34,7 @@ for($i = 0; $i < $s_len; $i++) {
     }
 }
 
-echo implode(' ', $stacks) . PHP_EOL;
+echo implode('', $stacks) . PHP_EOL;
 
 
 

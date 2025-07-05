@@ -5,6 +5,20 @@
 
 
 
+$dists = [];
+for($i = 0; $i < strlen($s); $i++) {
+    $dists[$s[$i]] ??= 0;
+    $dists[$s[$i]]++;
+}
+
+var_dump($dists);
+
+$ans = intdiv(count($dists) * (count($dists) - 1), 2);
+foreach ($dists as $value) {
+    $ans *= $value ** (count($dists) - 1);
+}
+
+echo $ans . PHP_EOL;
 
 
 
