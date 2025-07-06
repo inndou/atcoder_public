@@ -25,7 +25,6 @@ for ($y = 0; $y < $n; $y++) { // 初期評価
             continue;
         }
 
-        $has_4_space = true;
         for ($dir = 0; $dir < 4; $dir++) { // 上下左右
             $y_neighbor = $y + $adjacent_ys[$dir];
             $x_neighbor = $x + $adjacent_xs[$dir];
@@ -70,20 +69,38 @@ while(true) {
                 continue;
             }
 
+            $wall_cnt = 0;
             for ($dir = 0; $dir < 4; $dir++) { // 上下左右
                 $y_neighbor = $y + $adjacent_ys[$dir];
                 $x_neighbor = $x + $adjacent_xs[$dir];
 
                 // 範囲外の場合、評価+0
                 if ($y_neighbor < 0 || $n <= $y_neighbor || $x_neighbor < 0 || $n <= $x_neighbor) {
+                    $wall_cnt++;
                     continue;
                 }
 
                 // 空白の場合、評価+1
                 if ($maps[$y_neighbor][$x_neighbor] === '.') {
-                    $evaluations[$y][$x] += 1 * $multiple;
+//                    $evaluations[$y][$x] += 1 * $multiple;
+                } else {
+                    $wall_cnt++;
                 }
             }
+
+            if($wall_cnt === 0) {
+                $evaluations[$y][$x] += 0.5 * $multiple;
+            } else if($wall_cnt === 1) {
+                $evaluations[$y][$x] += 0.3 * $multiple;
+            } else if($wall_cnt === 2) {
+                $evaluations[$y][$x] += 0.3 * $multiple;
+            } else if($wall_cnt === 3) {
+                $evaluations[$y][$x] += 0.1 * $multiple;
+            } else if($wall_cnt === 4) {
+                $evaluations[$y][$x] += 0.0 * $multiple;
+            }
+
+            $diagonal_cnt = 0;
             for ($dir = 0; $dir < 4; $dir++) { // 斜め
                 $y_neighbor = $y + $diagonal_ys[$dir];
                 $x_neighbor = $x + $diagonal_xs[$dir];
@@ -95,8 +112,22 @@ while(true) {
 
                 // 壁の場合、評価+0.2
                 if ($maps[$y_neighbor][$x_neighbor] === '#') {
-                    $evaluations[$y][$x] += 0.2 * $multiple;
+//                    $evaluations[$y][$x] += 0.2 * $multiple;
+                    $diagonal_cnt++;
+//                } else {
                 }
+            }
+
+            if($diagonal_cnt === 0) {
+                $evaluations[$y][$x] += 0.0 * $multiple;
+            } else if($diagonal_cnt === 1) {
+                $evaluations[$y][$x] += 0.2 * $multiple;
+            } else if($diagonal_cnt === 2) {
+                $evaluations[$y][$x] += 0.6 * $multiple;
+            } else if($diagonal_cnt === 3) {
+                $evaluations[$y][$x] += 0.7 * $multiple;
+            } else if($diagonal_cnt === 4) {
+                $evaluations[$y][$x] += 1.0 * $multiple;
             }
         }
     }

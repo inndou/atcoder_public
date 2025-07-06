@@ -2,15 +2,26 @@
 
 [$n, $q] = fscanf(STDIN, "%d %s");
 
+$dragons = [];
+for($i = $n - 1; $i >= 0; $i--) {
+    $dragons[] = [$i + 1, 0]; // 末尾が頭
+}
+
 for($i = 0; $i < $q; $i++) {
     $queries = explode(' ', trim(fgets(STDIN)));
 
     if($queries[0] === '1') {
         $c = $queries[1];
-        echo $c . PHP_EOL;
+        $heads = $dragons[count($dragons) - 1];
+        if($c === 'U') $heads[1]++;
+        if($c === 'D') $heads[1]--;
+        if($c === 'L') $heads[0]--;
+        if($c === 'R') $heads[0]++;
+        $dragons[] = $heads;
     } else {
         $p = $queries[1];
-        echo $p . PHP_EOL;
+        $positions = $dragons[count($dragons) - $p];
+        echo "$positions[0] $positions[1]" . PHP_EOL;
     }
 }
 
