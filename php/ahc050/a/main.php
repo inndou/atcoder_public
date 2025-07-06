@@ -36,7 +36,7 @@ for ($y = 0; $y < $n; $y++) { // 初期評価
 
             // 空白の場合、評価+1
             if ($maps[$y_neighbor][$x_neighbor] === '.') {
-                $initial_evaluations[$y][$x] += 1;
+                $initial_evaluations[$y][$x] += 0.25;
             }
         }
     }
