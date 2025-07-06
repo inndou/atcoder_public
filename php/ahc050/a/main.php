@@ -25,6 +25,7 @@ for ($y = 0; $y < $n; $y++) { // 初期評価
             continue;
         }
 
+        $has_4_space = true;
         for ($dir = 0; $dir < 4; $dir++) { // 上下左右
             $y_neighbor = $y + $adjacent_ys[$dir];
             $x_neighbor = $x + $adjacent_xs[$dir];
@@ -39,9 +40,25 @@ for ($y = 0; $y < $n; $y++) { // 初期評価
                 $initial_evaluations[$y][$x] += 0.25;
             }
         }
+
+        for ($dir = 0; $dir < 4; $dir++) { // 斜め
+            $y_neighbor = $y + $diagonal_ys[$dir];
+            $x_neighbor = $x + $diagonal_xs[$dir];
+
+            // 範囲外の場合、評価+0
+            if ($y_neighbor < 0 || $n <= $y_neighbor || $x_neighbor < 0 || $n <= $x_neighbor) {
+                continue;
+            }
+
+            // 壁の場合、評価+0.2
+            if ($maps[$y_neighbor][$x_neighbor] === '#') {
+                $initial_evaluations[$y][$x] += 0.1;
+            }
+        }
     }
 }
 
+$multiple = 1.0; // 評価の倍率
 while(true) {
     $evaluations = $initial_evaluations; // 評価を初期化
     for ($y = 0; $y < $n; $y++) {
@@ -64,7 +81,7 @@ while(true) {
 
                 // 空白の場合、評価+1
                 if ($maps[$y_neighbor][$x_neighbor] === '.') {
-                    $evaluations[$y][$x] += 1;
+                    $evaluations[$y][$x] += 1 * $multiple;
                 }
             }
             for ($dir = 0; $dir < 4; $dir++) { // 斜め
@@ -76,13 +93,15 @@ while(true) {
                     continue;
                 }
 
-                // 壁の場合、評価+1
+                // 壁の場合、評価+0.2
                 if ($maps[$y_neighbor][$x_neighbor] === '#') {
-                    $evaluations[$y][$x] += 0.2;
+                    $evaluations[$y][$x] += 0.2 * $multiple;
                 }
             }
         }
     }
+
+    $multiple *= 0.99; // 評価の倍率を下げる
 
     // 評価の高い順にソート(壁は除く)
     $flatten_maps = [];
