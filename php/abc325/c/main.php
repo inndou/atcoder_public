@@ -34,11 +34,11 @@ for ($y = 0; $y < $h; $y++) {
 echo $ans . PHP_EOL;
 
 function dfs($y, $x) {
-    global $maps, $visiteds, $ys, $xs, $h, $w;
+    global $maps, $visiteds, $adjacent_ys, $adjacent_xs, $h, $w;
 
     for($i = 0; $i < 8; $i++) {
-        $neighbor_y = $ys[$i] + $y ;
-        $neighbor_x = $xs[$i] + $x;
+        $neighbor_y = $adjacent_ys[$i] + $y ;
+        $neighbor_x = $adjacent_xs[$i] + $x;
 
         // 範囲外
         if($neighbor_y < 0 || $neighbor_y >= $h || $neighbor_x < 0 || $neighbor_x >= $w) {

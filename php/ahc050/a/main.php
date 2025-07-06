@@ -10,10 +10,13 @@ while ($stdin = trim(fgets(STDIN))) {
 
 
 $actions = [];
+$adjacent_ys = [1, 0, -1, 0];
+$adjacent_xs = [0, 1, 0, -1];
+$diagonal_ys = [1, 1, -1, -1];
+$diagonal_xs = [1, -1, 1, -1];
+
 while(true) {
     $evaluations = array_fill(0, $n, array_fill(0, $n, 0));
-    $ys = [1, 0, -1, 0];
-    $xs = [0, 1, 0, -1];
     for ($y = 0; $y < $n; $y++) {
         for ($x = 0; $x < $n; $x++) {
             // 各マス
@@ -23,9 +26,9 @@ while(true) {
                 continue;
             }
 
-            for ($dir = 0; $dir < 4; $dir++) {
-                $y_neighbor = $y + $ys[$dir];
-                $x_neighbor = $x + $xs[$dir];
+            for ($dir = 0; $dir < 4; $dir++) { // 上下左右
+                $y_neighbor = $y + $adjacent_ys[$dir];
+                $x_neighbor = $x + $adjacent_xs[$dir];
 
                 // 範囲外の場合、評価+0
                 if ($y_neighbor < 0 || $n <= $y_neighbor || $x_neighbor < 0 || $n <= $x_neighbor) {
@@ -35,6 +38,20 @@ while(true) {
                 // 空白の場合、評価+1
                 if ($maps[$y_neighbor][$x_neighbor] === '.') {
                     $evaluations[$y][$x] += 1;
+                }
+            }
+            for ($dir = 0; $dir < 4; $dir++) { // 斜め
+                $y_neighbor = $y + $diagonal_ys[$dir];
+                $x_neighbor = $x + $diagonal_xs[$dir];
+
+                // 範囲外の場合、評価+0
+                if ($y_neighbor < 0 || $n <= $y_neighbor || $x_neighbor < 0 || $n <= $x_neighbor) {
+                    continue;
+                }
+
+                // 壁の場合、評価+1
+                if ($maps[$y_neighbor][$x_neighbor] === '#') {
+                    $evaluations[$y][$x] += 0.2;
                 }
             }
         }

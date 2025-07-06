@@ -16,7 +16,7 @@ $ys = [1, 0, -1, 0];
 // DFD
 $ans = 0;
 function search(int $y,  int $x, array $visited) {
-	global $h, $w, $to, $dps, $xs, $ys, $aware;
+	global $h, $w, $to, $dps, $adjacent_xs, $adjacent_ys, $aware;
 
 	// 再帰完了条件
 	// 範囲外
@@ -44,8 +44,8 @@ function search(int $y,  int $x, array $visited) {
 	$visited["{$y}:{$x}"] = true;
 
 	for ($m = 0; $m < 4; $m++) {
-		$neighbor_y = $y + $ys[$m];
-		$neighbor_x = $x + $xs[$m];
+		$neighbor_y = $y + $adjacent_ys[$m];
+		$neighbor_x = $x + $adjacent_xs[$m];
 
 		search($neighbor_y, $neighbor_x, $visited);
 
