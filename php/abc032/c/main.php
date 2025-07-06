@@ -12,6 +12,11 @@ $ans = PHP_INT_MIN;
 $prod = 1;
 for($start = 0; $start < $n; $start++) {
     while($end < $n && $prod * $ss[$end] <= $k) {
+        if($ss[$end] === 0) {
+            echo $n . PHP_EOL;
+            exit;
+        }
+
         // 処理
         $prod *= $ss[$end];
         // 更新
