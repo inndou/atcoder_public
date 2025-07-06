@@ -31,9 +31,9 @@ echo $str_len_max . PHP_EOL;
 
 
 function calc($start, $end) {
-    global $n, $as, $strs, $str_len, $str_len_max;
-    while ($end + 1 < $n && $as[$end] == $as[$end + 1] && isset($strs[$as[$end]]) === false) {
-        $strs[$as[$end]] = true;
+    global $n, $maps, $strs, $str_len, $str_len_max;
+    while ($end + 1 < $n && $maps[$end] == $maps[$end + 1] && isset($strs[$maps[$end]]) === false) {
+        $strs[$maps[$end]] = true;
 //        $str_len += strlen($as[$end]) * 2;
         $str_len += 2;
 
@@ -42,7 +42,7 @@ function calc($start, $end) {
     }
 
     if($end - $start > 0) {
-        unset($strs[$as[$start]]);
+        unset($strs[$maps[$start]]);
         $str_len_max = max($str_len_max, $str_len);
         $str_len -= 2;
     } else {
