@@ -22,7 +22,13 @@ while ($stdin = trim(fgets(STDIN))) {
             [$x, $c] = $queue->dequeue();
             $sum += $x * ($c - $pos);
             $k -= ($c - $pos);
+
             $pos = 0;
+            if($queue->isEmpty() === false) {
+                [$x, $c] = $queue->bottom();
+            } else {
+                break;
+            }
         }
         if($queue->isEmpty() === false) {
             [$x, $c] = $queue->bottom();
