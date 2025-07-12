@@ -1,4 +1,33 @@
 <?php
+////[$n] = fscanf(STDIN, "%d %d");
+[$n, $m] = fscanf(STDIN, "%d %d");
+$ss = [];
+while ($stdin = trim(fgets(STDIN))) {
+    $ss[] = $stdin;
+}
+
+$dps = array_fill(0, $n + 1, array_fill(0, 1 << $m, PHP_INT_MAX));
+$dps[0][0] = 0;
+for($i = 1; $i <= $n; $i++) {
+    $bit_cur = str_replace('o', '1', $ss[$i - 1]);
+    $bit_cur = str_replace('x', '0', $bit_cur);
+    $bit_cur = bindec($bit_cur);
+
+    for($bit_pre = 0; $bit_pre < (1 << $m); $bit_pre++) {
+        // 追加あり
+        $dps[$i][$bit_cur | $bit_pre] = min($dps[$i][$bit_cur | $bit_pre], $dps[$i - 1][$bit_pre] + 1);
+
+        // 追加なし
+        $dps[$i][$bit_pre] = min($dps[$i][$bit_pre], $dps[$i - 1][$bit_pre]);
+    }
+}
+
+echo $dps[$n][(1 << $m) - 1] . PHP_EOL;
+
+
+
+
+
 //
 ////[$n] = fscanf(STDIN, "%d %d");
 //[$n, $m] = fscanf(STDIN, "%d %d");
@@ -35,27 +64,27 @@
 
 
 
-$dps[0][0] = 0;
-
-for($i = 1; $i <= $n; $i++){
-    // 1から開始
-
-    // あらかじめbit演算できるように処理して置く
-    $s_bit_plus = $ss[$i - 1];
-
-    for($j = 0; $j < (1 << $m); $j++){ // 前回の合計のbitmask
-        // 追加
-        $dps[$i][$j | $s_bit_plus] = min(
-            $dps[$i][$j | $s_bit_plus],
-            $dps[$i - 1][$j] + 1
-        );
-
-        // 追加なし
-        $dps[$i][$j] = min($dps[$i][$j], $dps[$i - 1][$j]);
-    }
-}
-
-echo $dps[$n][(1 << $m) - 1] . PHP_EOL;
+//$dps[0][0] = 0;
+//
+//for($i = 1; $i <= $n; $i++){
+//    // 1から開始
+//
+//    // あらかじめbit演算できるように処理して置く
+//    $s_bit_plus = $ss[$i - 1];
+//
+//    for($j = 0; $j < (1 << $m); $j++){ // 前回の合計のbitmask
+//        // 追加
+//        $dps[$i][$j | $s_bit_plus] = min(
+//            $dps[$i][$j | $s_bit_plus],
+//            $dps[$i - 1][$j] + 1
+//        );
+//
+//        // 追加なし
+//        $dps[$i][$j] = min($dps[$i][$j], $dps[$i - 1][$j]);
+//    }
+//}
+//
+//echo $dps[$n][(1 << $m) - 1] . PHP_EOL;
 
 
 

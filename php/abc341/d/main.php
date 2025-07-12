@@ -3,11 +3,24 @@
 
 [$n, $m, $k] = fscanf(STDIN, "%d %d %d");
 
+$gcd = gcd($n, $m);
+
+//for($i = 0; $i <= 10; $i++) {
+//    echo $i . ':' . calcCnt($n, $m, $i ,$gcd) . PHP_EOL;
+//}
+//
+function gcd($x, $y): int {
+    if($y === 0) {
+        return $x;
+    }
+    return gcd($y, $x % $y);
+}
+
 $ok = -1;
 $ng = 10 ** 18;
 while ($ng - $ok > 1) {
     $mid = intdiv($ok + $ng, 2);
-    if (calcCnt($n, $m, $mid) < $k) {
+    if (calcCnt($n, $m, $mid, $gcd) < $k) {
         $ok = $mid;
     } else {
         $ng = $mid;
@@ -17,15 +30,11 @@ while ($ng - $ok > 1) {
 echo $ok + 1 . PHP_EOL;
 
 
-//for($i = 0; $i <= 10; $i++) {
-//    echo $i . ':' . calcCnt($n, $m, $i) . PHP_EOL;
-//}
-
-function calcCnt($n, $m, $x):int {
+function calcCnt($n, $m, $x, $gcd):int {
     $num1 = intdiv($x, $n);
     $num2 = intdiv($x, $m);
-    $num3 = intdiv($x, $n * $m) * 2;
-    return $num1 + $num2 - $num3;
+    $num3 = intdiv($x, $n * $m / $gcd) * 2 ;
+    return ($num1 + $num2 - $num3);
 }
 
 

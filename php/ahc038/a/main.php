@@ -117,7 +117,7 @@ for($tern = 0; $tern < $term_max; $tern++) {
 
 
 function leafMove($branch_status) {
-	global $ss, $ts;
+	global $s_maps, $ts;
 	// 再帰完了条件
 
 	foreach ($branch_status as $key => $branch_status_values) {
