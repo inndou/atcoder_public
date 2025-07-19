@@ -19,31 +19,27 @@ if($len_tmp % 2 === 0) {
 
 
 $ans = 0;
-$cnt = 0;
 $max = substr($n, 0, $len);
-//echo "len: $len" . PHP_EOL;
-//echo "max: $max" . PHP_EOL;
 for($i = 1; $i <= $max; $i++) {
     // 復元
     $candidates = [];
     $tmp = strrev($i);
-    $candidates[] = intval($i . $tmp);
-    $candidates[] = intval($i . substr($tmp, 1));
+    $candidates[] = $i . $tmp;
+    $candidates[] = $i . substr($tmp, 1);
     foreach($candidates as $candidate) {
-        $candidate_origin = $candidate;
         if($candidate > $n) {
             continue;
         }
 
         // $a進数へ
-        $num = '';
-        while ($candidate > 0) {
-            $num = $candidate % $a . $num;
-            $candidate = intdiv($candidate, $a);
-        }
+//        $num = '';
+//        while ($candidate > 0) {
+//            $num = $candidate % $a . $num;
+//            $candidate = intdiv($candidate, $a);
+//        }
+        $num = base_convert($candidate, 10, $a);
         if (strrev($num) === $num) {
-            $cnt++;
-            $ans = $ans + $candidate_origin;
+            $ans = $ans + $candidate;
         }
     }
 }
