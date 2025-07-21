@@ -26,8 +26,8 @@ foreach ($diff_as as $diff => $a) {
 $ans = 0;
 while (true) { // ループ
     if($a <= $n) {
-        $n -= $diff;
-        $ans++;
+        $ans += intdiv($n - $a, $diff) + 1;
+        $n -= (intdiv($n - $a, $diff) + 1) * $diff;
     } else {
         if($diff_as_queue->isEmpty()) {
             break;
