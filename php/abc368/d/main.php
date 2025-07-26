@@ -17,10 +17,10 @@ $vs = array_map(fn($v) => $v - 1, $vs);
 $v_some = array_flip($vs);
 
 $visiteds = array_fill(0, $n, false);
-$visiteds[0] = true;
-$node_bools[0] = true;
+$visiteds[$vs[0]] = true;
+$node_bools[$vs[0]] = true;
 $node_bools = [];
-dfs(0);
+dfs($vs[0]);
 
 $node_bools = array_filter($node_bools, fn($v) => $v === true);
 echo count($node_bools) . PHP_EOL;
