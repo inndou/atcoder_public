@@ -53,7 +53,12 @@
       "id": "abc417_e",
       "label": "E",
       "title": "A Path in A Dictionary",
-      "url": "https://atcoder.jp/contests/abc417/tasks/abc417_e"
+      "url": "https://atcoder.jp/contests/abc417/tasks/abc417_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc417_f",

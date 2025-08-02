@@ -14,10 +14,18 @@ for($i = 0; $i < $n; $i++) {
     $pabs[] = [$p, $a, $b];
 }
 [$q] = fscanf(STDIN, "%d");
+$cnt_tension_caches = [];
 for($i = 0; $i < $q; $i++) {
     [$tension] = fscanf(STDIN, "%d");
     $cnt_tensions = [];
     for ($cnt = 0; $cnt < $n; $cnt++) {
+        // キャッシュの利用
+        if(isset($cnt_tension_caches[$cnt][$tension])) {
+            $tension = $cnt_tension_caches[$cnt][$tension];
+            break;
+        }
+        $cnt_tensions[$cnt] = $tension;
+
         [$p, $a, $b] = $pabs[$cnt];
         if($p >= $tension) {
             $tension += $a;
@@ -26,5 +34,11 @@ for($i = 0; $i < $q; $i++) {
             $tension = max(0, $tension);
         }
     }
-    echo $tension . PHP_EOL;
+
+    // キャッシュの保存
+    $tension_comp = $tension;
+    foreach ($cnt_tensions as $cnt => $tension) {
+        $cnt_tension_caches[$cnt][$tension] = $tension_comp;
+    }
+    echo $tension_comp . PHP_EOL;
 }
