@@ -8,6 +8,65 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
+$anss = [];
+for($i = 1; $i < 11; $i++) {
+    dfs(0, [$i]);
+}
+echo count($anss) . PHP_EOL;
+foreach ($anss as $ans) {
+    echo $ans . PHP_EOL;
+}
+
+function dfs(int $depth, array $routes) {
+    global $n, $m, $anss;
+    // 再帰完了条件
+    if($depth === $n - 1) {
+        $anss[] = implode(" ", $routes);
+    }
+
+    $route_pre = $routes[$depth];
+
+    for($dist = 0; $dist < 10; $dist++) {
+        $route_cur = $route_pre + $dist + 10;
+
+        // 枝切り TODO もっとできる
+        if($route_cur > $m || $route_cur > ($depth + 2) * 10) {
+            continue;
+        }
+
+        $routes[] = $route_cur;
+        dfs($depth + 1, $routes);
+        array_pop($routes);
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// TODO 20250802 時間がかかている
+
+
+
+
+
+
+
+
 $free = $m - ($n - 1) * 10;
 $anss = [];
 search($n, $free, []);

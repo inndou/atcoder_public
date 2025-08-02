@@ -15,32 +15,27 @@ for($i = 0; $i < $n; $i++) {
     $ss[] = $s;
 }
 
-sort($ss);
-
 $cnt = 0;
 $global_keys = [];
 dfs(0, []);
 
 sort($global_keys);
 
-$global_key_values = $global_keys[$x - 1];
-$ans = '';
-for($i = 0; $i < $k; $i++) {
-    $key = $global_key_values[$i];
-    $ans .= $ss[$key];
-}
-echo $ans . PHP_EOL;
-
+echo $global_keys[$x - 1] . PHP_EOL;
 
 function dfs($depth, $keys)
 {
-    global $global_keys, $n, $k;
+    global $global_keys, $n, $k, $ss;
 
     if ($depth === $k + 1) {
         return;
     }
     if ($depth === $k){
-        $global_keys[] = $keys;
+        $ans_can = '';
+        foreach ($keys as $key_value) {
+            $ans_can .= $ss[$key_value];
+        }
+        $global_keys[] = $ans_can;
     }
 
 
