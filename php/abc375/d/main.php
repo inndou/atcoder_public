@@ -9,6 +9,47 @@
 //}
 
 $dists = [];
+for($i = 0; $i < strlen($s); ++$i) {
+    $dists[$s[$i]] ??= [];
+    $dists[$s[$i]][] = $i;
+}
+
+foreach ($dists as $char => $key_poss) {
+    $cums = [];
+    foreach ($key_poss as $key => $pos) {
+        // cums
+        // array_sum
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// TODO 最初にやった方法も抑える
+
+
+
+
+
+
+$dists = [];
 for($i = 0; $i < strlen($s); $i++) {
 	$dists[$s[$i]] ??= [];
 	$dists[$s[$i]][] = $i;

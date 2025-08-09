@@ -20,6 +20,10 @@ for($i = 0; $i < $t; $i++) {
         $graphs[$v][$u] = true;
     }
 
+    for($j = 0; $j < $n; $j++) {
+        ksort($graphs[$j]);
+    }
+
     $goal_node = $y;
     $visited = array_fill(0, $n, false);
     $routes = [$x + 1];
