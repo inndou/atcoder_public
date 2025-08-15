@@ -4,60 +4,57 @@
 [$n, $m] = fscanf(STDIN, "%d %d");
 $cs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
-$zoo_animals = [];
-for ($zoo_next = 0; $zoo_next < $m; $zoo_next++) {
+$zoo_animals = array_fill(0, $n, []);
+for ($animal = 0; $animal < $m; $animal++) {
     $kas = array_map('intval', explode(' ', trim(fgets(STDIN))));
     $as = array_slice($kas, 1);
     $k = $as[0];
 
     foreach ($as as $a) {
-        $zoo_animals[$a - 1][] = $zoo_next;
+        $zoo_animals[$a - 1][] = $animal;
     }
 }
 
 $ans = PHP_INT_MAX;
-$visiteds = array_fill(0, $n, 0);
-$animals = array_fill(0, $m, 0);
-for ($zoo_next = 0; $zoo_next < $n; $zoo_next++) {
-    $visiteds[$zoo_next] = 1;
-    dfs($zoo_next, $visiteds, $animals, 0, $cs[$zoo_next]);
+$animal_nums = array_fill(0, $m, 0);
+$cost = 0;
+for($zoo_num = 0; $zoo_num < 3; $zoo_num++) {
+    dfs(0, $zoo_num, $animal_nums, $cost);
 }
 echo $ans . PHP_EOL;
 
-function dfs(int $zoo, array $visiteds, array $animals, int $visited_count, int $cost):void {
-    global $n, $cs, $zoo_animals, $ans;
 
-    foreach ($zoo_animals[$zoo] as $animal) {
-        $animals[$animal] += 1;
+
+function dfs($zoo, $zoo_num, array $animal_nums, int $cost) {
+    global $ans, $zoo_animals, $n, $cs, $m;
+
+    // 追加
+    foreach($zoo_animals[$zoo] as $animal) {
+        $animal_nums[$animal] += $zoo_num;
     }
-    $visited_count += 1;
+    $cost += $zoo_num * $cs[$zoo];
 
     // 再帰完了条件
-    $is_all_animal_visited = true;
-    foreach ($animals as $animal => $count) {
-        if ($count < 2) {
-            $is_all_animal_visited = false;
-            break;
+    if($zoo === $n - 1) {
+        for($i = 0; $i < $m; $i++) {
+            if($animal_nums[$i] < 2) {
+                return;
+            }
         }
-    }
-    if($is_all_animal_visited === true) {
-        $ans = min($ans, $cost);
+        $ans = min($cost, $ans);
         return;
     }
 
-    for($zoo_next = 0; $zoo_next < $n; $zoo_next++) {
-        // 2回以上の訪問はスキップ
-        if($visiteds[$zoo_next] >= 2) {
-            continue;
-        }
-        $visiteds[$zoo_next] += 1;
-        dfs($zoo_next, $visiteds, $animals, $visited_count, $cost + $cs[$zoo_next]);
-        $visiteds[$zoo_next] -= 1;
+
+
+    for($zoo_num = 0; $zoo_num < 3; $zoo_num++) {
+        dfs($zoo + 1, $zoo_num, $animal_nums, $cost);
     }
 }
 
 
 
+// TODO 20250814 x 組合せ
 
 
 //$zoos = [];
