@@ -29,7 +29,7 @@ foreach ($dists as $dist) {
 echo 'Yes' . PHP_EOL;
 
 function dfs($node, $dist) {
-    global $graphs, $dists;
+    global $graphs, $dist_lefts;
 
     if(isset($graphs[$node]) === false || count($graphs[$node]) !== 2) {
         throw new Exception('not find');
@@ -37,15 +37,15 @@ function dfs($node, $dist) {
 
     foreach ($graphs[$node] as $neighbor_node) {
         // 探索済み
-        if($dists[$neighbor_node] > 0) {
+        if($dist_lefts[$neighbor_node] > 0) {
             continue;
         }
-        if($dist !== 1 && $dists[$neighbor_node] === 0) { // 初回以外の0戻り
+        if($dist !== 1 && $dist_lefts[$neighbor_node] === 0) { // 初回以外の0戻り
             throw new Exception('find');
         }
 
-        $dists[$neighbor_node] = $dist + 1;
-        dfs($neighbor_node, $dists[$neighbor_node]);
+        $dist_lefts[$neighbor_node] = $dist + 1;
+        dfs($neighbor_node, $dist_lefts[$neighbor_node]);
     }
 }
 

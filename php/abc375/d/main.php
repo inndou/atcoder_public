@@ -8,20 +8,32 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$dists = [];
-for($i = 0; $i < strlen($s); ++$i) {
-    $dists[$s[$i]] ??= [];
-    $dists[$s[$i]][] = $i;
+$dist_lefts = array_fill(0, strlen($s) + 1, []);
+for($i = 1; $i < strlen($s) + 1; ++$i) {
+    $dist_lefts[$i] = $dist_lefts[$i - 1];
+    $dist_lefts[$i][$s[$i - 1]] ??= 0;
+    $dist_lefts[$i][$s[$i - 1]]++;
+}
+$dist_rights = array_fill(0, strlen($s) + 1, []);
+for($i = strlen($s) - 1; $i >= 0; --$i) {
+    $dist_rights[$i] = $dist_rights[$i + 1];
+    $dist_rights[$i][$s[$i]] ??= 0;
+    $dist_rights[$i][$s[$i]]++;
 }
 
-foreach ($dists as $char => $key_poss) {
-    $cums = [];
-    foreach ($key_poss as $key => $pos) {
-        // cums
-        // array_sum
+$ans = 0;
+for($i = 0; $i < strlen($s); ++$i) {
+    $char_lefts = $dist_lefts[$i];
+    $char_rights = $dist_rights[$i + 1];
+
+    foreach($char_lefts as $char_left => $num_left) {
+        if(isset($char_rights[$char_left])) {
+            $num_right = $char_rights[$char_left];
+            $ans += $num_right * $num_left;
+        }
     }
 }
-
+echo $ans . PHP_EOL;
 
 
 
@@ -49,14 +61,14 @@ foreach ($dists as $char => $key_poss) {
 
 
 
-$dists = [];
+$dist_lefts = [];
 for($i = 0; $i < strlen($s); $i++) {
-	$dists[$s[$i]] ??= [];
-	$dists[$s[$i]][] = $i;
+	$dist_lefts[$s[$i]] ??= [];
+	$dist_lefts[$s[$i]][] = $i;
 }
 
 $ans = 0;
-foreach ($dists as $char => $positions) {
+foreach ($dist_lefts as $char => $positions) {
 	$char_ans = 0;
 	$num_start = 0;
 	// 一番左からの個数

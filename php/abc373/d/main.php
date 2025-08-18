@@ -27,7 +27,7 @@ echo implode(' ', $dists) . PHP_EOL;
 
 
 function dfs(int $node, $dist) {
-    global $graphs, $visiteds, $dists;
+    global $graphs, $visiteds, $dist_lefts;
     // 再帰完了条件
     if(isset($graphs[$node]) === false) {
         return;
@@ -40,8 +40,8 @@ function dfs(int $node, $dist) {
         }
         $visiteds[$neighbour_node] = true;
 
-        $dists[$neighbour_node] = $dist + $neighbour_dist;
-        dfs($neighbour_node, $dists[$neighbour_node]);
+        $dist_lefts[$neighbour_node] = $dist + $neighbour_dist;
+        dfs($neighbour_node, $dist_lefts[$neighbour_node]);
     }
 }
 
