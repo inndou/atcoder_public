@@ -1,0 +1,20 @@
+{
+  "contest": {
+    "id": "ahc052",
+    "title": "AtCoder Heuristic Contest 052",
+    "url": "https://atcoder.jp/contests/ahc052"
+  },
+  "tasks": [
+    {
+      "id": "ahc052_a",
+      "label": "A",
+      "title": "Single Controller Multiple Robots",
+      "url": "https://atcoder.jp/contests/ahc052/tasks/ahc052_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    }
+  ]
+}

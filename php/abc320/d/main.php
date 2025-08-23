@@ -63,3 +63,6 @@ function dfs(int $node): bool {
 
     return true;
 }
+
+
+// 20250823 ok 実装まである程度時間かかり

@@ -30,12 +30,12 @@ echo $ans . PHP_EOL;
 
 function calc($s1, $s2, $s3) {
     $s = [$s1, $s2, $s3];
-    global $m;
+    global $robot_num;
     $ans = PHP_INT_MAX;
     for($i = 0; $i <= 9; $i++) { // char
         $poss = [];
         for($j = 0; $j < 3; $j++) { // reel
-            for ($pos = 0; $pos < $m * 3; $pos++) { // pos
+            for ($pos = 0; $pos < $robot_num * 3; $pos++) { // pos
                 if ($s[$j][$pos] == $i) {
                     if (in_array($pos, $poss) === false) {
                         $poss[] = $pos;
