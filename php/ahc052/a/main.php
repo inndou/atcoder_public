@@ -15,11 +15,18 @@ $xs = [0, 1, 0, -1];
 [$n, $robot_num, $button_num] = fscanf(STDIN, "%d %d %d");
 $manipulation_max = 2 * $n ** 2;
 
+// TODO is_paintsの更新
+// TODO ぐるぐる用と探索用を用意する？
+// TODO ロボットの移動後の位置
+
+$is_paints = array_fill(0, $n, array_fill(0, $n, false));
+
 // ロボットの初期位置
 $robot_pos = array_fill(0, $robot_num, []);
 for($i = 0; $i < $robot_num; $i++) {
-    [$is_not_paint_y, $is_not_paint_x] = fscanf(STDIN, "%d %d");
-    $robot_pos[$i] = [$is_not_paint_y, $is_not_paint_x];
+    [$y, $x] = fscanf(STDIN, "%d %d");
+    $robot_pos[$i] = [$y, $x];
+    $is_paints[$y][$x] = true; // 初期位置は塗られている
 }
 
 $vertical_walls = [];
@@ -31,18 +38,12 @@ for($i = 0; $i < 29; $i++) { // 29 * 30
     $horizontal_walls[$i] = array_map('intval', str_split(trim(fgets(STDIN))));
 }
 
-//$as = explode(' ', trim(fgets(STDIN)));
-//$as = [];
-//while ($stdin = trim(fgets(STDIN))) {
-//	$as[] = explode(' ', $stdin);
-//}
-// TODO ぐるぐる用と探索用を用意する？
 
 $buttons = [
     'D D D D D D D D D D',
     'R R R R R R R R R R',
     'U U U U U U U U U U',
-    'D D D D D D D D D D',
+    'L L L L L L L L L L',
     'L U U L L U D U D L',
     'L S U U S D L D U U',
     'D D D D U D S D U S',
@@ -54,7 +55,6 @@ foreach ($buttons as $button_value) {
     echo $button_value . PHP_EOL;
 }
 
-$is_paints = array_fill(0, $n, array_fill(0, $n, false));
 
 $manipulation_cnt = 0;
 while($manipulation_cnt < $manipulation_max) {
@@ -85,6 +85,13 @@ while($manipulation_cnt < $manipulation_max) {
         }
     }
 }
+
+//// ロボットの移動と塗りつぶし
+//function mov()
+//{
+//
+//}
+
 
 
 // まだ塗られていない場所の探索
