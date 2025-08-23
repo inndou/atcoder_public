@@ -15,10 +15,6 @@ $xs = [0, 1, 0, -1];
 [$n, $robot_num, $button_num] = fscanf(STDIN, "%d %d %d");
 $manipulation_max = 2 * $n ** 2;
 
-// TODO is_paintsの更新
-// TODO ぐるぐる用と探索用を用意する？
-// TODO ロボットの移動後の位置
-
 $is_paints = array_fill(0, $n, array_fill(0, $n, false));
 
 // ロボットの初期位置
@@ -67,13 +63,20 @@ while($manipulation_cnt < $manipulation_max) {
 
     // 一番近いロボットの探索
     [$robot, $routes] = findNearestRobot($is_not_paint_y, $is_not_paint_x);
+    $routes = array_reverse($routes); // 逆にする
 
+    // ロボットの移動と塗りつぶし
+    for($robot = 0; $robot < $robot_num; $robot++) {
+        moveRobot($robot, $routes);
+    }
+
+    // 出力
     foreach ($routes as $route) {
         if($route === 'D') {
             echo '0' . PHP_EOL;
-        } else if($route === 'U') {
-            echo '1' . PHP_EOL;
         } else if($route === 'R') {
+            echo '1' . PHP_EOL;
+        } else if($route === 'U') {
             echo '2' . PHP_EOL;
         } else if($route === 'L') {
             echo '3' . PHP_EOL;
@@ -86,11 +89,52 @@ while($manipulation_cnt < $manipulation_max) {
     }
 }
 
-//// ロボットの移動と塗りつぶし
-//function mov()
-//{
-//
-//}
+// ロボットの移動と塗りつぶし
+function moveRobot(int $robot, array $routes): void {
+    global $n, $robot_pos, $is_paints, $vertical_walls, $horizontal_walls;
+
+    [$y, $x] = $robot_pos[$robot];
+
+    foreach ($routes as $route) {
+        // 範囲外
+        if($route === 'D' && $y + 1 >= $n) { // 下
+            continue;
+        } else if($route === 'R' && $x + 1 >= $n) { // 右
+            continue;
+        } else if($route === 'U' && $y - 1 < 0) { // 上
+            continue;
+        } else if($route === 'L' && $x - 1 < 0) { // 左
+            continue;
+        }
+
+        // 壁
+        if($route === 'D' && $horizontal_walls[$y][$x] === 1) { // 下
+            continue;
+        } else if($route === 'R' && $vertical_walls[$y][$x] === 1) { // 右
+            continue;
+        } else if($route === 'U' && $horizontal_walls[$y - 1][$x] === 1) { // 上
+            continue;
+        } else if($route === 'L' && $vertical_walls[$y][$x - 1] === 1) { // 左
+            continue;
+        }
+
+        if($route === 'D') { // 下
+            $y += 1;
+        } else if($route === 'R') { // 右
+            $x += 1;
+        } else if($route === 'U') { // 上
+            $y -= 1;
+        } else if($route === 'L') { // 左
+            $x -= 1;
+        }
+
+        // 塗りつぶし
+        $is_paints[$y][$x] = true;
+    }
+
+    // ロボットの位置更新
+    $robot_pos[$robot] = [$y, $x];
+}
 
 
 
@@ -152,14 +196,14 @@ function findNearestRobot(int $is_not_paint_y, int $is_not_paint_x): array {
             }
 
             $dir_char = '';
-            if($dir === 0) {
-                $dir_char = 'D';
-            } else if($dir === 1) {
-                $dir_char = 'R';
-            } else if($dir === 2) {
+            if($dir === 0) { // 逆にしている
                 $dir_char = 'U';
-            } else if($dir === 3) {
+            } else if($dir === 1) {
                 $dir_char = 'L';
+            } else if($dir === 2) {
+                $dir_char = 'D';
+            } else if($dir === 3) {
+                $dir_char = 'R';
             }
 
             $dists[$neighbor_y][$neighbor_x] = $dist + 1;
