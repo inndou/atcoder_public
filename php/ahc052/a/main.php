@@ -153,15 +153,16 @@ function findNotPainted(): array {
 
 // 一番近いロボットの探索(幅優先にすべき)
 function findNearestRobot(int $is_not_paint_y, int $is_not_paint_x): array {
-    global $n, $robot_num, $robot_pos, $ys, $xs, $vertical_walls, $horizontal_walls;
+    global $n, $is_paints, $robot_pos, $ys, $xs, $vertical_walls, $horizontal_walls;
 
-    $queue = new SplQueue();
-    $queue->enqueue([$is_not_paint_y, $is_not_paint_x, []]);
+    $queue = new SplPriorityQueue();
+    $queue->insert([$is_not_paint_y, $is_not_paint_x, []], 0);
     $dists = array_fill(0, $n, array_fill(0, $n, PHP_INT_MAX));
     $dists[$is_not_paint_y][$is_not_paint_x] = 0;
+    $dist_arrange = 0;
 
     while ($queue->isEmpty() === false) {
-        [$y , $x, $routes] = $queue->dequeue();
+        [$y , $x, $routes] = $queue->extract();
         $dist = $dists[$y][$x];
 
         // ロボットがいる
@@ -206,9 +207,16 @@ function findNearestRobot(int $is_not_paint_y, int $is_not_paint_x): array {
                 $dir_char = 'R';
             }
 
-            $dists[$neighbor_y][$neighbor_x] = $dist + 1;
+            if($is_paints[$y][$x] === true) {
+                $dist_plus = 1.6;
+            } else {
+                $dist_plus = 1;
+            }
+
+            $dists[$neighbor_y][$neighbor_x] = $dist + $dist_plus + $dist_arrange * 0.0001; // 同じ距離なら探索順に優先度を上げる
             $neighbor_routes[] = $dir_char;
-            $queue->enqueue([$neighbor_y, $neighbor_x, $neighbor_routes]);
+            $queue->insert([$neighbor_y, $neighbor_x, $neighbor_routes], -($dist + $dist_plus + $dist_arrange * 0.0001) ); // 優先度付きキューなので負の値を入れる
+            $dist_arrange++;
         }
     }
 

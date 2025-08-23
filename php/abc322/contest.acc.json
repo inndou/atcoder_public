@@ -42,7 +42,12 @@
       "id": "abc322_d",
       "label": "D",
       "title": "Polyomino",
-      "url": "https://atcoder.jp/contests/abc322/tasks/abc322_d"
+      "url": "https://atcoder.jp/contests/abc322/tasks/abc322_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc322_e",
