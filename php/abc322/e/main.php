@@ -66,8 +66,8 @@ function calculateAdd(int $x, int $y) {
     $y6 = str_pad($y6, $k, '0', STR_PAD_LEFT);
     for($i = 0; $i < $k; $i++) {
         $digit = $x6[$i] + $y6[$i];
-        if($digit > 5) {
-            $digit = 5;
+        if($digit > $p) {
+            $digit = $p;
         }
         $result .= $digit;
     }
