@@ -39,18 +39,18 @@ while ($stdin = trim(fgets(STDIN))) {
     $i++;
 }
 
-$ys = [-1, 0, 1, 0];
+$ys = [1, 0, -1, 0];
 $xs = [0, 1, 0, -1];
 $switch = 0;
 
 $queue = new SplQueue();
-$queue->enqueue([$starts[0], $starts[1], $switch]);
+$queue->enqueue([$starts[0], $starts[1], $switch, 0]);
 $dists = array_fill(0, 2, array_fill(0, $h, array_fill(0, $w, PHP_INT_MAX)));
 $dists[$switch][$starts[0]][$starts[1]] = 0;
 
 while ($queue->isEmpty() === false) {
-    [$y, $x, $switch] = $queue->dequeue();
-    $dist = $dists[$switch][$y][$x];
+    [$y, $x, $switch, $dist] = $queue->dequeue();
+//    $dist = $dists[$switch][$y][$x];
 
     // ゴール
     if($maps[$switch][$y][$x] === 'G') {
@@ -82,9 +82,9 @@ while ($queue->isEmpty() === false) {
         $neighbor_switch = $switch;
         if($maps[$switch][$neighbor_y][$neighbor_x] === '?') {
             $neighbor_switch = $switch === 0 ? 1 : 0;
-            $dists[$neighbor_switch][$neighbor_y][$neighbor_x] = $dist + 1;
+//            $dists[$neighbor_switch][$neighbor_y][$neighbor_x] = $dist + 1; // TODO
         }
-        $queue->enqueue([$neighbor_y, $neighbor_x, $neighbor_switch]);
+        $queue->enqueue([$neighbor_y, $neighbor_x, $neighbor_switch, $dist + 1]);
     }
 }
 
