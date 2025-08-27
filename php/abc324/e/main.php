@@ -14,21 +14,19 @@ for($i = 0; $i < $n; $i++) {
     $s = $ss[$i];
     $k = 0;
     for($j = 0; $j < strlen($s); $j++) {
-        if($s[$j] === $t[$k]) {
+        if($k < strlen($t) && $s[$j] === $t[$k]) {
             $k++;
             $forwards[$i]++;
         }
     }
     $k = strlen($t) - 1;
     for($j = strlen($s) - 1; $j >= 0; $j--) {
-        if($s[$j] === $t[$k]) {
+        if($k >= 0 && $s[$j] === $t[$k]) {
             $k--;
             $backwards[$i]++;
         }
     }
 }
-
-// TODO にブタン
 
 $backward_cnts = array_fill(0, strlen($t) + 1, 0);
 for($i = 0; $i < $n; $i++) {
@@ -42,8 +40,8 @@ for($i = 0; $i < $n; $i++) {
 ksort($backward_cnts);
 
 $backward_cnt_cums = array_fill(0, strlen($t) + 1, 0);
-$backward_cnt_cums[count($backward_cnt_cums) - 1] = $backward_cnts[count($backward_cnt_cums) - 1];
-for($i = count($backward_cnts) - 2; $i >= 0; $i--) {
+$backward_cnt_cums[strlen($t)] = $backward_cnts[strlen($t)] ?? 0;
+for($i = strlen($t) - 1; $i >= 0; $i--) {
     $backward_cnt_cums[$i] = $backward_cnt_cums[$i + 1] + $backward_cnts[$i];
 }
 
@@ -64,3 +62,6 @@ foreach($forwards as $key => $forward) {
 }
 
 echo $ans . PHP_EOL;
+
+
+// 20250826 TODO 後半の実装に大きく時間を取られる(二分探索の前処理部分)
