@@ -38,27 +38,27 @@ while ($queue->isEmpty() === false) {
         $dist_not_using_train = $dist + $costs[$node][$neighbor_node] * $a;
         $dist_using_train = $dist + $costs[$node][$neighbor_node] * $b + $c;
         if ($is_using_train === 0) {
-            if($neighbor_dists[0][$neighbor_node] > $dist + $dist_not_using_train) {
-                $neighbor_dists[0][$neighbor_node] = $dist + $dist_not_using_train;
-                $queue->insert([0, $neighbor_node], -($dist + $dist_not_using_train)); // 乗り換えずに移動
+            if($neighbor_dists[0][$neighbor_node] > $dist_not_using_train) {
+                $neighbor_dists[0][$neighbor_node] = $dist_not_using_train;
+                $queue->insert([0, $neighbor_node], -($dist_not_using_train)); // 乗り換えずに移動
             }
-            if($neighbor_dists[1][$neighbor_node] > $dist + $dist_using_train) {
-                $neighbor_dists[1][$neighbor_node] = $dist + $dist_using_train;
-                $queue->insert([1, $neighbor_node], -($dist + $dist_using_train)); // 乗り換えて移動
+            if($neighbor_dists[1][$neighbor_node] > $dist_using_train) {
+                $neighbor_dists[1][$neighbor_node] = $dist_using_train;
+                $queue->insert([1, $neighbor_node], -($dist_using_train)); // 乗り換えて移動
             }
         } else {
-            if($neighbor_dists[1][$neighbor_node] > $dist + $dist_using_train) {
-                $neighbor_dists[1][$neighbor_node] = $dist + $dist_using_train;
-                $queue->insert([1, $neighbor_node], -($dist + $dist_using_train)); // 乗り換えて移動
+            if($neighbor_dists[1][$neighbor_node] > $dist_using_train) {
+                $neighbor_dists[1][$neighbor_node] = $dist_using_train;
+                $queue->insert([1, $neighbor_node], -($dist_using_train)); // 乗り換えて移動
             }
         }
     }
 }
 
-$hoge = '';
+echo min($neighbor_dists[0][$n - 1], $neighbor_dists[1][$n - 1]) . PHP_EOL;
 
 
 
 
-
+// TODO 20250818 とけたが時間が掛かりすぎ(2頂点ダイクストラ。頂点倍化)
 
