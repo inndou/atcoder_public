@@ -5,11 +5,16 @@
 $ps = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
 //sort($ps); // TODO 並び順は固定
+//$ps_arranges = array_fill(0, $n, 0);
+//for($i = 0; $i < $n; $i++) {
+//    $ps_arranges[$i] = $ps[$i] * (0.9 ** ($n - $i - 1));
+//}
 
 $ans = PHP_INT_MIN;
 $numerator = 0;
 $denominator = 0;
 for($k = 1; $k < $n; $k++) {
+    // TODO 毎回談策だと間に合わない？
     $numerator += $ps[$n - $k] * (0.9 ** ($k - 1));
     $denominator += (0.9 ** ($k - 1));
     $minus = 1200 / sqrt($k);
@@ -17,6 +22,33 @@ for($k = 1; $k < $n; $k++) {
 }
 echo $ans . PHP_EOL;
 
+function dfs(int $index, int $count, $numerator) {
+    global $ps, $n, $k, $numerator_max;
+
+    // 再帰完了条件
+    if($index === $n) { // 全部探索
+        return;
+    }
+    if($count === $k) { // $k個追加
+        $numerator_max = max($numerator_max, $numerator);
+        return;
+    }
+
+    dfs($index, $count, $numerator); // 追加なし
+    dfs($index, $count + 1, $numerator); // 追加あり
+
+}
+
+// TODO $k, $k-1 に対する$numeratorの$dpが必要
+/*
+ * サンプル1
+ * 1000 600 1200 から 2つ
+ * 0.9×1000+1.0×1200
+ * 0.9**2×1000+0.9*600+1.0×1200 3つの場合、このようになるので注意
+ * サンプル2
+ * 600 1000 1200 から 3つ
+ * 0.9**2x600+0.9×1000+1.0×1200
+ */
 
 
 
