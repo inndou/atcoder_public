@@ -15,9 +15,21 @@ while ($stdin = trim(fgets(STDIN))) {
 
 
 $keys = array_keys($edges);
-$combinations = generateAllCombinationsFast($keys, $n - 1);
+$comb = new Combination();
+$combinations = $comb->getCombinationPattern($m, $n - 1);
+//$combinations = generateAllCombinationsFast($keys, $n - 1);
 $ans = PHP_INT_MAX;
 foreach($combinations as $keys) {
+    $counts = [];
+    foreach($keys as $key) {
+        [$u, $v, $w] = $edges[$key];
+        $counts[$u] = true;
+        $counts[$v] = true;
+    }
+    if(count($counts) !== $n) {
+        continue;
+    }
+
     $sum = 0;
     $union_find = new UnionFind($n);
     foreach($keys as $key) {
@@ -103,12 +115,12 @@ function generateAllCombinations(array &$keys, int $k, int $start = 0, array $ke
 
 class UnionFind {
     // 根の頂点数
-    private array $_root_node_sizes;
-    private array $_nood_root_nodes;
+    private array $_root_node_sizes = [];
+    private array $_nood_root_nodes = [];
 
     public function __construct(int $n) {
-        $this->_root_node_sizes = array_fill(0, $n, 1);
-        $this->_nood_root_nodes = array_fill(0, $n, -1);
+//        $this->_root_node_sizes = array_fill(0, $n, 1);
+//        $this->_nood_root_nodes = array_fill(0, $n, -1);
     }
 
     /*
@@ -119,6 +131,7 @@ class UnionFind {
      */
     public function find(int $node): int {
         // 根の場合、自身を戻す
+        $this->_nood_root_nodes[$node] ??= -1;
         if ($this->_nood_root_nodes[$node] == -1) {
             return $node;
         } else { // 根でない場合
@@ -157,6 +170,8 @@ class UnionFind {
 
         // 根の頂点数が多きいものに小さいものを連結(木を低く保つ)
         // (根の頂点数が小さいものの代表値(根)が大きいものになる)
+        $this->_root_node_sizes[$root_x] ??= 1;
+        $this->_root_node_sizes[$root_y] ??= 1;
         if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
             [$root_x, $root_y] = [$root_y, $root_x];
         }
@@ -202,7 +217,34 @@ class UnionFind {
     }
 }
 
+class Combination
+{
+    private $ptn = [];
 
+    public function getCombinationPattern($n, $m)
+    {
+        if ($m === 0) return [];
+        $this->ptn = [];
+        $nm = $n - $m;
+        $arr = [];
+        $this->dfs(0, $n, $arr, $m);
+        return $this->ptn;
+    }
+
+    private function dfs($s, $e, &$arr, $x)
+    {
+        if ($x === 0) {
+            $this->ptn[] = $arr;
+            return;
+        }
+        $ex = $e - $x;
+        for ($i = $s; $i <= $ex; ++$i) {
+            $arr2 = $arr;
+            $arr2[] = $i;
+            $this->dfs($i + 1, $e, $arr2, $x - 1);
+        }
+    }
+}
 
 
 
@@ -211,5 +253,17 @@ class UnionFind {
 //cf. UnionFind
 // unite, getIsUnitedの1つか
 // アイデア、stream
-// アイデア、union findの初期化の修正(毎回コンストラクタで作成しない)
+// アイデア、union findの初期化の修正(毎回コンストラクタで作成しない) // TODO x TLE
+/**
+ * $counts = [];
+ * foreach($keys as $key) {
+ * [$u, $v, $w] = $edges[$key];
+ * $counts[$u] = true;
+ * $counts[$v] = true;
+ * }
+ * if(count($counts) !== $n) {
+ * continue;
+ * }
+ * の部分の足きりを追加して何とか通ったが、かなり不十分(理論上もあまり意味ないはず)
+ */
 
