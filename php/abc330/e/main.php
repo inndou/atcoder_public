@@ -21,23 +21,34 @@ for($j = 0; $j < $q; $j++) {
     [$i, $x] = fscanf(STDIN, "%d %d");
     $i--;
     $a = $as[$i];
+
+    if ($a === $x) {
+        $total_missing = $bit->sum($n - 1);
+        echo ($total_missing === 0 ? $n : $bit->lowerBound(1)) . PHP_EOL;
+        continue;
+    }
+
+    $a_pre = $a_dists[$a];            // 必ず >=1
+    $x_pre = $a_dists[$x] ?? 0;
+
     $as[$i] = $x;
-    $a_dists[$a]--;
-    $a_dists[$x] ??= 0;
-    $a_dists[$x]++;
-    if($a_dists[$a] === 0) { // 減少
-        if($a < $n) {
-            $bit->add($a, 1);
-        }
+    $a_dists[$a] = $a_pre - 1;
+    $a_dists[$x] = $x_pre + 1;
+
+    if ($a < $n && $a_pre > 0 && $a_dists[$a] === 0) {
+        $bit->add($a, +1);
+    }
+    if ($x < $n && $x_pre === 0 && $a_dists[$x] > 0) {
+        $bit->add($x, -1);
     }
 
-    if($a_dists[$x] === 1) { // 増加
-        if($x < $n) {
-            $bit->add($x, -1);
-        }
-    }
 
-    echo $bit->lowerBound(1) . PHP_EOL;
+    $total_missing = $bit->sum($n - 1);
+    if($total_missing === 0) { // 全部埋まっている
+        echo $n . PHP_EOL;
+    } else {
+        echo $bit->lowerBound(1) . PHP_EOL;
+    }
 }
 
 
@@ -98,20 +109,24 @@ class BinaryIndexedTree {
     }
 
     /**
+     * bisect_leftと同じインデックス
      * @param int $value
      * @return int
      */
     public function lowerBound(int $value): int {
+        if ($value <= 0) return 0;
+        if ($this->sum($this->_n - 1) < $value) return $this->_n; // 総和未満は n
+
         $i = 1;
-        // $n以下の最小の 2 のべき乗
-        while (($i << 1) <= $this->_n) {
-            $i <<= 1;
+        // $n以下の最小の2 ** 〇
+        while ($i * 2 <= $this->_n) {
+            $i *= 2;
         }
 
         $index_pre = 0;
-        for ($step = $i; $step > 0; $step >>= 1) {
+        for ($step = $i; $step > 0; $step = intdiv($step, 2)) {
             $index_cur = $index_pre + $step;
-            if ($index_cur <= $this->_n && $this->_trees[$index_cur] < $value) {
+            if ($index_cur <= $this->_n && $this->_trees[$index_cur] < $value) { // 値が最小値を超えた場合、スキップ
                 $value -= $this->_trees[$index_cur];
                 $index_pre = $index_cur;
             }
@@ -294,5 +309,6 @@ class BinaryIndexedTree {
 //    }
 //}
 
-// TODO 20250831 mexはaの値がどんなに大きくても$n以下にはならない
+// TODO 20250831 mexはaの値がどんなに大きくても$n以下にはならない 事前の値を控える カウント更新 bit更新ができてなかったので x === a かつその値がもともと1個の場合にエラーが発生していた
+
 

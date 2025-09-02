@@ -25,7 +25,7 @@ echo $global_keys[$x - 1] . PHP_EOL;
 
 function dfs($depth, $keys)
 {
-    global $global_keys, $n, $k, $ss;
+    global $global_keys, $n, $k, $maps;
 
     if ($depth === $k + 1) {
         return;
@@ -33,7 +33,7 @@ function dfs($depth, $keys)
     if ($depth === $k){
         $ans_can = '';
         foreach ($keys as $key_value) {
-            $ans_can .= $ss[$key_value];
+            $ans_can .= $maps[$key_value];
         }
         $global_keys[] = $ans_can;
     }

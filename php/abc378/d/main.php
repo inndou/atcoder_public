@@ -21,13 +21,13 @@ for($y = 0; $y < $h; $y++) {
 }
 echo $ans . PHP_EOL;
 function dfs(int $y, int $x, array $path_set) {
-    global $maps, $h, $w, $k, $ys, $ss, $ans;
+    global $maps, $h, $w, $k, $ys, $maps, $ans;
 
     // 再帰完了条件
 
     for($dir = 0; $dir < 4; $dir++) {
         $neighbor_y = $y + $ys[$dir];
-        $neighbor_x = $x + $ss[$dir];
+        $neighbor_x = $x + $maps[$dir];
 
         // 範囲外
         if ($neighbor_y < 0 | $neighbor_y >= $h | $neighbor_x < 0 | $neighbor_x >= $w) {
