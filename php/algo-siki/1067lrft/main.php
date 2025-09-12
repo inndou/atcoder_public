@@ -16,7 +16,7 @@ for($i = 0; $i < $n; $i++) {
     $lrs[] = [$l, $r];
 }
 
-dfs(0);
+dfsA(0);
 
 # -1 の場合、子がない
 function dfs(int $node): void
@@ -28,8 +28,8 @@ function dfs(int $node): void
         return;
     }
 
-    dfs($lrs[$node][0]);
+    dfsA($lrs[$node][0]);
     echo $node . PHP_EOL;
-    dfs($lrs[$node][1]);
+    dfsA($lrs[$node][1]);
 }
 
