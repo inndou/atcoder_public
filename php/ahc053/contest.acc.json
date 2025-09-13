@@ -1,0 +1,20 @@
+{
+  "contest": {
+    "id": "ahc053",
+    "title": "12th Asprova Programming Contest（AtCoder Heuristic Contest 053）",
+    "url": "https://atcoder.jp/contests/ahc053"
+  },
+  "tasks": [
+    {
+      "id": "ahc053_a",
+      "label": "A",
+      "title": "Random Sum Game",
+      "url": "https://atcoder.jp/contests/ahc053/tasks/ahc053_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    }
+  ]
+}

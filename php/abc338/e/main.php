@@ -24,8 +24,8 @@ if(count($starts) !== 2) {
     exit;
 }
 
-// TODO 15分
 // スタートをわかりやすい方にする
+$start_values = $starts[0];
 if($starts[0][0] === 0 || $starts[0][1] === 0) {
     $start_values = $starts[1];
 }
@@ -66,3 +66,10 @@ while(true) {
 }
 
 echo 'No' . PHP_EOL;
+
+
+// TODO 20250913 (1,2), (3,4), (5,6) の場合、非交差 このパターンと平行ないくつかの線の組合せもありうる
+// TODO 円を切り開いて、交点があるか考える(円の弦のよくあるパターン)。その後スタックによって判断
+// TODO @see https://atcoder.jp/contests/abc338/editorial/9172
+
+
