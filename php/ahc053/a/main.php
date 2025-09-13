@@ -14,64 +14,68 @@ $as = array_fill(0, $n, 0);
 for($i = 0; $i < $m; ++$i) {
     $as[$i + 450] = $l;
 }
-
-$rest = pow(10, 14) + pow(10, 13);
-
-for($i = 0; $i < $m * 9; ++$i) { // のこり9個ずつ
-    $as[$i] = intval($rest / 9 / 50);
+// 調整用の階段
+$gap = pow(10, 12) * 4;
+for($i = 0; $i < $m; ++$i) {
+    $as[$i + 400] = $gap / 50 * ($i + 1);
 }
 
+$rest = pow(10, 14);
 
-//$as = [];
-//// $asの作成
-//for($i = 0; $i < $m; $i++){
-//    $as = array_merge(
-//        $as,
-//        array_fill(
-//            0,
-//            10,
-//            pow(10, 14) - 2 * pow(10, 11) + 8 * pow(10, 9) * $i,
-//        )
-//    );
-//}
-//for($i = 0; $i < $n; $i++) {
-//    $as[] = intval((($u - $l) / 2 + $l) / 10);
-//}
+
+for($i = 0; $i < $m * 8; ++$i) { // のこり8個ずつ
+    $as[$i] = random_int(0, intval($rest * 0.12 / 8 / 50)); // 乱数に変更
+}
+rsort($as);
+
 echo implode(' ', $as) . PHP_EOL;
 
 $stdin = trim(fgets(STDIN));
 $bs = array_map('intval', explode(' ', $stdin));
 
-//for($i = 0; $i < $m; ++$i) {
-//    $bs[$i] -= $l;
-//}
 // --------------------- $anss -----------------------------
 // $bs から下限を引く
 $anss = array_fill(0, $n, 0);
 for($i = 0; $i < $m; ++$i) {
-    $anss[450 + $i] = $i + 1;
+    $anss[$i] = $i + 1;
     $bs[$i] -= $l;
 }
 
-$i = 0;
-$j = 0; // 尺取り法
-while(true) {
-    while($j < $m * 9 && abs($bs[$j]) > abs($bs[$j] -  $as[$i])) {
-        $anss[$i] = $j + 1;
-        $bs[$j] -= $as[$i];
-        $i++;
-        if($i >= 450) break 2;
+$k = 0;
+for($i = 0; $i < $m; ++$i) {
+    if($i === 49) {
+        $hoge = '';
     }
+    $is_first_cnt = 0;
+    while(true) {
+        $b = $bs[$i];
+        $diff_min = $b;
+        $diff_min_key = -1;
+        for ($j = 0; $j < $n; ++$j) {
+            if($anss[$j] !== 0) continue; // すでに使われている
+            $a = $as[$j];
+            if (
+                ($is_first_cnt < 5 && $diff_min > abs($b - $a) && $b - $a >= 0)
+                || ($is_first_cnt >= 5  && $diff_min > abs($b - $a))
+            ) {
+                $diff_min = abs($b - $a);
+                $diff_min_key = $j;
+            }
+        }
 
-    $j++;
-    if($j >= 50) break;
+        if ($diff_min_key === -1) {
+            break;
+        }
+
+        $bs[$i] -= $as[$diff_min_key];
+        $anss[$diff_min_key] = $i + 1;
+        $k++;
+        $is_first_cnt++;
+
+        if ($k >= 450) break;
+    }
 }
 
-
-//$anss = [];
-//for($i = 0; $i < $n; $i++) {
-//    $anss[] = intdiv($i, 10) + 1;
-//}
 echo implode(' ', $anss) . PHP_EOL;
 
 
