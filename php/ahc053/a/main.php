@@ -15,7 +15,7 @@ for($i = 0; $i < $m; ++$i) {
     $as[$i + 450] = $l;
 }
 
-$rest = pow(10, 14);
+$rest = pow(10, 14) + pow(10, 13);
 
 for($i = 0; $i < $m * 9; ++$i) { // のこり9個ずつ
     $as[$i] = intval($rest / 9 / 50);
@@ -49,7 +49,7 @@ $bs = array_map('intval', explode(' ', $stdin));
 // $bs から下限を引く
 $anss = array_fill(0, $n, 0);
 for($i = 0; $i < $m; ++$i) {
-    $anss[450 + $i] = $i;
+    $anss[450 + $i] = $i + 1;
     $bs[$i] -= $l;
 }
 
@@ -57,7 +57,7 @@ $i = 0;
 $j = 0; // 尺取り法
 while(true) {
     while($j < $m * 9 && abs($bs[$j]) > abs($bs[$j] -  $as[$i])) {
-        $anss[$i] = $j;
+        $anss[$i] = $j + 1;
         $bs[$j] -= $as[$i];
         $i++;
         if($i >= 450) break 2;
