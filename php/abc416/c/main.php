@@ -25,12 +25,12 @@ echo $global_keys[$x - 1] . PHP_EOL;
 
 function dfs($depth, $keys)
 {
-    global $global_keys, $n, $k, $maps;
+    global $global_keys, $n, $num_in_shop_max, $maps;
 
-    if ($depth === $k + 1) {
+    if ($depth === $num_in_shop_max + 1) {
         return;
     }
-    if ($depth === $k){
+    if ($depth === $num_in_shop_max){
         $ans_can = '';
         foreach ($keys as $key_value) {
             $ans_can .= $maps[$key_value];

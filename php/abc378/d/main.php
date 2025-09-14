@@ -21,7 +21,7 @@ for($y = 0; $y < $h; $y++) {
 }
 echo $ans . PHP_EOL;
 function dfs(int $y, int $x, array $path_set) {
-    global $maps, $h, $w, $k, $ys, $maps, $ans;
+    global $maps, $h, $w, $num_in_shop_max, $ys, $maps, $ans;
 
     // 再帰完了条件
 
@@ -45,7 +45,7 @@ function dfs(int $y, int $x, array $path_set) {
         }
 
         // $kマス移動
-        if (count($path_set) === $k) {
+        if (count($path_set) === $num_in_shop_max) {
             $ans++;
             continue;
         }

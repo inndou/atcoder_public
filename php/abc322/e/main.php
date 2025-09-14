@@ -58,13 +58,13 @@ function change6to10(string $n): int {
 }
 
 function calculateAdd(int $x, int $y) {
-    global $k, $p;
+    global $num_in_shop_max, $p;
     $result = '';
     $x6 = base_convert($x, 10, ($p + 1));
-    $x6 = str_pad($x6, $k, '0', STR_PAD_LEFT);
+    $x6 = str_pad($x6, $num_in_shop_max, '0', STR_PAD_LEFT);
     $y6 = base_convert($y, 10, ($p + 1));
-    $y6 = str_pad($y6, $k, '0', STR_PAD_LEFT);
-    for($i = 0; $i < $k; $i++) {
+    $y6 = str_pad($y6, $num_in_shop_max, '0', STR_PAD_LEFT);
+    for($i = 0; $i < $num_in_shop_max; $i++) {
         $digit = $x6[$i] + $y6[$i];
         if($digit > $p) {
             $digit = $p;

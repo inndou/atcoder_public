@@ -23,13 +23,13 @@ for($k = 1; $k < $n; $k++) {
 echo $ans . PHP_EOL;
 
 function dfs(int $index, int $count, $numerator) {
-    global $ps, $n, $k, $numerator_max;
+    global $ps, $n, $num_in_shop_max, $numerator_max;
 
     // 再帰完了条件
     if($index === $n) { // 全部探索
         return;
     }
-    if($count === $k) { // $k個追加
+    if($count === $num_in_shop_max) { // $k個追加
         $numerator_max = max($numerator_max, $numerator);
         return;
     }
