@@ -24,7 +24,7 @@ $rest = pow(10, 14);
 
 
 for($i = 0; $i < $m * 8; ++$i) { // のこり8個ずつ
-    $as[$i] = random_int(0, intval($rest * 0.12 / 8 / 50)); // 乱数に変更
+    $as[$i] = random_int(0, intval($rest * 0.10 / 8 / 50)); // 乱数に変更
 }
 rsort($as);
 
