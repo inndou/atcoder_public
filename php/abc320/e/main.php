@@ -38,5 +38,5 @@ foreach ($member_weights as $member => $weight) {
 }
 
 
-// 20250823 ok 方針にぶれあり 面白い問題
+// TODO 20250823 ok 方針にぶれあり 面白い問題
 

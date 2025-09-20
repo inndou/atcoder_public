@@ -57,13 +57,14 @@ while ($queue_player0->isEmpty() === false) {
         }
 
         // 探索済み
+        $neighbor_node = packNode($n, $y0_cur, $x0_cur) * $n * $n + packNode($n, $y1_cur, $x1_cur);
         if(
-            isset($visiteds[packNode($n, $y0_cur, $x0_cur) * $n * $n + packNode($n, $y1_cur, $x1_cur)]) === true
-            && $visiteds[packNode($n, $y0_cur, $x0_cur) * $n * $n + packNode($n, $y1_cur, $x1_cur)] === true
+            isset($visiteds[$neighbor_node]) === true
+            && $visiteds[$neighbor_node] === true
         ) {
             continue;
         }
-        $visiteds[packNode($n, $y0_cur, $x0_cur) * $n * $n + packNode($n, $y1_cur, $x1_cur)] = true;
+        $visiteds[$neighbor_node] = true;
 
         $queue_player0->enqueue([$y0_cur, $x0_cur]);
         $queue_player1->enqueue([$y1_cur, $x1_cur]);

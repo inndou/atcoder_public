@@ -43,7 +43,12 @@
       "id": "abc341_e",
       "label": "E",
       "title": "Alternating String",
-      "url": "https://atcoder.jp/contests/abc341/tasks/abc341_e"
+      "url": "https://atcoder.jp/contests/abc341/tasks/abc341_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc341_f",
