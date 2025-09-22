@@ -38,7 +38,12 @@
       "id": "abc337_e",
       "label": "E",
       "title": "Bad Juice",
-      "url": "https://atcoder.jp/contests/abc337/tasks/abc337_e"
+      "url": "https://atcoder.jp/contests/abc337/tasks/abc337_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc337_f",
