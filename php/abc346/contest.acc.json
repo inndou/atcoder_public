@@ -48,7 +48,12 @@
       "id": "abc346_e",
       "label": "E",
       "title": "Paint",
-      "url": "https://atcoder.jp/contests/abc346/tasks/abc346_e"
+      "url": "https://atcoder.jp/contests/abc346/tasks/abc346_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc346_f",

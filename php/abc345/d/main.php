@@ -49,21 +49,26 @@ function dfs(array $tile_indexes, array $grids, array $results) {
         $has_failure = false;
         for($i = 0; $i < 2; $i++) {
             // 縦横入れ替え
-            if($i === 1) [$abs[$tile_index][1], $abs[$tile_index][0]] = [$abs[$tile_index][0], $abs[$tile_index][1]];
+            if($i === 1) {
+                if($abs[$tile_index][1] === $abs[$tile_index][0]) {
+                    continue;
+                }
+                [$abs[$tile_index][1], $abs[$tile_index][0]] = [$abs[$tile_index][0], $abs[$tile_index][1]];
+            }
             // 埋める
-            $results = fillGrids($abs[$tile_index][0], $abs[$tile_index][1], $grids);
+            [$results, $grid_tmps] = fillGrids($abs[$tile_index][0], $abs[$tile_index][1], $grids);
             if(count($results) !== 0) {
                 if ($results['is_success'] === true) {
-                    dfs($tile_rests, $results['grid'], $results);
+                    dfs($tile_rests, $grid_tmps, $results);
                 } else {
                     $has_failure = true;
                 }
             }
         }
 
-        if($has_failure === false) { // 今回のタイルは使用しない
-            dfs($tile_rests, $grids, ['y' => -1, 'x' => -1, 'is_success' => false]);
-        }
+//        if($has_failure === false) { // 今回のタイルは使用しない
+//            dfs($tile_rests, $grids, ['y' => -1, 'x' => -1, 'is_success' => false]);
+//        }
     }
 }
 echo 'No' . PHP_EOL;
@@ -86,41 +91,24 @@ function fillGrids(int $tile_h, int $tile_w, array $grids): array {
                         // 4重ループの用で実際には2重ループの計算量である
                         // 範囲外
                         if($i + $k >= $h || $j + $l >= $w ) {
-                            return ['y' => $i, 'x' => $j, 'is_success' => false, 'grid' => []];
+                            return [['y' => $i, 'x' => $j, 'is_success' => false], []];
                         }
 
                         // 探索済み
                         if($grids[$i + $k][$j + $l] === true) {
-                            return ['y' => $i, 'x' => $j, 'is_success' => false, 'grid' => []];
+                            return [['y' => $i, 'x' => $j, 'is_success' => false], []];
                         }
 
                         $grids[$i + $k][$j + $l] = true;
                     }
                 }
-                return ['y' => $i, 'x' => $j, 'is_success' => true, 'grid' => $grids];
+                return [['y' => $i, 'x' => $j, 'is_success' => true], $grids];
             }
         }
     }
     return []; // 完成済み
 }
 
-/**
- * 空にする
- * @param int $tile_h
- * @param int $tile_w
- * @param array $grids
- * @param array $results
- */
-function vacateGrids(int $tile_h, int $tile_w, array &$grids, array $results): void {
-    global $h, $w;
-    for($i = $results['y']; $i < $tile_h; $i++) {
-        for($j = $results['x']; $j < $tile_w; $j++) {
-            // fillGridsのis_successがfalseの場合、途中まで入っていることあり
-            if($i >= $h || $j >= $w) continue;
-            $grids[$i][$j] = false;
-        }
-    }
-}
 
 
 
@@ -134,3 +122,4 @@ function vacateGrids(int $tile_h, int $tile_w, array &$grids, array $results): v
 
 // TODO 左上の空きマスに置けるパタンは7 * 2 = 14パタン(14!! = 2 ** 7 * 7! = 640000) これ掛ける 10 * 10 マス
 // TODO 実装方法はdfs 又は 2 ** 7 とgeneratePermutationで全探索
+// TODO 使用しないタイルのdfsを追加していて、これでtleとなった(全探索ですでに考慮されている)

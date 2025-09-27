@@ -8,19 +8,32 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$m = 0;
-$mul = 1;
-while($mul <= $n) {
-    $mul *= 2;
-    $m++;
-}
+//$m = 0;
+//$mul = 1;
+//while($mul <= $n) {
+//    $mul *= 2;
+//    $m++;
+//}
+
+$m = intval(ceil(log($n, 2)));
+
+
+
 
 echo $m . PHP_EOL;
 
-$as = [ // TODO
-    [2, 1, 2],
-    [1, 2],
-];
+
+$as = array_fill(0, $m, []);
+// 桁ごとに渡す
+for($i = 0; $i < $n; ++$i) { // juice
+    $bit = base_convert($i, 10, 2);
+    $bit = str_pad($bit, $m, 0, STR_PAD_LEFT);
+    for($j = 0; $j < $m; ++$j) { // friend
+        if($bit[$j] === '1') {
+            $as[$j][] = $i + 1;
+        }
+    }
+}
 
 foreach($as as $a_values) {
     echo count($a_values) . ' ' . implode(' ', $a_values) . '' . PHP_EOL;
@@ -28,9 +41,25 @@ foreach($as as $a_values) {
 
 [$s] = fscanf(STDIN, "%s");
 
-$ans = 1; // TODO
+for($i = 0; $i < $n; ++$i) { // juice
+    $bit = base_convert($i, 10, 2);
+    $bit = str_pad($bit, $m, 0, STR_PAD_LEFT);
+    if($bit === $s) {
+        echo $i + 1 . PHP_EOL;
+    }
+}
 
-echo $ans . PHP_EOL;
 
 
-// TODO フェニック木
+
+// TODO 20250926 考察 juice 10111 の各桁をそれぞれの人に対応。logのbaseに2を入れ忘れないようにする
+
+
+
+
+
+
+
+
+
+

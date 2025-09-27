@@ -248,7 +248,7 @@ class Combination
 
 
 
-// TODO 20250830 28C7 の組合せ(generateCom)で ok
+// TODO 20250830 28C7 = 1184040 の組合せ(generateCom)が全域木になっているかで ok
 //N ^(N -2)
 //cf. UnionFind
 // unite, getIsUnitedの1つか
