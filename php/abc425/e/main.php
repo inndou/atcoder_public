@@ -20,13 +20,41 @@ for($i = 0; $i < $t; $i++) {
     for($j = 0; $j < $n; $j++) {
         $c = $cs[$j];
         $denominator = factorial($c, $m);
-        if(isPrime($m) === true) {
-            $numerator = $numerator * power($denominator, $m - 2, $m) % $m;
-        } else {
-            $numerator = ($numerator / $denominator) % $m;
-        }
+//        if(isPrime($m) === true) {
+//            $numerator = $numerator * power($denominator, $m - 2, $m) % $m;
+//        } else {
+            $numerator = $numerator * modinv($denominator, $m) % $m;
+//        }
     }
     echo $numerator . PHP_EOL;
+}
+
+function modinv($a, $m) {
+    // gcd(a, m) = 1 でないと逆元は存在しない
+    if (gmp_gcd($a, $m) != 1) return null;
+
+     // φ(m)
+    $phi = calculatePhi($m);
+    return gmp_intval(gmp_powm($a, $phi - 1, $m));
+}
+
+function calculatePhi(int $n): int     {
+    $result = $n;
+
+    // 素数を求めるてそれごとに処理する
+    for ($divisor = 2; $divisor * $divisor <= $n; $divisor++) {
+        if ($n % $divisor == 0) {
+            while ($n % $divisor == 0) {
+                $n /= $divisor;
+            }
+            $result -= intdiv($result, $divisor);
+        }
+    }
+
+    if ($n > 1) {  // その数自体のみのとき
+        $result -= intdiv($result, $n);
+    }
+    return $result;
 }
 
 function combination ($n, $r, $mod): int {
