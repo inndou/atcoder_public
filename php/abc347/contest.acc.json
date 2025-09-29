@@ -38,7 +38,12 @@
       "id": "abc347_e",
       "label": "E",
       "title": "Set Add Query",
-      "url": "https://atcoder.jp/contests/abc347/tasks/abc347_e"
+      "url": "https://atcoder.jp/contests/abc347/tasks/abc347_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc347_f",

@@ -60,6 +60,11 @@ if($b_change_one_count > 0) {
     $b_bit = str_repeat('1', abs($b_change_one_count)) . $b_bit;
 }
 
+if ($a_repeat_number > 60 - $pop_count) {
+    echo "-1" . PHP_EOL;
+    exit;
+}
+
 //echo $a_bit . PHP_EOL;
 //echo $b_bit . PHP_EOL;
 echo base_convert($a_bit, 2, 10) . ' ' . base_convert($b_bit, 2, 10) . PHP_EOL;
@@ -76,8 +81,8 @@ function arrangeBit(string $char_bit, int $start_pop_count, $end_pop_count, $cha
         } else {
             if($change_one_count > 0) {
                 $char_bit[$i] = '1';
+                $change_one_count--;
             }
-            $change_one_count--;
         }
     }
     return [$char_bit, $change_one_count];
@@ -90,3 +95,4 @@ function arrangeBit(string $char_bit, int $start_pop_count, $end_pop_count, $cha
 // TODO 20250727
 // TODO 111 ^ 1111000 は xorが127 (先頭につける場合は、同じ桁数つける)
 // TODO 先頭につけた場合、2 ** 60 を超える場合がある(なるべく中の0を1にする)
+// TODO それでも2 ** 60 を超える場合、-1を出力する
