@@ -26,16 +26,16 @@ $node_bools = array_filter($node_bools, fn($v) => $v === true);
 echo count($node_bools) . PHP_EOL;
 
 function dfs($node) {
-    global $graphs, $v_some, $visiteds, $node_bools;
+    global $graphs, $v_some, $useds, $node_bools;
 
     // 再帰完了条件
     $result = false;
     foreach($graphs[$node] as $neighbor_node) {
         // 探索済み
-        if($visiteds[$neighbor_node] === true) {
+        if($useds[$neighbor_node] === true) {
             continue;
         }
-        $visiteds[$neighbor_node] = true;
+        $useds[$neighbor_node] = true;
 
         $result_tmp = dfs($neighbor_node);
         if($result_tmp === true) { // 帰りがけにチェック

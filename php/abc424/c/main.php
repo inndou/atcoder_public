@@ -36,18 +36,18 @@ foreach($visiteds as $visited) {
 echo $ans . PHP_EOL;
 
 function dfs(int $node) {
-    global $graphs, $visiteds;
+    global $graphs, $useds;
 
     if(isset($graphs[$node]) === false) {
         return;
     }
     foreach($graphs[$node] as $neighbor_node) {
         // 探索済み
-        if ($visiteds[$neighbor_node] === true) {
+        if ($useds[$neighbor_node] === true) {
             continue;
         }
 
-        $visiteds[$neighbor_node] = true;
+        $useds[$neighbor_node] = true;
         dfs($neighbor_node);
     }
 }

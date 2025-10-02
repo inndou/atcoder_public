@@ -34,7 +34,7 @@ for ($y = 0; $y < $h; $y++) {
 echo $ans . PHP_EOL;
 
 function dfs($y, $x) {
-    global $maps, $visiteds, $adjacent_ys, $adjacent_xs, $h, $w;
+    global $maps, $useds, $adjacent_ys, $adjacent_xs, $h, $w;
 
     for($i = 0; $i < 8; $i++) {
         $neighbor_y = $adjacent_ys[$i] + $y ;
@@ -51,12 +51,12 @@ function dfs($y, $x) {
         }
 
         // 探索済み
-        if($visiteds[$neighbor_y][$neighbor_x] === true) {
+        if($useds[$neighbor_y][$neighbor_x] === true) {
             continue;
         }
 
 
-        $visiteds[$neighbor_y][$neighbor_x] = true;
+        $useds[$neighbor_y][$neighbor_x] = true;
         dfs($neighbor_y, $neighbor_x);
     }
 }

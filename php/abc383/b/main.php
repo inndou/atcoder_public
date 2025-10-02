@@ -49,7 +49,7 @@ for($i = 0; $i < $h; $i++) {
 
 
 function countFloor($i, $j): int {
-    global $maps, $h, $w, $visiteds ;
+    global $maps, $h, $w, $useds ;
 
     // 範囲外
     if($i < 0 || $i >= $h || $j < 0 || $j >= $w ) {
@@ -57,10 +57,10 @@ function countFloor($i, $j): int {
     }
 
     // 探索済み
-    if($visiteds[$i][$j] === true) {
+    if($useds[$i][$j] === true) {
         return 0;
     }
-    $visiteds[$i][$j] = true;
+    $useds[$i][$j] = true;
 
     // 床
     if($maps[$i][$j] === '#') {
