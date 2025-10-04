@@ -13,7 +13,7 @@ $states = array_fill(0, 3, array_fill(0, 3, 0));
 
 /**
  * @param array $states 1: 今の手番の人, -1:次の手番の人, 0: 空きマス
- * @return bool その状態から次の手番の人が勝てるか？
+ * @return bool その状態から次の手番の人が勝てるかが戻ってくる
  * @throws Exception
  */
 function dfs(array $states): bool {
@@ -30,6 +30,7 @@ function dfs(array $states): bool {
     }
     if($is_completed === true) {
         // スコアによる勝利判定
+        // 反転させているので今の手番の人が勝てるか
         $score = 0;
         for($i = 0; $i < $n; $i++) {
             for($j = 0; $j < $n; $j++) {
