@@ -9,57 +9,80 @@ $bs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
-$segment_tree = new SegmentTree($n);
+$bit = new BinaryIndexedTree($n);
 $a_pre = $as[0];
-$segment_tree->update(0, $as[0]);
+$bit->add(0, $as[0]);
 for($i = 1; $i < $n; $i++) {
     $a_cur = $as[$i];
     $add = $a_cur - $a_pre;
-    $segment_tree->update($i, $add);
+    $bit->add($i, $add);
     $a_pre = $a_cur;
 }
-echo $segment_tree->query(0, 1, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-echo $segment_tree->query(0, 2, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-echo $segment_tree->query(0, 3, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-echo $segment_tree->query(0, 4, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-echo $segment_tree->query(0, 5, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-echo PHP_EOL;
+//echo $bit->sum(0) . PHP_EOL;
+//echo $bit->sum(1) . PHP_EOL;
+//echo $bit->sum(2) . PHP_EOL;
+//echo $bit->sum(3) . PHP_EOL;
+//echo $bit->sum(4) . PHP_EOL;
+//echo PHP_EOL;
 for($i = 0; $i < $m; $i++) {
     $b_pos = $bs[$i];
     // $b_cur を全部取得
-    $x = $segment_tree->query(0, $b_pos + 1, 1, 0, $segment_tree->getLeafSize());
+    $x = $bit->sum($b_pos);
 
     // $b_cur を0に変更
-    $segment_tree->update($b_pos, -$x); // TODO 現在地の取得とマイナス
-    $segment_tree->update($b_pos + 1, +$x);
+    if($b_pos === $n - 1) {
+        $bit->add($b_pos, -$x);
+    } else {
+        $bit->add($b_pos, -$x);
+        $bit->add($b_pos + 1, $x);
+    }
 
-    echo $segment_tree->query(0, 1, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 2, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 3, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 4, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 5, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo PHP_EOL;
+//    echo $bit->sum(0) . PHP_EOL;
+//    echo $bit->sum(1) . PHP_EOL;
+//    echo $bit->sum(2) . PHP_EOL;
+//    echo $bit->sum(3) . PHP_EOL;
+//    echo $bit->sum(4) . PHP_EOL;
+//    echo PHP_EOL;
 
-    $start_pos = ($x) % $n;
-    $start = $segment_tree->query($start_pos, $start_pos + 1, 1, 0, $segment_tree->getLeafSize());
-    $segment_tree->update($start_pos, $start + 1);
+    // 周回
+//    if($x % $n === 0) {
+//        $round = intdiv($x, $n) - 1;
+//    } else {
+        $round = intdiv($x, $n);
+//    }
+    if ($round > 0) {
+        $bit->add(0, $round);
+    }
 
-    $end_pos = ($x + $b_pos) % $n;
-    $end = $segment_tree->query($end_pos, $end_pos + 1, 1, 0, $segment_tree->getLeafSize());
-    $segment_tree->update($end_pos, $end - 1);
+    // 残り
+    $start_pos = ($b_pos + 1) % $n;
+    $end_pos = ($x + $b_pos + 1) % $n;
+    if($start_pos < $end_pos) {
+        $bit->add($start_pos, 1);
+        $bit->add($end_pos, -1);
+    } else if($start_pos === $end_pos) {
+    } else {
+        $bit->add(0, 1);
+        $bit->add($end_pos, -1);
 
-    echo "{$b_pos}:{$x} - {$start_pos} - {$end_pos}" . PHP_EOL;
-    // imos ループをカウントする パターン分け + $b_cur // $n 全部+
+        $bit->add($start_pos, 1);
+    }
 
-    echo $segment_tree->query(0, 1, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 2, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 3, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 4, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo $segment_tree->query(0, 5, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
-    echo PHP_EOL;
-    exit;
+//    echo "{$b_pos}:{$x} - {$start_pos} - {$end_pos}" . PHP_EOL;
+//    echo $bit->sum(0) . PHP_EOL;
+//    echo $bit->sum(1) . PHP_EOL;
+//    echo $bit->sum(2) . PHP_EOL;
+//    echo $bit->sum(3) . PHP_EOL;
+//    echo $bit->sum(4) . PHP_EOL;
+//    echo PHP_EOL;
+//    exit;
 }
 
+$anss = [];
+for($i = 0; $i < $n; $i++) {
+    $anss[] = $bit->sum($i);
+}
+echo implode(' ', $anss) . PHP_EOL;
 
 
 
@@ -76,98 +99,79 @@ for($i = 0; $i < $m; $i++) {
 
 
 
-
-
-class SegmentTree
-{
-    private int $_leaf_size;
+class BinaryIndexedTree {
+    private int $_n;
     private array $_trees;
 
+    public function __construct(int $n) {
+        $this->_n = $n;
+        // 1-indexed
+        $this->_trees = array_fill(1, $n, 0);
+    }
+
     /**
+     * @see https://qiita.com/iorn121/items/d3c24c4d4b014531b782
+     * @param int $pos
+     * @param int $value
+     * @return void
+     */
+    public function add(int $pos, int $value): void {
+        // 次に更新すべきindexを計算
+        // -$indexは、$indexをビット反転して +1(ex. 110 → 001 → 010, 1100 → 0011 → 0100)
+        // $index & -$index(ex. 110 & 010 → 010, 1100 & 0100 → 0100)
+        // $index & -$index は $indexの1ビットの最下位を返す
+        // (そのビットの大きさだけジャンプ)
+        for ($index = $pos + 1; $index <= $this->_n; $index += $index & -$index) {
+            $this->_trees[$index] += $value;
+        }
+    }
+
+    /**
+     * @see https://qiita.com/iorn121/items/d3c24c4d4b014531b782
+     * @param int $right_pos
      * @return int
      */
-    public function getLeafSize(): int
-    {
-        return $this->_leaf_size;
-    }
-
-
-    /**
-     * @param int $n
-     */
-    public function __construct(int $n)
-    {
-        $this->_leaf_size = 1;
-        while ($this->_leaf_size < $n) {
-            $this->_leaf_size *= 2;
+    public function sum(int $right_pos): int {
+        if($right_pos < 0) {
+             return 0;
         }
-
-        // 完全二分木(1-indexed)
-        $tree_size = $this->_leaf_size * 2 - 1;
-        $this->_trees = array_fill(1, $tree_size, 0);
-    }
-
-    /**
-     * @param int $leaf_pos
-     * @param int $leaf_value
-     */
-    public function update(int $leaf_pos, int $leaf_value): void
-    {
-        // 初期値
-        $child_pos = $leaf_pos + $this->_leaf_size;
-        $this->_trees[$child_pos] = $leaf_value;
-
-        while ($child_pos> 1) {
-            // 完全二分木類似(1-indexed)
-            $parent_pos = intdiv($child_pos, 2);
-
-            // 子の値を反映して上昇
-            $child_left_pos = $parent_pos * 2;
-            $child_right_pos = $parent_pos * 2 + 1;
-            $parent_value = $this->_trees[$child_left_pos] + $this->_trees[$child_right_pos];
-            $this->_trees[$parent_pos] = $parent_value;
-
-            $child_pos = $parent_pos;
+        $sum = 0;
+        // 次に更新すべきindexを計算
+        for ($index = $right_pos + 1; $index >= 1; $index -= $index & -$index) {
+            $sum += $this->_trees[$index];
         }
+        return $sum;
     }
 
+
     /**
-     * 区間クエリの実行
-     * @param int $leaf_left_pos
-     * @param int $leaf_right_pos
-     * @param int $segment_root_pos
-     * @param int $segment_left_pos
-     * @param int $segment_right_pos
+     * bisect_leftと同じインデックス
+     * @param int $value
      * @return int
      */
-    public function query(
-        int $leaf_left_pos,
-        int $leaf_right_pos,
-        int $segment_root_pos,
-        int $segment_left_pos,
-        int $segment_right_pos
-    ): int {
-        // 全部含まない
-        if ($leaf_right_pos <= $segment_left_pos || $segment_right_pos <= $leaf_left_pos) {
-            return 0;
+    public function lowerBound(int $value): int {
+        $i = 1;
+        // $n以下の最小の2 ** 〇
+        while ($i * 2 <= $this->_n) {
+            $i *= 2;
         }
 
-        // 全部含む
-        if ($leaf_left_pos <= $segment_left_pos && $segment_right_pos <= $leaf_right_pos) {
-            return $this->_trees[$segment_root_pos];
+        // 二分探索
+        $index_pre = 0;
+        for ($step = $i; $step > 0; $step = intdiv($step, 2)) {
+            $index_cur = $index_pre + $step;
+            if ($index_cur <= $this->_n && $this->_trees[$index_cur] < $value) { // 値が最小値を超えた場合、スキップ(さらに1/2の探索となる)
+                $value -= $this->_trees[$index_cur];
+                $index_pre = $index_cur;
+            }
         }
-
-        // 再帰処理
-        // intdivは数学的にはいらないが、計算上の浮動小数点の防止のために設定
-        $segment_middle_pos = intdiv($segment_left_pos + $segment_right_pos, 2);
-        $left = $this->query($leaf_left_pos, $leaf_right_pos, $segment_root_pos * 2, $segment_left_pos, $segment_middle_pos);
-        $right = $this->query($leaf_left_pos, $leaf_right_pos, $segment_root_pos * 2 + 1, $segment_middle_pos, $segment_right_pos);
-
-        return $left + $right;
+        return $index_pre;
     }
 }
 
+
+
 // TODO 20250926 考察 bidにimos法で東郎くして、区間和で取得
-// TODO 20250926 区間加算・点取得のsegtreeの作成・遅延segtree
+// TODO 周回 + 残り2パターン
 
 

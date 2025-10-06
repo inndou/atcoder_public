@@ -31,7 +31,7 @@ for($i = 0; $i < $t; $i++) {
             $cnt = 1;
             $start_pos = $j;
         }
-        if($cnt > $longest_cnt) {
+        if($start_pos !== 0 && $j !== $n - 1 && $cnt > $longest_cnt) {
             $longest_cnt = $cnt;
             $longest_start_pos = $start_pos;
             $longest_end_pos = $j;
@@ -40,19 +40,14 @@ for($i = 0; $i < $t; $i++) {
         $s_pre = $s_cur;
     }
 
-    if($longest_cnt === $n) { // 枝切り
+    if($longest_cnt === $n || $longest_cnt === 0) { // 枝切り
         echo 0 . PHP_EOL;
         continue;
     }
 
     $ans = 0;
-//    if($n % 2 === 0) {
-        $ans += calc(0, $longest_start_pos, $s, $longest_char);
-        $ans += calc($longest_end_pos + 1, $n, $s, $longest_char);
-//    } else {
-//        $ans += calc($middle + 1, $n, $s);
-//        $ans += calcRev($middle, $n, $s);
-//    }
+    $ans += calc(0, $longest_start_pos, $s, $longest_char);
+    $ans += calc($longest_end_pos + 1, $n, $s, $longest_char);
     echo $ans . PHP_EOL;
 }
 
