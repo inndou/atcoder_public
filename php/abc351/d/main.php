@@ -19,38 +19,35 @@ $ys = [1, 0, -1, 0];
 $xs = [0, 1, 0, -1];
 
 
-$ans = 0;
-$visited_totals = array_fill(0, $h, array_fill(0, $w, false));
+$max = 0;
+$global_visiteds = array_fill(0, $h, array_fill(0, $w, false));
 for($i = 0; $i < $h; $i++) {
     for($j = 0; $j < $w; $j++) {
-        if($visited_totals[$i][$j] === true) {
+        if($global_visiteds[$i][$j] === true) {
             continue;
         }
-        $visiteds = array_fill(0, $h, array_fill(0, $w, false));
-        $cnt = 0;
+        $global_visiteds[$i][$j] = true;
+//        $local_visiteds = array_fill(0, $h, array_fill(0, $w, false));
+        $local_visiteds = [];
+        $local_visiteds[$i][$j] = true;
+        $ans = [];
         dfs($i, $j);
-        $ans = max($ans, $cnt);
+		$max = max(count($ans) + 1, $max); // 自身の値を必ず含む
     }
 }
-echo $ans . PHP_EOL;
+echo $max . PHP_EOL;
 
 
 function dfs($y, $x) {
-    global $grids, $visiteds, $visited_totals, $h, $w, $ys, $xs, $cnt;
+    global $grids, $local_visiteds, $global_visiteds, $ans, $h, $w, $ys, $xs, $cnt;
 
-    // 再帰完了条件
-    $visited_totals[$y][$x] = true;
-    if($visiteds[$y][$x] === true) {
-        return;
-    }
-    $visiteds[$y][$x] = true;
-    $cnt++;
 
     // 自身が磁石
     if($grids[$y][$x] === '#') {
         return;
     }
-    $targets = [];
+
+    $has_magnet = false;
     for($i = 0; $i < 4; $i++) { // 4方向が磁石の場合、完了
         $neighbor_y = $y + $ys[$i];
         $neighbor_x = $x + $xs[$i];
@@ -62,16 +59,35 @@ function dfs($y, $x) {
 
         // 磁石
         if($grids[$neighbor_y][$neighbor_x] === '#') {
-            return;
+            $has_magnet = true;
+            break;
         }
-
-        $targets[] = [$neighbor_y, $neighbor_x];
+    }
+    if($has_magnet === true) {
+        return;
     }
 
-    foreach ($targets as [$neighbor_y, $neighbor_x]) {
+    for($i = 0; $i < 4; $i++) { // 4方向が磁石の場合、完了
+        $neighbor_y = $y + $ys[$i];
+        $neighbor_x = $x + $xs[$i];
+
+        // 範囲外
+        if($neighbor_y < 0 || $neighbor_y >= $h || $neighbor_x < 0 || $neighbor_x >= $w) {
+            continue;
+        }
+
+        // 探索済み
+        if(isset($local_visiteds[$neighbor_y][$neighbor_x])) {
+            continue;
+        }
+
+        $local_visiteds[$neighbor_y][$neighbor_x] = true;
+        $global_visiteds[$neighbor_y][$neighbor_x] = true;
+        $ans["{$neighbor_y}:{$neighbor_x}"] = true;
         dfs($neighbor_y, $neighbor_x);
     }
 }
 
 
 // TODO union_findの場合、磁石の真横・真上下のノードを挟んで独立するはずの素集合が繋がってしまう
+// TODO dfs/bfsのどちらでもokだが、$local_visiteds を = array_fill(0, $h, array_fill(0, $w, false)); で初期化した場合、TLE/MLEになる
