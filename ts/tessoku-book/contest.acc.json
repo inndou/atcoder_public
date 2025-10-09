@@ -724,13 +724,23 @@
       "id": "tessoku_book_bp",
       "label": "A68",
       "title": "Maximum Flow",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bp"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bp",
+      "directory": {
+        "path": "a68",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bq",
       "label": "A69",
       "title": "Bipartite Matching",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bq"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bq",
+      "directory": {
+        "path": "a69",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_br",
