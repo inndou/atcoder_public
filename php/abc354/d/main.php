@@ -14,7 +14,7 @@ $a += $x_shift;
 $b += $y_shift;
 $c += $x_shift;
 $d += $y_shift;
-echo "{$a} {$b} {$c} {$d}" . PHP_EOL;
+//echo "{$a} {$b} {$c} {$d}" . PHP_EOL;
 
 $right_top = calculateFromOrigin($c, $d);
 $left_bottom = calculateFromOrigin($a, $b);
@@ -29,7 +29,7 @@ function calculateFromOrigin($x, $y): int {
     $area = 0;
     $width_block = intdiv($x, 4);
     $height_block = intdiv($y, 2);
-    $area += $width_block * $height_block * 4;
+    $area += $width_block * $height_block * 8;
 
     // 残り(横)
     $width_rest = $x % 4;
@@ -37,29 +37,29 @@ function calculateFromOrigin($x, $y): int {
 
     // 残り(横) 3パタン
     if($width_rest == 1) {
-        $area += $height_block * (3 / 2);
-    } else if($width_rest == 2) {
         $area += $height_block * (3);
+    } else if($width_rest == 2) {
+        $area += $height_block * (6);
     } else if($width_rest == 3) {
-        $area += $height_block * (7 / 2);
+        $area += $height_block * (7);
     }
 
     // 残り(縦) 1パターン
     if($height_rest == 1) {
-        $area += $width_block * 2;
+        $area += $width_block * 4;
     }
 
     // 残り(斜め) 3パターン
     if($height_rest == 1) {
         if ($width_rest == 1) {
-            $area += 1;
+            $area += 2;
         } else if ($width_rest == 2) {
-            $area += (3 / 2);
+            $area += (3);
         } else if ($width_rest == 3) {
-            $area += (3 / 2);
+            $area += (3);
         }
     }
-    return $area * 2;
+    return $area;
 }
 
 

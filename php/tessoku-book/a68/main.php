@@ -12,13 +12,14 @@ $maximum_flow = new MaximumFlow($n);
 foreach ($graphs as $edges) {
     $maximum_flow->addEdge($edges[0] - 1, $edges[1] - 1, $edges[2]);
 }
-echo $maximum_flow->flowMax(0, $n - 1) . PHP_EOL;
-
+echo $maximum_flow->flow(0, $n - 1) . PHP_EOL;
 class MaximumFlow
 {
     private int $_size = 0;
     private array $_visiteds = [];
     private array $_graphs = [];
+    private array $_levels = []; // 各頂点のレベル
+    private array $_iters  = [];
 
 
 
@@ -60,23 +61,47 @@ class MaximumFlow
      * @param int $to
      * @return int
      */
-    public function flowMax(int $from, int $to): int {
+    public function flow(int $from, int $to): int {
         $flow_max_total = 0;
-        while (true) {
-            // 訪問の初期化
-            $this->_visiteds = array_fill(0, $this->_size, false);
-            // 残余グラフの容量0の辺を通らないパスを見つけ、流量を返す
-            $flow_max = $this->dfs($from, $to, PHP_INT_MAX);
+        while ($this->bfs($from, $to)) {
+            $this->_iters = array_fill(0, $this->_size, 0);
+            while(true) {
+                // 残余グラフの容量0の辺を通らないパスを見つけ、流量を返す
+                $flow_max = $this->dfs($from, $to, PHP_INT_MAX);
 
-            if ($flow_max === 0){
-                break;
+                if ($flow_max === 0) {
+                    break;
+                }
+                $flow_max_total += $flow_max;
             }
-            $flow_max_total += $flow_max;
         }
         return $flow_max_total;
     }
 
+    /**
+     * @param int $from
+     * @param int $target
+     * @return bool
+     */
+    private function bfs(int $from, int $target): bool {
+        $this->_levels = array_fill(0, $this->_size, -1);
 
+        $queue = new SplQueue();
+        $this->_levels[$from] = 0;
+        $queue->enqueue($from);
+
+        while (!$queue->isEmpty()) {
+            $v = $queue->dequeue();
+            foreach ($this->_graphs[$v] as $edges) {
+                [$to, $capacity] = $edges;
+                if ($capacity === 0) continue;
+                if ($this->_levels[$to] !== -1) continue;
+                $this->_levels[$to] = $this->_levels[$v] + 1;
+                $queue->enqueue($to);
+            }
+        }
+        return $this->_levels[$target] !== -1;
+    }
 
     /**
      * 残余グラフの容量0の辺を通らないパスを見つけ、流量を返す
@@ -91,18 +116,17 @@ class MaximumFlow
             return $flow;
         }
 
-       $this->_visiteds[$from] = true;
-
-       foreach ($this->_graphs[$from] as $reverse_index_on_from => $edges) {
-           [$to, $capacity, $reverse_index_on_to] = $edges;
-
-            // 探索済み
-            if ($this->_visiteds[$to] === true) {
-                continue;
-            }
+        for ($reverse_index_on_from = $this->_iters[$from]; $reverse_index_on_from < count($this->_graphs[$from]); $reverse_index_on_from++) {
+            $this->_iters[$from] = $reverse_index_on_from; // 今回試す位置を記録
+            [$to, $capacity, $reverse_index_on_to] = $this->_graphs[$from][$reverse_index_on_from];
 
             // 容量0
             if ($capacity === 0) {
+                continue;
+            }
+
+            // レベルグラフに沿わない遷移は不可
+            if ($this->_levels[$from] + 1 !== $this->_levels[$to]) {
                 continue;
             }
 
