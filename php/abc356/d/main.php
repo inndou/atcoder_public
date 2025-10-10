@@ -18,7 +18,7 @@ for($i = 0; $i < strlen($bin); $i++) {
 
     $base = 2 ** $i;
     $ans += intdiv($n, $base * 2) * $base;
-    $ans += max($n - intdiv($n, $base * 2) * $base * 2 - intdiv($n, $base * 2) * $base, 0); // TODOこの部分の練り直し
+    $ans += max($n - intdiv($n, $base * 2) * $base * 2 - intdiv($n, $base * 2) * $base, 0);
 }
 echo $ans . PHP_EOL;
 
