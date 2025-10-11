@@ -2,7 +2,7 @@
 
 [$n, $m] = fscanf(STDIN, "%d %d");
 
-
+$mod = 998244353;
 
 $bin = '';
 while ($m > 0) {
@@ -14,13 +14,18 @@ while ($m > 0) {
 
 $ans = 0;
 for($i = 0; $i < strlen($bin); $i++) {
-    if($bin[$i] == '0') continue;
+    if($bin[strlen($bin) - $i - 1] == '0') continue;
 
     $base = 2 ** $i;
-    $ans += intdiv($n, $base * 2) * $base;
-    $ans += max($n - intdiv($n, $base * 2) * $base * 2 - intdiv($n, $base * 2) * $base, 0);
+    $ans += intdiv($n, $base * 2) * $base % $mod; // ブロックの半分
+//    echo $ans . PHP_EOL;
+    $ans += max(
+        ($n %  ($base * 2) + 1) - $base,
+        0
+    ) % $mod;
+//    echo $ans . PHP_EOL;
 }
-echo $ans . PHP_EOL;
+echo $ans % $mod . PHP_EOL;
 
 
 
@@ -28,6 +33,7 @@ echo $ans . PHP_EOL;
 
 
 
+// TODO 20251011 発想はokなので高速に求められるようにする
 
 
 
