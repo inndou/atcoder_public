@@ -21,7 +21,12 @@ for($i = 0; $i < $t; $i++) {
     }
 
     $result = dfs(0, $k);
-    var_dump($result);
+//    var_dump($result);
+    if($result === true) {
+        echo 'Alice' . PHP_EOL;
+    } else {
+        echo 'Bob' . PHP_EOL;
+    }
 }
 
 

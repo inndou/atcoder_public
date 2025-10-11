@@ -120,7 +120,7 @@ $tree->build();
 fscanf(STDIN, "%d", $Q);
 for ($i = 0; $i < $Q; $i++) {
 	fscanf(STDIN, "%d %d", $u, $v);
-	echo ($tree->lca($u - 1, $v - 1) + 1) . "\n";
+	echo ($tree->query($u - 1, $v - 1) + 1) . "\n";
 }
 
 

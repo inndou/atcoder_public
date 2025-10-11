@@ -21,10 +21,13 @@ for($i = 0; $i < 1 << $n; $i++) {
     $parities = array_fill(0, $n, false);
     $bin = decbin($i);
     for($j = 0; $j < strlen($bin); $j++) {
-        if($bin[strlen($bin) - $j - 1] == '1') {
+        if(($i >> $j)  & 1 === 1) {
+//        if($i & (1 << $j) > 1) {
+//        if($bin[strlen($bin) - $j - 1] == '1') {
             $parities[$j] = true;
         }
     }
+//    var_dump($parities);
 
     $deleteds = [];
     $visiteds = array_fill(0, $n, false);
