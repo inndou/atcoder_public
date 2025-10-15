@@ -88,3 +88,6 @@ function calcHeightFromWidth($w) {
 //		}
 //	}
 //}
+
+// TODO 20251015 単調減少の場合の二分探索・一つの単語で超える場合の処理
+
