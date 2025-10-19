@@ -34,7 +34,8 @@ for($i = 0; $i < $n ** 2; $i++) {
                 // 開いたら武器を取る
                 for ($j = 0; $j < $n; $j++) {
                     // チェストと同じ武器番号
-                    $attack_queue->insert([$chest, $j, $weapon_chest_attacks[$chest][$j]], $weapon_chest_attacks[$chest][$j]);
+//                    $attack_queue->insert([$chest, $j, $weapon_chest_attacks[$chest][$j]], $weapon_chest_attacks[$chest][$j]);
+                    insertAttachQueue($chest, $j, $weapon_chest_attacks[$chest][$j]);
                 }
                 break;
             }
@@ -44,17 +45,22 @@ for($i = 0; $i < $n ** 2; $i++) {
             break;
         }
     } else {
-        [$weapon, $chest, $attack] = $attack_queue->top();
+        [$weapon, $chest, $attack] = $attack_queue->extract();
 
         // 武器の耐久値が0なら取り除いて次へ
         if ($weapon_conditions[$weapon] <= 0) {
-            $attack_queue->extract();
             continue;
         }
 
         // 宝箱の固さが0以下なら取り除いて次へ
         if ($chest_hards[$chest] <= 0) {
-            $attack_queue->extract();
+            continue;
+        }
+
+        // 現在の有効ダメージを再計算
+        $remain = $chest_hards[$chest];
+        $effective = min($attack, $remain);
+        if ($effective <= 0) {
             continue;
         }
 
@@ -62,13 +68,17 @@ for($i = 0; $i < $n ** 2; $i++) {
         $chest_hards[$chest] -= $attack;
         $weapon_conditions[$weapon]--;
         $actions[] = [$weapon, $chest];
-        $attack_queue->extract();
 
         // 開いたら武器を取る
         if ($chest_hards[$chest] <= 0) {
             for ($j = 0; $j < $n; $j++) {
                 // チェストと同じ武器番号
-                $attack_queue->insert([$chest, $j, $weapon_chest_attacks[$chest][$j]], $weapon_chest_attacks[$chest][$j]);
+                insertAttachQueue($chest, $j, $weapon_chest_attacks[$chest][$j]);
+            }
+        } else {
+            // まだ開いてないなら再度キューに入れる
+            if ($weapon_conditions[$weapon] > 0) {
+                insertAttachQueue($weapon, $chest, $attack);
             }
         }
     }
@@ -90,6 +100,18 @@ for($i = 0; $i < count($actions); $i++) {
 }
 
 
+function insertAttachQueue(int $weapon, int $chest, int $attack): void {
+    global $chest_hards, $weapon_conditions, $attack_queue;
+    $remain = $chest_hards[$chest];
+    if ($remain > 0 && $weapon_conditions[$weapon] > 0) {
+        $effective = min($attack, $remain);
+////        if ($effective <= 1) {
+////            // 手のほうが同等なのでスキップ
+////        } else {
+            $attack_queue->insert([$weapon, $chest, $attack], $effective);
+//        }
+    }
+}
 
 
 
