@@ -26,13 +26,13 @@ echo $ans . PHP_EOL;
 
 
 function dfs($zoo, $zoo_num, array $animal_nums, int $cost) {
-    global $ans, $zoo_animals, $n, $cs, $m;
+    global $ans, $zoo_animals, $n, $weapon_conditions, $m;
 
     // 追加
     foreach($zoo_animals[$zoo] as $animal) {
         $animal_nums[$animal] += $zoo_num;
     }
-    $cost += $zoo_num * $cs[$zoo];
+    $cost += $zoo_num * $weapon_conditions[$zoo];
 
     // 再帰完了条件
     if($zoo === $n - 1) {

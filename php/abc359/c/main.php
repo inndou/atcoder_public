@@ -1,32 +1,19 @@
 <?php
 
-//[$n] = fscanf(STDIN, "%d");
-//[$n, $m] = fscanf(STDIN, "%d %d");
-//$as = explode(' ', trim(fgets(STDIN)));
-//$as = [];
-//while ($stdin = trim(fgets(STDIN))) {
-//	$as[] = explode(' ', $stdin);
-//}
 
 [$sx, $sy] = fscanf(STDIN, "%d %d");
 [$tx, $ty] = fscanf(STDIN, "%d %d");
 
-// 全部第一象限に
-$sx += 10 ** 17;
-$sy += 10 ** 17;
-$tx += 10 ** 17;
-$ty += 10 ** 17;
-
 // 原点に対象にすらす
 // x軸ずらし幅
 if($sx % 2 === 0) {
-    if ($ty % 2 === 0) {
+    if ($sy % 2 === 0) {
         $shift_x = -($sx + 1);
     } else {
         $shift_x = -$sx;
     }
 } else {
-    if ($ty % 2 === 0) {
+    if ($sy % 2 === 0) {
         $shift_x = -$sx;
     } else {
         $shift_x = -($sx + 1);
@@ -42,16 +29,15 @@ $sy += $shift_y;
 $tx += $shift_x;
 $ty += $shift_y;
 
-// マイナスを第一象限に移動 // TODO この部分が怪しい(特にx軸)
+// マイナスを第一象限に移動
 if($tx < 0) $tx = -$tx - 1;
 if($ty < 0) $ty = -$ty - 1;
-
+// TODO 第一象限への移動でタイルがずれる場合の修正
 //echo "{$sx} :  {$sy}" . PHP_EOL;
 //echo "{$tx} :  {$ty}" . PHP_EOL;
 
 $dist = 0;
 $dist = $ty - $sy;
-if($tx > $ty) $dist += $tx - $ty;
 echo $dist . PHP_EOL;
 
 //// yによる補正
@@ -74,3 +60,7 @@ echo $dist . PHP_EOL;
 //$dist_y = abs($ty - $sy);
 //
 //echo number_format($dist_x + $dist_y, '0', '', '') . PHP_EOL;
+
+// TODO 20251019 試みた方法は、原点対象で上下左右に等しくなるようにして、startを原点に移動。はみ出した部分は、1/2移動。これだけシンプルにしてもマイナス(第一象限への移動)の反転などかなり複雑になる
+// TODO 左側に全部寄せる
+
