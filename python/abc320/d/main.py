@@ -20,14 +20,13 @@ class WeightedUnionFind:
             node = self.__node_root_nodes[node]
 
         cums = [0, 0]
-        for nodeTmp in nodes:
+        for nodeTmp in reversed(nodes):
             self.__node_root_nodes[nodeTmp] = node
             cums[0] += self.__node_weight_diffs[nodeTmp][0]
             cums[1] += self.__node_weight_diffs[nodeTmp][1]
-            self.__node_weight_diffs[nodeTmp] = cums
+            self.__node_weight_diffs[nodeTmp] = [cums[0], cums[1]]
 
         return node
-
     def unite(self, node_x, node_y, weight):
         root_node_x = self.find(node_x)
         root_node_y = self.find(node_y)
@@ -39,12 +38,12 @@ class WeightedUnionFind:
         node_x_weight_diff = self.__node_weight_diffs[node_x]
         node_y_weight_diff = self.__node_weight_diffs[node_y]
         if self.__root_node_sizes[root_node_x] > self.__root_node_sizes[root_node_y]:
-            self.__node_weight_diffs[root_node_x][0] = (node_y_weight_diff[0] - node_x_weight_diff[0]) - weight[0]
-            self.__node_weight_diffs[root_node_x][1] = (node_y_weight_diff[1] - node_x_weight_diff[1]) - weight[1]
-            root_node_x, root_node_y = root_node_y, root_node_x
-        else:
             self.__node_weight_diffs[root_node_y][0] = (node_x_weight_diff[0] + weight[0]) - node_y_weight_diff[0]
             self.__node_weight_diffs[root_node_y][1] = (node_x_weight_diff[1] + weight[1]) - node_y_weight_diff[1]
+            root_node_x, root_node_y = root_node_y, root_node_x
+        else:
+            self.__node_weight_diffs[root_node_x][0] = (node_y_weight_diff[0] - node_x_weight_diff[0]) - weight[0]
+            self.__node_weight_diffs[root_node_x][1] = (node_y_weight_diff[1] - node_x_weight_diff[1]) - weight[1]
 
         self.__node_root_nodes[root_node_x] = root_node_y
         self.__root_node_sizes[root_node_y] += self.__root_node_sizes[root_node_x]
@@ -57,10 +56,6 @@ class WeightedUnionFind:
     def get_root_node_sizes(self):
         return self.__root_node_sizes
 
-    def get_weight(self, node_x):
-        self.find(node_x)
-        return self.__node_weight_diffs[node_x]
-
     def get_weight_diff(self, node_x, node_y):
         root_x = self.find(node_x)
         root_y = self.find(node_y)
@@ -69,8 +64,7 @@ class WeightedUnionFind:
         else:
             weight_diff_x = self.__node_weight_diffs[node_x]
             weight_diff_y = self.__node_weight_diffs[node_y]
-            return [weight_diff_x[0] + weight_diff_y[0], weight_diff_x[1] + weight_diff_y[1]]
-
+            return [weight_diff_y[0] - weight_diff_x[0], weight_diff_y[1] - weight_diff_x[1]]
 
 
 def main() -> None:
