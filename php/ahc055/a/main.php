@@ -17,32 +17,40 @@ for($i = 0; $i < $n; $i++) {
 
 $actions = [];
 for($i = 0; $i < $n ** 2; $i++) {
-    if($attack_queue->isEmpty()) {
-        $chest_hard_sorteds = $chest_hards;
-        asort($chest_hard_sorteds);
-        $is_attacked = false;
-        foreach($chest_hard_sorteds as $chest => $hard) {
-            while ($hard > 0) {
-                // 攻撃
-                $chest_hards[$chest] -= 1;
-                $actions[] = [-1, $chest];
-                $hard--;
-                $is_attacked = true;
-            }
+    if ($attack_queue->isEmpty()) {
+        $best_pos = -1;
+        $best_score = -INF;
 
-            if($is_attacked) {
-                // 開いたら武器を取る
-                for ($j = 0; $j < $n; $j++) {
-                    // チェストと同じ武器番号
-//                    $attack_queue->insert([$chest, $j, $weapon_chest_attacks[$chest][$j]], $weapon_chest_attacks[$chest][$j]);
-                    insertAttachQueue($chest, $j, $weapon_chest_attacks[$chest][$j]);
+        // 未開封があるかチェック
+        $remain_cnt = 0;
+        for ($i = 0; $i < $n; $i++) {
+            if ($chest_hards[$i] > 0) {
+                $remain_cnt++;
+//                $benefit = $weapon_conditions[$i] * max(0, max($weapon_chest_attacks[$i]) - 1);
+                $attach_max  = max($weapon_chest_attacks[$i]);
+                $overkill = 0.6 * max(0, $attach_max - min(120, array_sum(array_map(fn($h)=>max(0, $h), $chest_hards)) / max(1, $n)));
+                $benefit = $weapon_conditions[$i] * max(0, $attach_max - 1 - $overkill);
+                $score   = $benefit / max(1, $chest_hards[$i]);
+                $score = $benefit / $chest_hards[$i];
+                if ($score > $best_score) {
+                    $best_score = $score;
+                    $best_pos = $i;
                 }
-                break;
             }
         }
 
-        if($is_attacked === false) { //　全部開いた
-            break;
+        if ($remain_cnt === 0) break;
+
+        if ($best_pos !== -1) {
+            while ($chest_hards[$best_pos] > 0) {
+                $chest_hards[$best_pos]--;
+                $actions[] = [-1, $best_pos];
+            }
+            // 武器を取る
+            for ($j = 0; $j < $n; $j++) {
+                // チェストと同じ武器番号
+                insertAttachQueue($best_pos, $j, $weapon_chest_attacks[$best_pos][$j]);
+            }
         }
     } else {
         [$weapon, $chest, $attack] = $attack_queue->extract();
@@ -127,4 +135,6 @@ function insertAttachQueue(int $weapon, int $chest, int $attack): void {
 
 
 
-// TODO 端数で足りなくなる可能性
+// TODO 20251019
+// TODO 同じ武器で同じ宝箱を連打できるようにする
+// TODO 箱から得られる攻撃力 / 宝箱の固さ = ROIを計算して高い順に攻撃するようにする
