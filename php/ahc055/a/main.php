@@ -28,7 +28,7 @@ for($i = 0; $i < $n ** 2; $i++) {
                 $remain_cnt++;
 //                $benefit = $weapon_conditions[$i] * max(0, max($weapon_chest_attacks[$i]) - 1);
                 $attach_max  = max($weapon_chest_attacks[$i]);
-                $overkill = 0.6 * max(0, $attach_max - min(120, array_sum(array_map(fn($h)=>max(0, $h), $chest_hards)) / max(1, $n)));
+                $overkill = 0.00 * max(0, $attach_max - min(140, array_sum(array_map(fn($h)=>max(0, $h), $chest_hards)) / max(1, $n)));
                 $benefit = $weapon_conditions[$i] * max(0, $attach_max - 1 - $overkill);
                 $score   = $benefit / max(1, $chest_hards[$i]);
                 $score = $benefit / $chest_hards[$i];

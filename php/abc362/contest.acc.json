@@ -53,7 +53,12 @@
       "id": "abc362_e",
       "label": "E",
       "title": "Count Arithmetic Subsequences",
-      "url": "https://atcoder.jp/contests/abc362/tasks/abc362_e"
+      "url": "https://atcoder.jp/contests/abc362/tasks/abc362_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc362_f",
