@@ -1,7 +1,9 @@
+debugger
 
 const mainTessokuA03 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
+	debugger
 	const [n, k] = stdins[0].split(" ").map(Number);
 	const ps = stdins[1].split(" ").map((x: string) => parseInt(x));
 	const qs = stdins[2].split(" ").map(Number);

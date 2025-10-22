@@ -80,10 +80,10 @@ const mainTessokuA69 = () => {
 	}
 	// console.log(cs);
 
-	const graphs: number[][] = Array.from({length: n * 2 + 1}, () => []);
+	const graphs: number[][] = Array.from({length: n * 2 + 2}, () => []);
 	for(let i = 0; i < n; i++) {
-		graphs[10].push(i);
-		graphs[n + i].push(11);
+		graphs[n * 2].push(i);
+		graphs[n + i].push(n * 2 + 1);
 	}
 	for(let i = 0; i < n; i++) {
 		for (let j = 0; j < n; j++) {
@@ -93,14 +93,15 @@ const mainTessokuA69 = () => {
 		}
 	}
 
-	const maximumFlow = new MaximumFlowTessokuA69(12);
+	const maximumFlow = new MaximumFlowTessokuA69(2 * n + 2);
 	graphs.forEach((tos, from) => {
 		tos.forEach(to => {
+			// console.log(from, to)
 			maximumFlow.addEdge(from, to, 1);
 		});
 	})
 
-	const flowMaxTotal = maximumFlow.flow(0, 11);
+	const flowMaxTotal = maximumFlow.flow(n * 2, n * 2 + 1);
 	console.log(flowMaxTotal);
 
 	// console.log(graphs);

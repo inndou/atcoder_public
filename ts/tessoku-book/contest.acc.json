@@ -1129,7 +1129,11 @@
       "id": "tessoku_book_ee",
       "label": "B58",
       "title": "Jumping",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ee"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ee",
+      "directory": {
+        "path": "b58",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_ef",
