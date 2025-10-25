@@ -10,11 +10,26 @@
 
 $mod = 998244353;
 
-//$numerator = (((($n ** 2) % $mod + $n) % $mod  + 2 * $n * $k) % $mod - 4 * $k) % $mod;
-$numerator = (((($n ** 2) % $mod + $n) % $mod  - 2 * $n * $k + $mod * 3) % $mod + (($n * $n % $mod) * $k) % $mod) % $mod ;
-$denominator = ($n ** 2) % $mod;
-echo "{$numerator} / {$denominator}" . PHP_EOL;
-$ans = ($numerator * powMod($denominator, $mod - 2, $mod)) % $mod;
+$dps = [];
+$dps[0] = 1;
+for($i = 1; $i <= $k; $i++) {
+//    $p = 1 - 2 * ($n - 1) / $n ** 2; // 2 * ($n - 1) / $n ** 2 は 左から移動する確率。1 - 左から移動する確率 = 左から移動しない確率
+//    $q = 2 / $n ** 2; // 左へ移動するる確率
+//    $dps[$i] = (1 - $p) * $dps[$i - 1] * $q * (1 - $dps[$i - 1]);
+    $p = ( (2 * (($n - 1) % $mod)) % $mod ) * powMod(($n ** 2) % $mod, $mod - 2, $mod) % $mod;
+    $q = 2 * powMod(($n ** 2) % $mod, $mod - 2, $mod) % $mod;
+    $dps[$i] = (((1 - $p - $q) % $mod + $mod) % $mod ) * $dps[$i - 1] % $mod;
+    $dps[$i] = ($dps[$i] + $q) % $mod;
+}
+
+$ans = $dps[$k];
+
+// 期待値 exp = ans + ((1 - ans)/($n - 1)) * ($n * ($n + 1)/2 - 1)
+$a = ((($n % $mod) * (($n + 1) % $mod)) % $mod * powMod(2, $mod - 2, $mod) % $mod - 1 + $mod ) % $mod; // ($n * ($n + 1)/2 - 1)
+$b = powMod($n - 1, $mod - 2, $mod); // (1 / ($n - 1))
+
+$ans = ($ans + ( ((1 - $ans + $mod) % $mod ) * $b % $mod ) * $a ) % $mod;
+
 echo $ans . PHP_EOL;
 
 function powMod(int $base, int $exponent, int $mod): int {
@@ -37,4 +52,8 @@ function powMod(int $base, int $exponent, int $mod): int {
 
 
 
-// TODO 2025-10-22 対称性(左端以外の値は常に同じ)。左端以外は2 / (n^2)で固定。左端の値の期待値を求める
+// TODO 2025-10-22 対称性(左端以外の確率は常に同じ)。左端以外は2 / (n^2)で固定。左端の値の確率を求める
+//   $p = 1 - 2 * ($n - 1) / $n ** 2; // 2 * ($n - 1) / $n ** 2 は 左から移動する確率。1 - 左から移動する確率 = 左から移動しない確率
+//   $q = 2 / $n ** 2; // 左へ移動するる確率
+//   $dps[$i] = (1 - $p) * $dps[$i - 1] * $q * (1 - $dps[$i - 1]);
+//   期待値 exp = ans + ((1 - ans)/($n - 1)) * ($n * ($n + 1)/2 - 1)

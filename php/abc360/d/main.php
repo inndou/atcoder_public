@@ -31,9 +31,9 @@ $end_index_flips = array_flip($end_indexes);
 $bit = new BinaryIndexedTree($n);
 $ans = 0;
 foreach ($start_indexes as $start_index) {
-    $sum = $bit->sum($start_index);
-    $ans += $bit->sum($n - 1) - $bit->sum($end_index_flips[$start_index]);
-    $bit->add($end_index_flips[$start_index], 1);
+    $sum = $bit->query($start_index);
+    $ans += $bit->query($n - 1) - $bit->query($end_index_flips[$start_index]);
+    $bit->update($end_index_flips[$start_index], 1);
 }
 
 echo $ans . PHP_EOL;

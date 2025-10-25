@@ -86,10 +86,10 @@ for($i = 0; $i < $n; $i++) {
 echo $ans . PHP_EOL;
 
 function extractHeapTop($queue, $i_cur) {
-    global $dists;
+    global $visiteds;
     while (!$queue->isEmpty()) {
         [$subset_min_max, $i] = $queue->top();
-        if($i <= $i_cur - $dists) {
+        if($i <= $i_cur - $visiteds) {
             $queue->extract();
         } else {
             return $subset_min_max;

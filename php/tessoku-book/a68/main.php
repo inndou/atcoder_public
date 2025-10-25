@@ -8,12 +8,12 @@ while ($stdin = trim(fgets(STDIN))) {
 	$graphs[] = array_map('intval', explode(' ', $stdin));
 }
 
-$maximum_flow = new MaximumFlow($n);
+$maximum_flow = new MaxFlow($n);
 foreach ($graphs as $edges) {
     $maximum_flow->addEdge($edges[0] - 1, $edges[1] - 1, $edges[2]);
 }
 echo $maximum_flow->flow(0, $n - 1) . PHP_EOL;
-class MaximumFlow
+class MaxFlow
 {
     private int $_size = 0;
     private array $_levels = []; // 各頂点のレベル
@@ -57,16 +57,16 @@ class MaximumFlow
     /**
      * 最大流を求める
      * @param int $from
-     * @param int $to
+     * @param int $target
      * @return int
      */
-    public function flow(int $from, int $to): int {
+    public function flow(int $from, int $target): int {
         $flow_max_total = 0;
-        while ($this->bfs($from, $to)) {
+        while ($this->bfs($from, $target)) {
             $this->_nexts = array_fill(0, $this->_size, 0);
             while(true) {
                 // 残余グラフの容量0の辺を通らないパスを見つけ、流量を返す
-                $flow_max = $this->dfs($from, $to, PHP_INT_MAX);
+                $flow_max = $this->dfs($from, $target, PHP_INT_MAX);
 
                 if ($flow_max === 0) {
                     break;

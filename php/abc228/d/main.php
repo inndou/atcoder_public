@@ -23,7 +23,7 @@ while ($stdin = trim(fgets(STDIN))) {
         $pos = $h % $n;
         $suffix_count = $bit->rangeSum($pos, $n - 1);
         if($suffix_count > 0) {
-            $target = $target = ($h > 0 ? $bit->sum($h - 1) : 0) + 1;
+            $target = $target = ($h > 0 ? $bit->query($h - 1) : 0) + 1;
         } else {
             $target = 1;
         }
@@ -34,7 +34,7 @@ while ($stdin = trim(fgets(STDIN))) {
 
     $pos = $bit->lowerBound($target);
     $as[$pos] = $x;
-    $bit->add($pos, -1); // -1
+    $bit->update($pos, -1); // -1
 }
 
 

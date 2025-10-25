@@ -12,53 +12,107 @@ $t = trim(fgets(STDIN));
 $ss[] = 'E';
 $ss[] = 'E';
 $s = implode('', $ss);
+$t = $t . 'EE';
 
-$visiteds = [];
-$dists = [];
-$dists[$s] = 0;
-$queue = new SplQueue();
-$queue->enqueue([$s, $n]);
+$start_queue = new SplQueue();
+$start_queue->enqueue($s);
+$start_dists = [];
+$start_dists[$s] = 0;
+$end_queue = new SplQueue();
+$end_queue->enqueue($t);
+$end_dists = [];
+$end_dists[$t] = 0;
+
+// TODO start == end の場合の処理
+if($s === $t) {
+    echo '0' . PHP_EOL;
+    exit;
+}
 
 $ans = PHP_INT_MAX;
-while ($queue->isEmpty() === false) {
-    [$s, $empty_pos]= $queue->dequeue();
-    $dist = $dists[$s];
+// TODO 両方とも存在
+while ($start_queue->isEmpty() === false && $end_queue->isEmpty() === false) {
+    // TODO 大きさ判定
+    if($start_queue->count() <= $end_queue->count()) {
+        $s = $start_queue->dequeue();
+        $dist = $start_dists[$s];
 
-    if($empty_pos === $n && substr($s, 0, $n) === $t) {
-        $ans = min($ans, $dist);
-        break;
-    }
+        // TODO 合流判定
+        if(isset($end_dists[$s])) {
+            $ans = $dist + $end_dists[$s];
+            break;
+        }
 
-    for($i = 0; $i < $n + 1; $i++) {
-        // 空文字を含む
-        if($i === $empty_pos || $i === $empty_pos + 1 ) continue;
+        for($i = 0; $i < $n + 1; $i++) {
+            $s_0 = $s[$i];
+            $s_1 = $s[$i + 1];
 
-        $s_0 = $s[$i];
-        $s_1 = $s[$i + 1];
+            // 空文字を含む
+            if($s_0 === 'E' || $s_1 === 'E') continue;
 
-        $s[$i] = 'E';
-        $s[$i + 1] = 'E';
-        $s[$empty_pos] = $s_0;
-        $s[$empty_pos + 1] = $s_1;
+            $empty_pos = strpos($s, 'E');
+            $s[$i] = 'E';
+            $s[$i + 1] = 'E';
+            $s[$empty_pos] = $s_0;
+            $s[$empty_pos + 1] = $s_1;
 
-        // 探索済み
-        if(isset($visiteds[$s])) {
+            // 探索済み
+            if(isset($start_dists[$s])) {
+                $s[$i] = $s_0;
+                $s[$i + 1] = $s_1;
+                $s[$empty_pos] = 'E';
+                $s[$empty_pos + 1] = 'E';
+                continue;
+            }
+
+            $start_queue->enqueue($s);
+            $start_dists[$s] = $dist + 1;
+
             $s[$i] = $s_0;
             $s[$i + 1] = $s_1;
             $s[$empty_pos] = 'E';
             $s[$empty_pos + 1] = 'E';
-            continue;
+        }
+    } else {
+        $s = $end_queue->dequeue();
+        $dist = $end_dists[$s];
+
+        // TODO 合流判定
+        if (isset($start_dists[$s])) {
+            $ans = $dist + $start_dists[$s];
+            break;
         }
 
-        $queue->enqueue([$s, $i]);
-        $visiteds[$s] = true;
-        $dists[$s] = $dist + 1;
+        for ($i = 0; $i < $n + 1; $i++) {
+            $s_0 = $s[$i];
+            $s_1 = $s[$i + 1];
 
-        $s[$i] = $s_0;
-        $s[$i + 1] = $s_1;
-        $s[$empty_pos] = 'E';
-        $s[$empty_pos + 1] = 'E';
+            // 空文字を含む
+            if ($s_0 === 'E' || $s_1 === 'E') continue;
 
+            $empty_pos = strpos($s, 'E');
+            $s[$i] = 'E';
+            $s[$i + 1] = 'E';
+            $s[$empty_pos] = $s_0;
+            $s[$empty_pos + 1] = $s_1;
+
+            // 探索済み
+            if (isset($end_dists[$s])) {
+                $s[$i] = $s_0;
+                $s[$i + 1] = $s_1;
+                $s[$empty_pos] = 'E';
+                $s[$empty_pos + 1] = 'E';
+                continue;
+            }
+
+            $end_queue->enqueue($s);
+            $end_dists[$s] = $dist + 1;
+
+            $s[$i] = $s_0;
+            $s[$i + 1] = $s_1;
+            $s[$empty_pos] = 'E';
+            $s[$empty_pos + 1] = 'E';
+        }
     }
 }
 
@@ -68,6 +122,37 @@ if($ans === PHP_INT_MAX) {
 }
 echo $ans . PHP_EOL;
 
+
+
+
+class Queue {
+    private $_queue;
+    private $_count = 0;
+    private $_length = 0;
+
+    public function enqueue(array $array) {
+        $this->_queue[] = $array;
+        $this->_length++;
+    }
+
+    public function dequeue() {
+        if($this->_length <= 0) {
+            return null;
+        }
+        $result = $this->_queue[$this->_count];
+        $this->_count++;
+        $this->_length--;
+
+        return $result;
+    }
+
+    public function isEmpty() {
+        if($this->_length === 0) {
+            return true;
+        }
+        return false;
+    }
+}
 
 
 //dfs($ss, $n, 0);
@@ -124,3 +209,8 @@ echo $ans . PHP_EOL;
 
 
 // TODO 20251022 基本は空文字Eの文字列を状態で保持してのbfsで解法ドンピシャである。
+// TODO 双方向BFS $tもEEをつける
+// TODO パフォーマンスアップのためのテスト $queueを利用しないbfs 逆に若干遅くなる
+
+// TODO パフォーマンスアップのためのテスト 文字列キーの配列を$bitキーの配列に
+

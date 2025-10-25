@@ -6,7 +6,7 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 $bit = new BinaryIndexedTree($n);
 
 foreach($as as $key => $a) {
-    $bit->add($key, $a);
+    $bit->update($key, $a);
 }
 
 for($i = 0; $i < $q; $i++) {
@@ -14,13 +14,13 @@ for($i = 0; $i < $q; $i++) {
     if($queries[0] === 0) {
         $p = $queries[1];
         $x = $queries[2];
-        $bit->add($p, $x);
+        $bit->update($p, $x);
 
     } else {
         $l = $queries[1];
         $r = $queries[2];
-        $l_val = $bit->sum($l - 1);
-        $r_val = $bit->sum($r - 1);
+        $l_val = $bit->query($l - 1);
+        $r_val = $bit->query($r - 1);
 
         echo ($r_val - $l_val) . PHP_EOL;
     }

@@ -11,11 +11,11 @@ $bs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
 $bit = new BinaryIndexedTree($n);
 $a_pre = $as[0];
-$bit->add(0, $as[0]);
+$bit->update(0, $as[0]);
 for($i = 1; $i < $n; $i++) {
     $a_cur = $as[$i];
     $add = $a_cur - $a_pre;
-    $bit->add($i, $add);
+    $bit->update($i, $add);
     $a_pre = $a_cur;
 }
 //echo $bit->sum(0) . PHP_EOL;
@@ -27,14 +27,14 @@ for($i = 1; $i < $n; $i++) {
 for($i = 0; $i < $m; $i++) {
     $b_pos = $bs[$i];
     // $b_cur を全部取得
-    $x = $bit->sum($b_pos);
+    $x = $bit->query($b_pos);
 
     // $b_cur を0に変更
     if($b_pos === $n - 1) {
-        $bit->add($b_pos, -$x);
+        $bit->update($b_pos, -$x);
     } else {
-        $bit->add($b_pos, -$x);
-        $bit->add($b_pos + 1, $x);
+        $bit->update($b_pos, -$x);
+        $bit->update($b_pos + 1, $x);
     }
 
 //    echo $bit->sum(0) . PHP_EOL;
@@ -51,21 +51,21 @@ for($i = 0; $i < $m; $i++) {
         $round = intdiv($x, $n);
 //    }
     if ($round > 0) {
-        $bit->add(0, $round);
+        $bit->update(0, $round);
     }
 
     // 残り
     $start_pos = ($b_pos + 1) % $n;
     $end_pos = ($x + $b_pos + 1) % $n;
     if($start_pos < $end_pos) {
-        $bit->add($start_pos, 1);
-        $bit->add($end_pos, -1);
+        $bit->update($start_pos, 1);
+        $bit->update($end_pos, -1);
     } else if($start_pos === $end_pos) {
     } else {
-        $bit->add(0, 1);
-        $bit->add($end_pos, -1);
+        $bit->update(0, 1);
+        $bit->update($end_pos, -1);
 
-        $bit->add($start_pos, 1);
+        $bit->update($start_pos, 1);
     }
 
 //    echo "{$b_pos}:{$x} - {$start_pos} - {$end_pos}" . PHP_EOL;
@@ -80,7 +80,7 @@ for($i = 0; $i < $m; $i++) {
 
 $anss = [];
 for($i = 0; $i < $n; $i++) {
-    $anss[] = $bit->sum($i);
+    $anss[] = $bit->query($i);
 }
 echo implode(' ', $anss) . PHP_EOL;
 

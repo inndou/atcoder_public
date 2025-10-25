@@ -13,7 +13,7 @@ for($i = 0; $i < $n; $i++) {
 $bit = new BinaryIndexedTree($n);
 for($i = 0; $i < $n; $i++) {
     if(isset($a_dists[$i]) === false) {
-        $bit->add($i, 1);
+        $bit->update($i, 1);
     }
 }
 
@@ -23,7 +23,7 @@ for($j = 0; $j < $q; $j++) {
     $a = $as[$i];
 
     if ($a === $x) {
-        $total_missing = $bit->sum($n - 1);
+        $total_missing = $bit->query($n - 1);
         echo ($total_missing === 0 ? $n : $bit->lowerBound(1)) . PHP_EOL;
         continue;
     }
@@ -36,14 +36,14 @@ for($j = 0; $j < $q; $j++) {
     $a_dists[$x] = $x_pre + 1;
 
     if ($a < $n && $a_pre > 0 && $a_dists[$a] === 0) {
-        $bit->add($a, +1);
+        $bit->update($a, +1);
     }
     if ($x < $n && $x_pre === 0 && $a_dists[$x] > 0) {
-        $bit->add($x, -1);
+        $bit->update($x, -1);
     }
 
 
-    $total_missing = $bit->sum($n - 1);
+    $total_missing = $bit->query($n - 1);
     if($total_missing === 0) { // 全部埋まっている
         echo $n . PHP_EOL;
     } else {
@@ -63,13 +63,12 @@ for($j = 0; $j < $q; $j++) {
 
 
 
-
 class BinaryIndexedTree {
-    private int $_n;
+    private int $_tree_size;
     private array $_trees;
 
     public function __construct(int $n) {
-        $this->_n = $n;
+        $this->_tree_size = $n;
         // 1-indexed
         $this->_trees = array_fill(1, $n, 0);
     }
@@ -80,13 +79,13 @@ class BinaryIndexedTree {
      * @param int $value
      * @return void
      */
-    public function add(int $pos, int $value): void {
+    public function update(int $pos, int $value): void {
         // 次に更新すべきindexを計算
         // -$indexは、$indexをビット反転して +1(ex. 110 → 001 → 010, 1100 → 0011 → 0100)
         // $index & -$index(ex. 110 & 010 → 010, 1100 & 0100 → 0100)
         // $index & -$index は $indexの1ビットの最下位を返す
         // (そのビットの大きさだけジャンプ)
-        for ($index = $pos + 1; $index <= $this->_n; $index += $index & -$index) {
+        for ($index = $pos + 1; $index <= $this->_tree_size; $index += $index & -$index) {
             $this->_trees[$index] += $value;
         }
     }
@@ -96,7 +95,7 @@ class BinaryIndexedTree {
      * @param int $right_pos
      * @return int
      */
-    public function sum(int $right_pos): int {
+    public function query(int $right_pos): int {
         if($right_pos < 0) {
              return 0;
         }
@@ -108,25 +107,24 @@ class BinaryIndexedTree {
         return $sum;
     }
 
+
     /**
      * bisect_leftと同じインデックス
      * @param int $value
      * @return int
      */
     public function lowerBound(int $value): int {
-        if ($value <= 0) return 0;
-        if ($this->sum($this->_n - 1) < $value) return $this->_n; // 総和未満は n
-
         $i = 1;
         // $n以下の最小の2 ** 〇
-        while ($i * 2 <= $this->_n) {
+        while ($i * 2 <= $this->_tree_size) {
             $i *= 2;
         }
 
+        // 二分探索
         $index_pre = 0;
         for ($step = $i; $step > 0; $step = intdiv($step, 2)) {
             $index_cur = $index_pre + $step;
-            if ($index_cur <= $this->_n && $this->_trees[$index_cur] < $value) { // 値が最小値を超えた場合、スキップ
+            if ($index_cur <= $this->_tree_size && $this->_trees[$index_cur] < $value) { // 値が最小値を超えた場合、スキップ(さらに1/2の探索となる)
                 $value -= $this->_trees[$index_cur];
                 $index_pre = $index_cur;
             }
@@ -134,6 +132,7 @@ class BinaryIndexedTree {
         return $index_pre;
     }
 }
+
 
 
 

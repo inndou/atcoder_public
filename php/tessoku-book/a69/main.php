@@ -9,7 +9,7 @@ while ($stdin = trim(fgets(STDIN))) {
 	$cs[] = str_split($stdin);
 }
 
-$flow_max = new MaximumFlow($n * 2 + 2);
+$flow_max = new MaxFlow($n * 2 + 2);
 
 for($i = 0; $i < $n; $i++) {
     for($j = 0; $j < $n; $j++) {
@@ -27,8 +27,7 @@ for($i = 0; $i < $n; $i++) {
 
 
 echo $flow_max->flow($n * 2, $n * 2 + 1) . PHP_EOL;
-
-class MaximumFlow
+class MaxFlow
 {
     private int $_size = 0;
     private array $_visiteds = [];
@@ -71,16 +70,16 @@ class MaximumFlow
     /**
      * 最大流を求める
      * @param int $from
-     * @param int $to
+     * @param int $target
      * @return int
      */
-    public function flow(int $from, int $to): int {
+    public function flow(int $from, int $target): int {
         $flow_max_total = 0;
         while (true) {
             // 訪問の初期化
             $this->_visiteds = array_fill(0, $this->_size, false);
             // 残余グラフの容量0の辺を通らないパスを見つけ、流量を返す
-            $flow_max = $this->dfs($from, $to, PHP_INT_MAX);
+            $flow_max = $this->dfs($from, $target, PHP_INT_MAX);
 
             if ($flow_max === 0){
                 break;

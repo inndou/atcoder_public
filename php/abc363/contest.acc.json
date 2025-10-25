@@ -53,7 +53,12 @@
       "id": "abc363_e",
       "label": "E",
       "title": "Sinking Land",
-      "url": "https://atcoder.jp/contests/abc363/tasks/abc363_e"
+      "url": "https://atcoder.jp/contests/abc363/tasks/abc363_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc363_f",

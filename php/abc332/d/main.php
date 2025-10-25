@@ -33,16 +33,16 @@ foreach($h_keys as $h_key_values){
         $ans = 0;
         $bit = new BinaryIndexedTree($h);
         for($i = 0; $i < $h; $i++){
-            $value = $bit->sum($h_key_values[$i]);
+            $value = $bit->query($h_key_values[$i]);
             $ans += $i - $value;
-            $bit->add($h_key_values[$i], 1);
+            $bit->update($h_key_values[$i], 1);
         }
 
         $bit = new BinaryIndexedTree($w);
         for($i = 0; $i < $w; $i++){
-            $value = $bit->sum($w_key_values[$i]);
+            $value = $bit->query($w_key_values[$i]);
             $ans += $i - $value;
-            $bit->add($w_key_values[$i], 1);
+            $bit->update($w_key_values[$i], 1);
         }
         $ans_min = min($ans_min, $ans);
     }
