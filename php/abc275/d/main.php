@@ -20,7 +20,7 @@
 
 //var_dump($dp);
 
-echo calc($n) . PHP_EOL;
+echo calcPosCnt($n) . PHP_EOL;
 
 
 // 再帰
@@ -41,7 +41,7 @@ function add($i_prev, $div, &$sum) {
 	global $dps;
 	$i_cur = intdiv($i_prev ,$div);
 	if(isset($dps[$i_cur]) === false) {
-		$dps[$i_cur] = calc($i_cur);
+		$dps[$i_cur] = calcPosCnt($i_cur);
 	}
 	$sum += $dps[$i_cur];
 }

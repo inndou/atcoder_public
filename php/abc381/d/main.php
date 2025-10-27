@@ -13,14 +13,14 @@ $strs = [];
 $str_len = 0;
 $str_len_max = PHP_INT_MIN;
 for($start = 0; $start < $n; $start += 2) { // 偶数
-    $end = calc($start, $end);
+    $end = calcPosCnt($start, $end);
 }
 
 $end = 1;
 $strs = [];
 $str_len = 0;
 for($start = 1; $start < $n; $start += 2) { // 偶数
-    $end = calc($start, $end);
+    $end = calcPosCnt($start, $end);
 }
 
 if($str_len_max === PHP_INT_MIN) {

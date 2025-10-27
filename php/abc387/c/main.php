@@ -19,7 +19,7 @@ function calc($digit, $zero_count) {
     return $ans;
 }
 
-echo calc(substr($n, 0, 1) , strlen($n) - 1) . PHP_EOL;
+echo calcPosCnt(substr($n, 0, 1) , strlen($n) - 1) . PHP_EOL;
 
 
 $ans = 0;

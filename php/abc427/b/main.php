@@ -10,7 +10,7 @@
 
 $a = 1;
 for ($i = 1; $i < $n; $i++) {
-    $a = $a + calc($a);
+    $a = $a + calcPosCnt($a);
 }
 echo $a . PHP_EOL;
 function calc(int $i):int {

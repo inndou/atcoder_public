@@ -19,8 +19,8 @@ function calc($depth, $str, $max) {
 
 	$i_max = $rs[$depth];
 	for ($i = 1; $i <= $i_max; $i++) {
-		calc($depth + 1, $str . ' ' . $i, $max + $i);
+		calcPosCnt($depth + 1, $str . ' ' . $i, $max + $i);
 	}
 }
 
-calc(0, '', 0);
+calcPosCnt(0, '', 0);

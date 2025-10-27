@@ -17,15 +17,21 @@ $edge_queue = new SplPriorityQueue();
 $edge_visiteds = array_fill(0, $h, array_fill(0, $w, false));
 for($i = 0; $i < $h; $i++) {
     $edge_queue->insert([$i, 0, $grids[$i][0]], -$grids[$i][0]);
-    $edge_queue->insert([$i, $w - 1, $grids[$i][$w - 1]], -$grids[$i][$w - 1]);
     $edge_visiteds[$i][0] = true;
+    if($w - 1 === 0) {
+        continue;
+    }
+    $edge_queue->insert([$i, $w - 1, $grids[$i][$w - 1]], -$grids[$i][$w - 1]);
     $edge_visiteds[$i][$w - 1] = true;
 }
 
 for($i = 1; $i < $w - 1; $i++) {
     $edge_queue->insert([0, $i, $grids[0][$i]], -$grids[0][$i]);
-    $edge_queue->insert([$h - 1, $i, $grids[$h - 1][$i]], -$grids[$h - 1][$i]);
     $edge_visiteds[0][$i] = true;
+    if($h - 1 === 0) {
+        continue;
+    }
+    $edge_queue->insert([$h - 1, $i, $grids[$h - 1][$i]], -$grids[$h - 1][$i]);
     $edge_visiteds[$h - 1][$i] = true;
 }
 
@@ -88,6 +94,8 @@ for($year = 1; $year <= $year_max; $year++) {
         exit;
     }
 }
+
+// TODO 20251026 実装速度をもうちょっとup
 
 
 

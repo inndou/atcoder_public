@@ -21,7 +21,7 @@ for($i = 0; $i < $t; $i++) {
     while ($ng - $ok > 2) {
         $mid1 = $ok + intdiv($ng - $ok, 3);
         $mid2 = $ng - intdiv($ng - $ok, 3);
-        if (calc($mid1, $na, $nb, $nc) < calc($mid2, $na, $nb, $nc)) {
+        if (calcPosCnt($mid1, $na, $nb, $nc) < calcPosCnt($mid2, $na, $nb, $nc)) {
             $ok = $mid1; // 求める値は$ng側
         } else {
             $ng = $mid2; // 求める値は$ok側

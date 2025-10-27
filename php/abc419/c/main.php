@@ -32,7 +32,7 @@ $y_center = intdiv($y_max + $y_min, 2);
 $ans = PHP_INT_MAX;
 for($i = $x_center - 3; $i <= $x_center + 3; $i++) {
     for($j = $y_center - 3; $j <= $y_center + 3; $j++) {
-        $ans = min($ans, calc($i, $j));
+        $ans = min($ans, calcPosCnt($i, $j));
     }
 }
 echo $ans . PHP_EOL;

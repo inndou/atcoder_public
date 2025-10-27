@@ -46,8 +46,8 @@ for($i = 0; $i < $t; $i++) {
     }
 
     $ans = 0;
-    $ans += calc(0, $longest_start_pos, $s, $longest_char);
-    $ans += calc($longest_end_pos + 1, $n, $s, $longest_char);
+    $ans += calcPosCnt(0, $longest_start_pos, $s, $longest_char);
+    $ans += calcPosCnt($longest_end_pos + 1, $n, $s, $longest_char);
     echo $ans . PHP_EOL;
 }
 

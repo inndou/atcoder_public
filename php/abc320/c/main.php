@@ -17,12 +17,12 @@ $s2 = str_repeat($s2, 3);
 $s3 = str_repeat($s3, 3);
 
 $ans = PHP_INT_MAX;
-$ans = min($ans, calc($s1, $s2, $s3));
-$ans = min($ans, calc($s1, $s3, $s2));
-$ans = min($ans, calc($s2, $s1, $s3));
-$ans = min($ans, calc($s2, $s3, $s1));
-$ans = min($ans, calc($s3, $s1, $s2));
-$ans = min($ans, calc($s3, $s2, $s1));
+$ans = min($ans, calcPosCnt($s1, $s2, $s3));
+$ans = min($ans, calcPosCnt($s1, $s3, $s2));
+$ans = min($ans, calcPosCnt($s2, $s1, $s3));
+$ans = min($ans, calcPosCnt($s2, $s3, $s1));
+$ans = min($ans, calcPosCnt($s3, $s1, $s2));
+$ans = min($ans, calcPosCnt($s3, $s2, $s1));
 if ($ans === PHP_INT_MAX) {
     $ans = -1;
 }

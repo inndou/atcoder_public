@@ -26,12 +26,12 @@ function calc($key, $a_prev) {
 
 	// ボールを追加あり
 	foreach ($dps[$key] as $a_cur) {
-		calc($key + 1, $a_cur * $a_prev);
+		calcPosCnt($key + 1, $a_cur * $a_prev);
 	}
 
 //	// ボールを追加なし
 //	calc($key + 1, $a_prev);
 }
 
-calc(0, 1);
+calcPosCnt(0, 1);
 echo $ans . PHP_EOL;
