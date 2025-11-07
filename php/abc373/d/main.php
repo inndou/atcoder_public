@@ -5,9 +5,10 @@
 //$as = explode(' ', trim(fgets(STDIN)));
 
 // N, M を読み込み
-$union_find = new WeightedUnionFind($n);
+//$union_find = new WeightedUnionFind($n);
+$union_find = new PotentialUnionFind($n);
 
-for ($i = 0; $i < $m; $i++) {
+for ($i = 1; $i <= $m; $i++) {
     $stdin = trim(fgets(STDIN));
 	[$u, $v, $w] = array_map('intval', explode(' ', $stdin));
     $u--; $v--;
@@ -19,120 +20,77 @@ $x = array_fill(0, $n, 0);
 for ($i = 0; $i < $n; $i++) {
     $x[$i] = $union_find->getPotential($i);
 }
-echo PHP_EOL;
 
 // 出力
-echo implode(" ", $x);
+echo implode(" ", $x) . PHP_EOL;
 
-class WeightedUnionFind
+
+
+class PotentialUnionFind
 {
+    // 根の頂点数
     private array $_root_node_sizes;
-    private array $_nood_root_nodes;
-    private array $_node_weight_diffs;
+    private array $_node_root_nodes;
+    private array $_node_potentials; // 親基準のポテンシャル(実際には、ほとんどのメソッドがfindを経由するため、根基準のポテンシャルとして扱える)
 
     public function __construct(int $n) {
         $this->_root_node_sizes = array_fill(0, $n, 1);
-        $this->_nood_root_nodes = array_fill(0, $n, -1);
-        $this->_node_weight_diffs = array_fill(0, $n, 0); // 親基準の重み
+        $this->_node_root_nodes = array_fill(0, $n, -1);
+        $this->_node_potentials = array_fill(0, $n, 0);
     }
 
-    /*
-     * 根を探す
-     * (経路圧縮＋ポテンシャル更新 も同時に実行)
-     * @param int $node
-     * @return int
-     */
     public function find(int $node): int {
         // 根の場合、自身を戻す
-        if ($this->_nood_root_nodes[$node] === -1) {
+        if ($this->_node_root_nodes[$node] == -1) {
             return $node;
         } else { // 根でない場合
             $nodes = [];
             // 親ノードを順繰り根に向かって進む
-            while ($this->_nood_root_nodes[$node] >= 0) {
+            while ($this->_node_root_nodes[$node] >= 0) {
                 // 順番に注意
                 $nodes[] = $node;
-                $node = $this->_nood_root_nodes[$node];
+                $node = $this->_node_root_nodes[$node];
             }
-
             // 順繰り進んだすべてのノードの根を変更
             $cum = 0;
-            foreach ($nodes as $node_value) {
+            foreach (array_reverse($nodes) as $node_value) { // 根から開始
                 // {注意} 右辺を$this->_nood_root_nodes[$node]としない(-1が入ることがある)
-                $this->_nood_root_nodes[$node_value] = $node;
-                $cum += $this->_node_weight_diffs[$node_value];
-                $this->_node_weight_diffs[$node_value] = $cum;
+                $this->_node_root_nodes[$node_value] = $node;
+                $cum += $this->_node_potentials[$node_value];
+                $this->_node_potentials[$node_value] = $cum;
             }
             return $node;
         }
     }
 
-    /**
-     * 2つの頂点を連結する
-     * @param int $node_x
-     * @param int $node_y
-     * @param int $weight 条件: potential(y) - potential(x) = $w
-     * @return bool 連結出来たかどうか
-     */
-    public function unite(int $node_x, int $node_y, int $weight = 0): bool
-    {
-        // 代表値 (木の根) を求め、同時にポテンシャルを根基準へ
+
+    public function unite(int $node_x, int $node_y, int $weight = 0): bool {
+        // 代表値 (木の根) を求める
         $root_x = $this->find($node_x);
         $root_y = $this->find($node_y);
+        $node_x_potential = $this->_node_potentials[$node_x];
+        $node_y_potential = $this->_node_potentials[$node_y];
 
-        // すでに同じ集合なら、条件が満たせているかどうかだけ確認可能
+        // すでに同じ集合に属するときは何もしない
         if ($root_x === $root_y) {
-            // 既存構造で potential(y) - potential(x) が w に合っているかの判定等が必要ならここで可能
             return false;
         }
 
-        $node_x_weight = $this->_node_weight_diffs[$node_x];
-        $node_y_weight = $this->_node_weight_diffs[$node_y];
-
+        // 根の頂点数が多きいものに小さいものを連結(木を低く保つ)
+        // (根の頂点数が小さいものの代表値(根)が大きいものになる)
         if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
-            $this->_node_weight_diffs[$root_x] = ($node_y_weight - $node_x_weight) - $weight;
+            $this->_node_potentials[$root_x] = ($node_y_potential - $weight) - $node_x_potential;
             [$root_x, $root_y] = [$root_y, $root_x];
         } else {
-            $this->_node_weight_diffs[$root_y] = ($node_x_weight + $weight) - $node_y_weight;
+            $this->_node_potentials[$root_y] = ($node_x_potential + $weight) - $node_y_potential;
         }
 
-        $this->_nood_root_nodes[$root_x] = $root_y;
-        $this->_root_node_sizes[$root_y] += $this->_root_node_sizes[$root_x];
+        // 左の木が低い
+        $this->_node_root_nodes[$root_y] = $root_x;
+        $this->_root_node_sizes[$root_x] += $this->_root_node_sizes[$root_y];
 
         return true;
-    }
 
-    /**
-     * 2つの頂点が連結しているかどうか
-     * @param int $node_x
-     * @param int $node_y
-     * @return bool
-     */
-    public function getIsUnited(int $node_x, int $node_y): bool
-    {
-        $node_x = $this->find($node_x);
-        $node_y = $this->find($node_y);
-        return $node_x === $node_y;
-    }
-
-    /**
-     * 頂点が連結している根の頂点数
-     * @param int $node_x
-     * @return int
-     */
-    public function getRootNodeSize(int $node_x): int
-    {
-        return $this->_root_node_sizes[$this->find($node_x)];
-    }
-
-    /**
-     * 根かどうか
-     * @param int $node_x
-     * @return bool
-     */
-    public function getIsRootNode(int $node_x): bool
-    {
-        return $this->_nood_root_nodes[$node_x] === -1;
     }
 
     /**
@@ -140,74 +98,72 @@ class WeightedUnionFind
      * @param int $node_x
      * @return int
      */
-    public function getPotential(int $node_x): int
-    {
-        $this->find($node_x); // 根基準にする
-        return $this->_node_weight_diffs[$node_x];
+    public function getPotential(int $node_x): int {
+        $this->find($node_x); // 根基準にする(戻り値は使用しない)
+        return $this->_node_potentials[$node_x];
     }
 
     /**
-     * 2点間のポテンシャル差: potential(y) - potential(x)
-     * 連結でない場合は null を返す
+     * ポテンシャルの差分
      * @param int $node_x
      * @param int $node_y
-     * @return ?int
+     * @return int|null
      */
-    public function getPotentialDiff(int $node_x, int $node_y): ?int
-    {
-        if (!$this->getIsUnited($node_x, $node_y)) {
+    public function getPotentialDiff(int $node_x, int $node_y): ?int {
+        if ($this->find($node_x) !== $this->find($node_y)) {
             return null;
-        }
-        return $this->getPotential($node_y) - $this->getPotential($node_x);
-    }
-}
-
-
-class WeightedUnionFind
-{
-    private array $_node_weight_diffs; // 親基準の重み
-
-    public function __construct(int $n) {
-        // ...
-        $this->_node_weight_diffs = array_fill(0, $n, 0);
-    }
-
-    public function find(int $node): int {
-        // ...
-
-        $cum = 0;
-        foreach ($nodes as $node_value) {
-            // ...
-            $cum += $this->_node_weight_diffs[$node_value];
-            $this->_node_weight_diffs[$node_value] = $cum;
-        }
-        // ...
-    }
-
-    public function unite(int $node_x, int $node_y, int $weight = 0): bool {
-        // ...
-        $node_x_weight = $this->_node_weight_diffs[$node_x];
-        $node_y_weight = $this->_node_weight_diffs[$node_y];
-
-        if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
-            $this->_node_weight_diffs[$root_x] = ($node_y_weight - $node_x_weight) - $weight;
-            [$root_x, $root_y] = [$root_y, $root_x];
         } else {
-            $this->_node_weight_diffs[$root_y] = ($node_x_weight + $weight) - $node_y_weight;
+            return  $this->_node_potentials[$node_y] - $this->_node_potentials[$node_x];
         }
     }
-
-    /**
-     * 根基準の重み
-     * @param int $node_x
-     * @return int
-     */
-    public function getWeight(int $node_x): int
-    {
-        $this->find($node_x); // 根基準にする
-        return $this->_node_weight_diffs[$node_x];
-    }
 }
+
+
+//class WeightedUnionFind
+//{
+//    private array $_node_weight_diffs; // 親基準の重み
+//
+//    public function __construct(int $n) {
+//        // ...
+//        $this->_node_weight_diffs = array_fill(0, $n, 0);
+//    }
+//
+//    public function find(int $node): int {
+//        // ...
+//
+//        $cum = 0;
+//        foreach ($nodes as $node_value) {
+//            // ...
+//            $cum += $this->_node_weight_diffs[$node_value];
+//            $this->_node_weight_diffs[$node_value] = $cum;
+//        }
+//        // ...
+//    }
+//
+//    public function unite(int $node_x, int $node_y, int $weight = 0): bool {
+//        // ...
+//        $node_x_weight = $this->_node_weight_diffs[$node_x];
+//        $node_y_weight = $this->_node_weight_diffs[$node_y];
+//
+//        if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
+//            $this->_node_weight_diffs[$root_x] = ($node_y_weight - $node_x_weight) - $weight;
+//            [$root_x, $root_y] = [$root_y, $root_x];
+//        } else {
+//            $this->_node_weight_diffs[$root_y] = ($node_x_weight + $weight) - $node_y_weight;
+//        }
+//    }
+//
+//    /**
+//     * 根基準の重み
+//     * @param int $node_x
+//     * @return int
+//     */
+//    public function getWeight(int $node_x): int
+//    {
+//        $this->find($node_x); // 根基準にする
+//        return $this->_node_weight_diffs[$node_x];
+//    }
+//}
 
 
 

@@ -14,14 +14,19 @@ for($i = 0; $i < $w; $i++) {
 }
 $eraseds = array_fill(0, $h, array_fill(0, $w, false));
 
+
 function erase(int $x, int $y) {
     global $uf_hs, $uf_ws, $eraseds, $ans, $h, $w;
     if (0 <= $x && $x < $h && 0 <= $y && $y < $w) {
+
+        // 渡されたマス自体を消す
         if ($eraseds[$x][$y] === true) {
             return;
         }
         $ans--;
         $eraseds[$x][$y] = true;
+
+        // 消されたマスが渡されたマスの隣接にある場合、連結する
         if ($y - 1 >= 0 && $eraseds[$x][$y - 1]) {
             $uf_hs[$x]->unite($y - 1, $y);
         }
@@ -49,6 +54,7 @@ while ($stdin = trim(fgets(STDIN))) {
     }
     [$Lx, $Rx] = $uf_ws[$c]->getLeftRights($r);
     [$Ly, $Ry] = $uf_hs[$r]->getLeftRights($c);
+    // getLeftRights・getRightRightsから1つ外側を消す
     erase($Lx - 1, $c);
     erase($Rx + 1, $c);
     erase($r, $Ly - 1);
@@ -63,14 +69,14 @@ class UnionFind {
     // 根の頂点数
     private array $_root_node_sizes;
     private array $_nood_root_nodes;
-    private array $_lefts;
-    private array $_rights;
+    private array $_left_mosts;
+    private array $_right_mosts;
 
     public function __construct(int $n) {
         $this->_root_node_sizes = array_fill(0, $n, 1);
         $this->_nood_root_nodes = array_fill(0, $n, -1);
-        $this->_lefts = range(0, $n - 1);
-        $this->_rights = range(0, $n - 1);
+        $this->_left_mosts = range(0, $n - 1);
+        $this->_right_mosts = range(0, $n - 1);
     }
 
     /*
@@ -125,8 +131,8 @@ class UnionFind {
         // 左の木が低い
         $this->_nood_root_nodes[$root_y] = $root_x;
         $this->_root_node_sizes[$root_x] += $this->_root_node_sizes[$root_y];
-        $this->_lefts[$root_x] = min($this->_lefts[$root_x], $this->_lefts[$root_y]);
-        $this->_rights[$root_x] = max($this->_rights[$root_x], $this->_rights[$root_y]);
+        $this->_left_mosts[$root_x] = min($this->_left_mosts[$root_x], $this->_left_mosts[$root_y]);
+        $this->_right_mosts[$root_x] = max($this->_right_mosts[$root_x], $this->_right_mosts[$root_y]);
 
         return true;
     }
@@ -165,7 +171,7 @@ class UnionFind {
     }
 
     public function getLeftRights(int $node_x): array {
-        return [$this->_lefts[$this->find($node_x)], $this->_rights[$this->find($node_x)]];
+        return [$this->_left_mosts[$this->find($node_x)], $this->_right_mosts[$this->find($node_x)]];
     }
 }
 
