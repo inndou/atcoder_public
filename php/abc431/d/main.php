@@ -14,22 +14,20 @@ for($i = 1; $i <= $n; $i++) {
     $stdin = trim(fgets(STDIN));
 	[$w, $h, $b] = array_map('intval', explode(' ', $stdin));
 
-    $dps_new = $dps;
     foreach ($dps as $j => $value) {
         // 頭に追加
         if(isset($dps[$j + $w]) === true) {
-            $dps_new[$j + $w] = max($dps_new[$j + $w], $value + $h);
+            $dps[$j + $w] = max($dps[$j + $w], $value + $h);
         } else {
-            $dps_new[$j + $w] = $value + $h;
+            $dps[$j + $w] = $value + $h;
         }
         // 体に追加
         if(isset($dps[$j]) === true) {
-            $dps_new[$j] = max($dps_new[$j], $value + $b);
+            $dps[$j] = max($dps[$j], $value + $b);
         } else {
-            $dps_new[$j] = $value + $b;
+            $dps[$j] = $value + $b;
         }
     }
-    $dps = $dps_new;
 
     $w_sum += $w;
 }
