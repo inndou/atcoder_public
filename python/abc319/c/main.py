@@ -5,7 +5,6 @@ import itertools
 if os.path.exists("input.txt") and "PYCHARM_HOSTED" in os.environ:
     sys.stdin = open("input.txt", "r")
 
-happy_cnt = 0
 
 
 def main() -> None:
@@ -14,10 +13,27 @@ def main() -> None:
         c_s = list(map(int, input().split()))
         grids.append(c_s)
 
+    happy_cnt = 0
     permutations = itertools.permutations(range(9))
     for permutation_values in permutations:
         visited = [[False] * 3 for i in range(3)]
-        dfs(permutation_values, grids, visited, 0)
+        for depth in range(9):
+            # 再帰完了条件
+            if depth == 8:  # 末尾の場合、省略ok
+                happy_cnt += 1
+                break
+
+            permutation = permutation_values[depth]
+            y, x = umpackNode(permutation)
+            visited[y][x] = True
+
+            # 9マス
+            if not judgeHorizontal(grids, visited, y): break
+            if not judgeVertical(grids, visited, x): break
+            if (y == x or y + x == 2) and not judgeDiagonal(grids, visited):
+                break
+
+            # visited[y][x] = False
 
     print(happy_cnt / 362880)
 
@@ -49,38 +65,6 @@ def judgeDiagonal(grids: list[list], visited: list[list]):
     if visited[1][1] == True and visited[2][0] == True and grids[1][1] == grids[2][0] and visited[0][2] == False: return False
     return True
 
-def dfs(permutation_values, grids: list[list], visited: list[list], depth) -> bool:
-    global happy_cnt
-    """
-    :param permutation_values:
-    :param grids:
-    :param visited:
-    :return:
-    """
-
-    # 再帰完了条件
-    if depth == 9: # 末尾の場合、省略ok
-        happy_cnt += 1
-        return True
-
-    permutation = permutation_values[depth]
-    y, x = umpackNode(permutation)
-    visited[y][x] = True
-
-    # 9マス
-    if not judgeHorizontal(grids, visited, 0): return False
-    if not judgeHorizontal(grids, visited, 1): return False
-    if not judgeHorizontal(grids, visited, 2): return False
-    if not judgeVertical(grids, visited, 0): return False
-    if not judgeVertical(grids, visited, 1): return False
-    if not judgeVertical(grids, visited, 2): return False
-    if not judgeDiagonal(grids, visited): return False
-
-    if not dfs(permutation_values, grids, visited, depth + 1): return False
-
-    visited[y][x] = False
-
-    return True
 
 if __name__ == '__main__':
     main()

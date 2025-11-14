@@ -81,6 +81,6 @@ function dfs(int $y, int $x, array &$routes, bool $is_good) {
 
 
 
-
+// TODO 20251113 python judgeHorizontal judgeVertical judgeDiagonal のすべてで該当する列のみでok
 
 
