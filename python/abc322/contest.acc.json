@@ -38,7 +38,12 @@
       "id": "abc322_e",
       "label": "E",
       "title": "Product Development",
-      "url": "https://atcoder.jp/contests/abc322/tasks/abc322_e"
+      "url": "https://atcoder.jp/contests/abc322/tasks/abc322_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.py"
+      }
     },
     {
       "id": "abc322_f",

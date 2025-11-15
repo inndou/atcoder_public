@@ -13,9 +13,10 @@ def main() -> None:
     #a_s = input().split()
     #a_s = [input().split() for _ in range(n)]
 
-    main_que = deque()
+    main_que = []
+    heapq.heapify(main_que)
     for member in range(n):
-        main_que.append(member)
+        heapq.heappush(main_que, (member, member))
 
     # for i in range(n):
     #     print(main_que.popleft())
@@ -33,22 +34,17 @@ def main() -> None:
         # 現在時までのmemberを復帰
         while len(span_que) > 0 and span_que[0][0] <= time:
             _, member = heapq.heappop(span_que)
-            main_que.append(member)
+            heapq.heappush(main_que, (member, member))
 
         if len(main_que) == 0:
             continue
         else:
-            member = main_que.popleft()
+            _, member = heapq.heappop(main_que)
             worths[member] += worth
             heapq.heappush(span_que, ((time + span), member))
 
     for worth in worths:
         print(worth)
-
-
-
-
-
 
 if __name__ == '__main__':
     main()
