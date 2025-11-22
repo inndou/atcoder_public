@@ -3,6 +3,33 @@
 declare(strict_types=1);
 
 [$k] = fscanf(STDIN, "%d");
+
+//$text = implode(range(0, 9));
+
+$que = new SplQueue();
+$que->enqueue('');
+
+$cnt = 0;
+while ($que->isEmpty() === false) {
+    $str = $que->dequeue();
+    if($str !== '') {
+//        echo $str . PHP_EOL;
+        $cnt++;
+    }
+    if($cnt === $k) break;
+
+    for ($i = 0; $i <= 9; $i++) {
+        if($str === '' && $i === 0) continue;
+        if(strlen($str) > 0 && $str[strlen($str) - 1] <= $i) continue;
+
+        $que->enqueue($str . $i);
+    }
+}
+
+echo $str . PHP_EOL;
+
+
+
 //[$n, $m] = fscanf(STDIN, "%d %d");
 //$as = explode(' ', trim(fgets(STDIN)));
 //$as = [];
@@ -11,10 +38,10 @@ declare(strict_types=1);
 //}
 
 //$cnt = -1; // 00
-//permutation123('', 0);
+//permutation321('', 0);
 //
 //
-//function permutation123($string, $depth = 0) {
+//function permutation321($string, $depth = 0) {
 //    global $cnt, $k;
 //    $length = strlen($string);
 //    // 再帰完了条件
@@ -37,7 +64,7 @@ declare(strict_types=1);
 //            continue;
 //        }
 //
-//        permutation123(ltrim($string . strval($i), '0'), $depth + 1);
+//        permutation321(ltrim($string . strval($i), '0'), $depth + 1);
 //    }
 //}
 
@@ -67,6 +94,8 @@ declare(strict_types=1);
 
 
 // TODO 20250829 ある程度時間がかかる 初回の解法がdpのようでいい感じである
+// TODO 20251122 深さ優先探索の場合、集めた要素の最後に並び替えが必要なので、時間制限が厳しめ
+//   - 幅優先探索が一番楽である
 
 
 
