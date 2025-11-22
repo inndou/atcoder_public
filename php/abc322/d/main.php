@@ -9,12 +9,19 @@
 //}
 
 $polyominos = [];
+$sharp_cnt = 0;
 for($i = 0; $i < 3; $i++) {
     for ($j = 0; $j < 4; $j++) {
         $line = trim(fgets(STDIN));
 //        echo $line . PHP_EOL;
         $polyominos[$i][$j] = str_split($line);
+        $sharp_cnt += substr_count($line, "#");
     }
+}
+
+if($sharp_cnt !== 16) {
+    echo 'No' . PHP_EOL;
+    exit;
 }
 
 $angles = [0, 90, 180, 270];
@@ -30,6 +37,19 @@ foreach ($angles as $angle_0) {
                     for($pos_1_x = -3; $pos_1_x <= 3; $pos_1_x++) {
                         for ($pos_2_y = -3; $pos_2_y <= 3; $pos_2_y++) {
                             for ($pos_2_x = -3; $pos_2_x <= 3; $pos_2_x++) {
+//                                if(
+//                                    $angle_0 == 0
+//                                    && $angle_1 == 270
+//                                    && $pos_0_y === -1
+//                                    && $pos_0_x === 0
+//                                    && $pos_1_y === -1
+//                                    && $pos_1_x === -1
+//                                    && $pos_2_y === 0
+//                                    && $pos_2_x === 1
+//                                ) {
+//                                    $hoge = '';
+//                                }
+                                $is_ok = true;
                                 for ($y = 0; $y < 4; $y++) {
                                     for ($x = 0; $x < 4; $x++) {
                                         if (judge(
@@ -45,12 +65,15 @@ foreach ($angles as $angle_0) {
                                                 $y,
                                                 $x
                                         ) === false) {
-                                            break 3;
+                                            $is_ok = false;
+                                            break 2;
                                         }
                                     }
                                 }
-                                echo 'Yes' . PHP_EOL;
-                                exit;
+                                if($is_ok === true) {
+                                    echo 'Yes' . PHP_EOL;
+                                    exit;
+                                }
                             }
                         }
                     }
