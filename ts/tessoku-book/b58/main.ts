@@ -91,7 +91,7 @@ class SegmentTreeTessokuB58 {
 			const parentPos = Math.floor(childPos / 2);
 			const childLeftPos = parentPos * 2;
 			const childRightPos = parentPos * 2+ 1;
-			this.#_trees[parentPos] = Math.max(
+			this.#_trees[parentPos] = Math.min(
 				this.#_trees[childLeftPos], this.#_trees[childRightPos]
 			);
 			childPos = parentPos;
@@ -112,13 +112,13 @@ class SegmentTreeTessokuB58 {
 
 		// 全部含まれない
 		if(leafRightPos <= segmentLeftPos || segmentRightPos <= leafLeftPos) {
-			return 0;
+			return Number.MAX_SAFE_INTEGER;
 		}
 
 		const segmentMiddlePos = (segmentLeftPos + segmentRightPos) / 2;
 		const childLeftValue = this.query(leafLeftPos, leafRightPos, segmentRootPos * 2, segmentLeftPos, segmentMiddlePos);
 		const childRightValue = this.query(leafLeftPos, leafRightPos, segmentRootPos * 2 + 1, segmentMiddlePos, segmentRightPos);
-		return Math.max(childLeftValue, childRightValue);
+		return Math.min(childLeftValue, childRightValue);
 	}
 
 	public getTrees() {

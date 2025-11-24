@@ -6,17 +6,16 @@ function mainTessokuA11() {
     const as = stdins[1].split(" ").map(Number);
 
     let ok = -1
-    let ng = as.length
-    while (ng - ok > 1) {
-        let mid = Math.floor((ok + ng) / 2)
-        if(as[mid] <= x) {
+    let ng = n;
+    while(ng - ok > 1) {
+        const mid = Math.floor((ok + ng) / 2)
+        if(as[mid] < x) {
             ok = mid;
         } else {
-            ng = mid;
+            ng = mid
         }
     }
-
-    console.log(ok + 1)
+    console.log(ok + 2)
 }
 
 mainTessokuA11();
