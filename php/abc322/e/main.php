@@ -38,8 +38,8 @@ function sumDec(int $num_0, int $num_1, $p): int {
     $str_0 = decToHex($num_0, $p);
     $str_1 = decToHex($num_1, $p);
     $str_len = max(strlen($str_0), strlen($str_1));
-    $str_0 = str_pad($str_0, $str_len, "0");
-    $str_1 = str_pad($str_1, $str_len, "0");
+    $str_0 = str_pad($str_0, $str_len, "0", STR_PAD_LEFT);
+    $str_1 = str_pad($str_1, $str_len, "0", STR_PAD_LEFT);
 
     $str = '';
     for($i = 0; $i < $str_len; $i++) {
@@ -148,6 +148,7 @@ function decToHex(int $n, int $p): string {
             # TODO 複雑になるので0padする
             #   引き算はややこしいので足し算にする
             # TODO 最後の桁数をみた場合、ok
+ # TODO ポップコーンの拡張と考えるのが一番シンプルである
 
 
 
