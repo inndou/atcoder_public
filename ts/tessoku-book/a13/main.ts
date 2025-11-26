@@ -10,12 +10,12 @@ function mainTessokuA13() {
     let j = 0;
     let ans = 0;
     for( let i = 0; i < n; i++) {
-        while(j < n && as[j] - as[i] <= k) {
+        while(j < n && as[j + 1] - as[i] <= k) {
             j++;
         }
 
         if( j > i) {
-            ans += j - i - 1
+            ans += j - i
         } else {
             j++
         }

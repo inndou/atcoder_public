@@ -4,19 +4,30 @@ class BinaryIndexedTreeTessokuA06 {
     #_treeSize: number;
 
     constructor(n: number) {
-        this.#_treeSize = n;
         this.#_treeSize = 1;
-        while (this.#_treeSize < n) {
+        while(this.#_treeSize < n) {
             this.#_treeSize *= 2;
         }
+
         this.#_trees = Array(this.#_treeSize + 1).fill(0);
     }
 
     public update(leafPos: number, value: number) {
-        for(let index = leafPos + 1; index <= this.#_treeSize; index  += index & -index) {
-            this.#_trees[index] += value;
+        for(let i = leafPos + 1; i < this.#_treeSize; i += -i & i) {
+            this.#_trees[i] += value;
         }
     }
+
+    public query(leafPos: number) {
+        let value = 0;
+        for(let i = leafPos + 1; i > 0; i -= i & -i ) {
+            value += this.#_trees[i];
+        }
+        return value;
+    }
+
+
+
 
     public getTrees(): number[] {
         return this.#_trees;
@@ -97,6 +108,9 @@ function mainTessokuA06() {
         bit.update(i, 1);
     }
 
+    for(let i = 0; i < n; i++) {
+        console.log(bit.query(i))
+    }
     console.log(bit.getTrees())
 
     // for(let i = 0; i < n; i++) {

@@ -30,8 +30,51 @@ const isPrimeTessokuA26 = (n: number)  => {
 	return true;
 }
 
-function generateSmallPriceFactorsTessokuA26(n: number) {
+function generateSmallPrimeFactorsTessokuA26(n: number): number[] {
+	const smallPrimeFactors = [...Array(n + 1).keys()].map(x => x)
+	for(let i = 2; i * i <= n; i++) {
+		if(smallPrimeFactors[i] === i) {
+			for (let j = i * i; j <= n; j += i) {
+				smallPrimeFactors[j] = i;
+			}
+		}
+	}
+	return smallPrimeFactors;
+}
 
+function primeFactorizationTessoku26(n: number) {
+	const primeFactors: Record<number, number> = {};
+	for(let i = 2; i * i <= n; i++){
+		while(n % i == 0) {
+			n /= i;
+			primeFactors[i] ??= 0;
+			primeFactors[i]++;
+		}
+	}
+
+	if(n > 1) {
+		primeFactors[n] ??= 0;
+		primeFactors[n]++;
+	}
+	return primeFactors;
+}
+
+
+function primeFactorizationFromSPFTTessoku26(n: number) {
+	const smallPrimeFactors = generateSmallPrimeFactorsTessokuA26(n);
+	const primeFactorMap: Map<number, number> = new Map()
+	while (n > 1) {
+		if(primeFactorMap.has(smallPrimeFactors[n])) {
+			const value = primeFactorMap.get(smallPrimeFactors[n]);
+			if(typeof value !== "undefined") {
+				primeFactorMap.set(smallPrimeFactors[n], value + 1);
+			}
+		} else {
+			primeFactorMap.set(smallPrimeFactors[n], 1);
+		}
+		n /= smallPrimeFactors[n];
+	}
+	return primeFactorMap;
 }
 
 
@@ -47,18 +90,22 @@ const mainTessokuA26 = () => {
 		xs.push(x);
 	}
 
-	const xMax = xs.reduce((x, y) => Math.max(x, y))
-	const primes = generateAllPrimesTessokuA26(xMax)
-	// console.log(primes)
-	const primeSet = new Set(primes)
+	console.log(generateSmallPrimeFactorsTessokuA26(20))
+	console.log(primeFactorizationFromSPFTTessoku26(23))
+	console.log(primeFactorizationTessoku26(23))
 
-	for(let i = 0; i < q; i++) {
-		if(primeSet.has(xs[i])) {
-			console.log("Yes");
-		} else {
-			console.log("No");
-		}
-	}
+	// const xMax = xs.reduce((x, y) => Math.max(x, y))
+	// const primes = generateAllPrimesTessokuA26(xMax)
+	// // console.log(primes)
+	// const primeSet = new Set(primes)
+	//
+	// for(let i = 0; i < q; i++) {
+	// 	if(primeSet.has(xs[i])) {
+	// 		console.log("Yes");
+	// 	} else {
+	// 		console.log("No");
+	// 	}
+	// }
 
 }
 
