@@ -9,6 +9,25 @@ while ($stdin = trim(fgets(STDIN))) {
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 $neighbor_dists = array_fill(0, 2, array_fill(0, $n, PHP_INT_MAX));
 $neighbor_dists[0][0] = 0;
 $neighbor_dists[1][0] = 0;
@@ -61,4 +80,5 @@ echo min($neighbor_dists[0][$n - 1], $neighbor_dists[1][$n - 1]) . PHP_EOL;
 
 
 // TODO 20250818 とけたが時間が掛かりすぎ(2頂点ダイクストラ。頂点倍化)
+//   - + dpに近い考え
 

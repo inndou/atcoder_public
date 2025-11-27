@@ -30,19 +30,19 @@ def main() -> None:
         if len(main_que) == 0 or (len(waiting_que) > 0 and waiting_que[0][1][0] == main_time):
             # waiting_que
             _, [t, d] = heapq.heappop(waiting_que)
-            heapq.heappush(main_que, (d, [t, d]))
+            heapq.heappush(main_que, (t + d, [t, d]))
             while len(waiting_que) > 0 and waiting_que[0][1][0] == t:
                 _, [t, d] = heapq.heappop(waiting_que)
-                heapq.heappush(main_que, (d, [t, d]))
+                heapq.heappush(main_que, (t + d, [t, d]))
 
             # main_que がない場合、使用
             main_time = t
 
         # main_que
-        while len(main_que) > 0 and main_que[0][1][1] < main_time:
+        while len(main_que) > 0 and main_que[0][1][0] + main_que[0][1][1] < main_time:
             _, [d, t] = heapq.heappop(main_que)
 
-        while len(main_que) > 0:
+        if len(main_que) > 0:
             _, [d, t] = heapq.heappop(main_que)
             main_time += 1
             ans += 1
