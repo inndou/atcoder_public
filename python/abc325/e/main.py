@@ -18,14 +18,13 @@ def main() -> None:
 
     que = []
     heapq.heapify(que)
-    heapq.heappush(que, (0, {'node': 0, 'is_train': 0}))
+    heapq.heappush(que, (0, (0,  0)))
     dists = [[sys.maxsize for _ in range(2)] for _ in range(n)] # is_train
     dists[0][0] = 0
     visiteds = [[False for _ in range(2)] for _ in range(n)]
 
     while len(que) > 0:
-        _, nodeIsTrain = heapq.heappop(que)
-        node, is_train = itemgetter('node', 'is_train')(nodeIsTrain)
+        _, (node, is_train) = heapq.heappop(que)
         dist = dists[node][is_train]
 
         if visiteds[node][is_train]:
@@ -37,28 +36,29 @@ def main() -> None:
                 continue
 
             # 距離
-            dist_cur_with_train = dist + graphs[node][neighborNode] + b
-            dist_cur_without_train = dist + graphs[node][neighborNode]
+            dist_cur_with_train = dist + graphs[node][neighborNode] * b + c
+            dist_cur_without_train = dist + graphs[node][neighborNode] * a
 
             if is_train:
                 is_train_cur = True
                 if dists[neighborNode][is_train_cur] > dist_cur_with_train:
-                    heapq.heappush(que, (dist_cur_with_train, {'node': neighborNode, 'is_train': is_train_cur}))
+                    heapq.heappush(que, (dist_cur_with_train, (neighborNode, is_train_cur)))
                     dists[neighborNode][True] = dist_cur_with_train
             else:
                 # 電車に乗らない
                 is_train_cur = False
                 if dists[neighborNode][is_train_cur] > dist_cur_without_train:
-                    heapq.heappush(que, (dist_cur_without_train, {'node': neighborNode, 'is_train': is_train_cur}))
+                    heapq.heappush(que, (dist_cur_without_train, (neighborNode, is_train_cur)))
                     dists[neighborNode][False] = dist_cur_without_train
                 # 電車に乗る
                 is_train_cur = True
                 if dists[neighborNode][is_train_cur] > dist_cur_with_train:
-                    heapq.heappush(que, (dist_cur_with_train, {'node': neighborNode, 'is_train': is_train_cur}))
-                    dists[neighborNode][False] = dist_cur_with_train
+                    heapq.heappush(que, (dist_cur_with_train, (neighborNode, is_train_cur)))
+                    dists[neighborNode][True] = dist_cur_with_train
 
 
-    print(max(dists[n - 1][True], dists[n - 1][False]))
+    # print(dists)
+    print(min(dists[n - 1][True], dists[n - 1][False]))
 
 if __name__ == '__main__':
     main()
