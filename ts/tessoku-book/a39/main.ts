@@ -8,29 +8,61 @@ const mainTessokuA39 = () => {
 //	let as = [];
 // 	const heap = new Heap((x: number, y: number) => x - y);
 
-	const heap = new Heap<PriorityValuePair<number>>(
-		(a, b) => a.priority - b.priority
+	const mainQueue = new Heap<PriorityValuePair<number[]>>(
+		(x, y) => x.priority - y.priority
 	);
+
 	for(let i = 0; i < n; i++) {
 		const [l, r] = stdins[i + 1].split(" ").map(Number);
-		heap.push({ priority: r, value: l});
+		mainQueue.push({ priority: r, value: [l, r] })
 	}
-
-	let stopTimePre = Number.MIN_SAFE_INTEGER;
 	let ans = 0;
-	while (true) {
-		const values = heap.pop()
-		if(typeof values === 'undefined') {
+	// let lPre;
+	let rPre = 0;
+	while (mainQueue.size() !== 0) {
+		const priorityValuePair = mainQueue.pop()
+		if(typeof priorityValuePair === "undefined") {
 			break;
 		}
-		let {priority: stopTime, value: startTime} =  values;
-
-		if(stopTimePre <= startTime) {
-			stopTimePre = stopTime
+		const {priority, value: [lCur, rCur]} = priorityValuePair;
+		if(rPre > lCur) {
+			continue;
+		} else {
 			ans++;
 		}
+		// lPre = lCur;
+		rPre = rCur;
 	}
+
 	console.log(ans)
+
+
+
+
+
+	// const heap = new Heap<PriorityValuePair<number>>(
+	// 	(a, b) => a.priority - b.priority
+	// );
+	// for(let i = 0; i < n; i++) {
+	// 	const [l, r] = stdins[i + 1].split(" ").map(Number);
+	// 	heap.push({ priority: r, value: l});
+	// }
+	//
+	// let stopTimePre = Number.MIN_SAFE_INTEGER;
+	// let ans = 0;
+	// while (true) {
+	// 	const values = heap.pop()
+	// 	if(typeof values === 'undefined') {
+	// 		break;
+	// 	}
+	// 	let {priority: stopTime, value: startTime} =  values;
+	//
+	// 	if(stopTimePre <= startTime) {
+	// 		stopTimePre = stopTime
+	// 		ans++;
+	// 	}
+	// }
+	// console.log(ans)
 }
 
 class Heap<T> {
@@ -153,6 +185,7 @@ interface PriorityValuePair<T> {
 	priority: number;
 	value: T;
 }
+mainTessokuA39();
 
 // const priorityHeap = new Heap<PriorityValuePair<number>>(
 // 	(a, b) => a.priority - b.priority // 優先度の小さい順に並ぶ最小ヒープ
@@ -170,5 +203,4 @@ interface PriorityValuePair<T> {
 // console.log(minHeap.pop());
 // console.log(minHeap.pop());
 
-mainTessokuA39();
 

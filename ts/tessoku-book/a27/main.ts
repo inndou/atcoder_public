@@ -1,10 +1,18 @@
 
-const calculateGcdTessokuA27 = (x: number, y: number): number => {
-	if(y === 0) {
-		return x;
+const calculateGcdTessokuA27 = (x: number, y :number): number => {
+	if(x === 0) {
+		return y;
 	}
-	return calculateGcdTessokuA27(y, x % y)
+	return calculateGcdTessokuA27(y % x, x)
 }
+
+
+// const calculateGcdTessokuA27 = (x: number, y: number): number => {
+// 	if(y === 0) {
+// 		return x;
+// 	}
+// 	return calculateGcdTessokuA27(y, x % y)
+// }
 
 const mainTessokuA27 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();

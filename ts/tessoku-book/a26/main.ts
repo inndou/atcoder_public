@@ -43,9 +43,12 @@ function generateSmallPrimeFactorsTessokuA26(n: number): number[] {
 }
 
 function primeFactorizationTessoku26(n: number) {
+	// TODO エラトステネスの篩
+	// TODO 素因数分解の回数が少ない場合、ループを利用したほうが高速
 	const primeFactors: Record<number, number> = {};
 	for(let i = 2; i * i <= n; i++){
-		while(n % i == 0) {
+		// TODO あえてループ更新の最大値nを割っている
+		while(n % i === 0) {
 			n /= i;
 			primeFactors[i] ??= 0;
 			primeFactors[i]++;

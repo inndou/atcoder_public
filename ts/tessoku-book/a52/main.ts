@@ -1,4 +1,54 @@
 
+class Queue {
+	#_inputs: number[] = [];
+	#_outputs: number[] = [];
+
+	constructor() {
+	}
+
+	public enque(n: number): void{
+		this.#_inputs.push(n);
+	}
+
+	public deque(): number | null {
+		if(this.#_outputs.length === 0) {
+			if(this.#_inputs.length === 0) {
+				return null;
+			} else {
+				while (this.#_inputs.length > 0) {
+					const value = this.#_inputs.pop();
+					if(typeof value !== "undefined") {
+						this.#_outputs.push(value);
+					}
+				}
+			}
+		}
+
+		const value = this.#_outputs.pop();
+		if(typeof value !== "undefined") {
+			return value;
+		} else {
+			return null;
+		}
+	}
+
+	public top() {
+		if(this.#_outputs.length === 0) {
+			if(this.#_inputs.length === 0) {
+				return null;
+			} else {
+				while (this.#_inputs.length > 0) {
+					const value = this.#_inputs.pop();
+					if(typeof value !== "undefined") {
+						this.#_outputs.push(value);
+					}
+				}
+			}
+		}
+		return this.#_outputs[this.#_outputs.length - 1];
+	}
+}
+
 const mainTessokuA52 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
@@ -6,53 +56,20 @@ const mainTessokuA52 = () => {
 //	const [n, m] = stdins[0].split(" ").trim().map(Number);
 //	const as = stdins[0].trim().split(" ");
 //	let as = [];
-	const queue = new Queue<string>()
+	const queue = new Queue()
 	for(let i = 0; i < q; i++) {
 		const queries = stdins[i + 1].trim().split(" ");
 
 		if(queries[0] === '1') {
 			const x = queries[1]
-			queue.push(x);
+			queue.enque(x);
 		} else if(queries[0] === '2') {
-			console.log(queue.back());
+			console.log(queue.top());
 		} else {
-			queue.pop();
+			queue.deque();
 		}
 	}
 }
-
-
-class Queue<T> {
-	#_queue: Array<T> = []
-
-
-	public push(value: T) : void {
-		this.#_queue.push(value);
-	}
-
-	public pop(): T {
-		const tmps: Array<T> = [];
-		while (this.#_queue.length > 0) {
-			const value =this.#_queue.pop() as T
-			tmps.push(value)
-		}
-		this.#_queue = tmps; // TODO 付加がかかる
-
-		return this.#_queue.pop() as T
-	}
-
-	public front(): T {
-		return this.#_queue[0]
-	}
-
-	public back() {
-		return this.#_queue[this.#_queue.length - 1]
-	}
-
-
-}
-
-
 
 mainTessokuA52();
 
