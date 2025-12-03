@@ -1,3 +1,11 @@
-2 abc
-aa
-abc
+9 atcoder
+atoder
+atcode
+athqcoder
+atcoder
+tacoder
+jttcoder
+atoder
+atceoder
+atcoer
+

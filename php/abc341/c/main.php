@@ -2,45 +2,87 @@
 
 [$h, $w, $n] = fscanf(STDIN, "%d %d %d");
 [$t] = fscanf(STDIN, "%s");
+//$grids = [];
+//for($i = 0; $i < $h; ++$i) {
+//    $grids[] = str_split(trim(fgets(STDIN)));
+//}
+
 $grids = [];
 for($i = 0; $i < $h; ++$i) {
-    $grids[] = str_split(trim(fgets(STDIN)));
+    $tmps = str_split(trim(fgets(STDIN)));
+    foreach($tmps as $tmp) {
+        $grids[] = $tmp;
+    }
+
 }
-
-$ans = 0;
-$paths = str_split($t);
-for($i = 1; $i < $h - 1; ++$i) {
-    for($j = 1; $j < $w - 1; ++$j) {
-        // 海
-        if($grids[$i][$j] === '#') {
-            continue;
-        }
-
-        $y = $i;
-        $x = $j;
-        for($k = 0; $k < $n; ++$k) {
-            if($paths[$k] === 'U') {
-                $y--;
-            } else if($paths[$k] === 'D') {
-                $y++;
-            } else if($paths[$k] === 'R') {
-                $x++;
-            } else if($paths[$k] === 'L') {
-                $x--;
-            }
-
-            // 海
-            if($grids[$y][$x] === '#') {
-                continue 2;
-            }
-        }
-        $ans++;
-
+foreach ($grids as $key => $grid) {
+    if($grid === '#') {
+        $grids[$key] = false;
+    } else {
+        $grids[$key] = true;
     }
 }
 
+$steps = [
+    'U' => -$w,
+    'D' => +$w,
+    'L' => -1,
+    'R' => 1
+];
+
+$ans = 0;
+$t_length = strlen($t);
+for($i = 0; $i < $h * $w; ++$i) {
+    $pos = $i;
+    if ($grids[$pos] === false) {
+        continue;
+    }
+    for ($j = 0; $j < $t_length; ++$j) {
+        if ($grids[$pos + $steps[$t[$j]]] === true) {
+            $pos += $steps[$t[$j]];
+        } else {
+            continue 2;
+        }
+    }
+    $ans++;
+}
 echo $ans . PHP_EOL;
 
+
+//$ans = 0;
+//$paths = str_split($t);
+//for($i = 1; $i < $h - 1; ++$i) {
+//    for($j = 1; $j < $w - 1; ++$j) {
+//        // 海
+//        if($grids[$i][$j] === '#') {
+//            continue;
+//        }
+//
+//        $y = $i;
+//        $x = $j;
+//        for($k = 0; $k < $n; ++$k) {
+//            if($paths[$k] === 'U') {
+//                $y--;
+//            } else if($paths[$k] === 'D') {
+//                $y++;
+//            } else if($paths[$k] === 'R') {
+//                $x++;
+//            } else if($paths[$k] === 'L') {
+//                $x--;
+//            }
+//
+//            // 海
+//            if($grids[$y][$x] === '#') {
+//                continue 2;
+//            }
+//        }
+//        $ans++;
+//
+//    }
+//}
+//
+//echo $ans . PHP_EOL;
+//
 
 //$maps = [];
 //$count = 0;

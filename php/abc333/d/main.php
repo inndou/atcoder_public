@@ -4,38 +4,136 @@
 
 [$n] = fscanf(STDIN, "%d");
 $graphs = [];
+$one_pairs = [];
+$union_find = new UnionFind($n);
 while ($stdin = trim(fgets(STDIN))) {
-	[$u, $v] = explode(' ', $stdin);
+	[$u, $v] = array_map('intval', explode(' ', $stdin));
+    $u--; $v--;
+    if($u === 0 || $v === 0) {
+        if($u > $v) [$u, $v] = [$v, $u];
+        $one_pairs[] = $v;
+        continue;
+    }
 	$graphs[$u][] = $v;
 	$graphs[$v][] = $u;
+    $union_find->unite($u, $v);
 }
 
-// 1からの再帰処理
+//var_dump($one_pairs);
+//var_dump($graphs);
 
-$tmp = function ($node, $size) use (&$tmp, $graphs, &$visited) {
-	// 再帰完了条件
-	if(isset($visited[$node]) === true) {
-		return $size; // TODO
-	}
-
-	$visited[$node] = true;
-	$size++;
-
-	foreach ($graphs[$node] as $next_node) {
-		$size = $tmp($next_node, $size);
-	}
-	return $size;
-};
+$anss = [];
+foreach($one_pairs as $one_pair) {
+    $anss[] = $union_find->getRootNodeSize($one_pair);
+}
+rsort($anss);
+$ans = 0;
+foreach ($anss as $key => $value) {
+    if($key === 0) continue;
+    $ans += $value;
+}
+echo $ans + 1 . PHP_EOL;
 
 
-$sizes = [];
-foreach ($graphs[1] as $next_node) {
-	$visited = [1 => true];
-	$sizes[] = $tmp($next_node, 0);
+class UnionFind {
+    // 根の頂点数
+    private array $_root_node_sizes;
+    private array $_nood_root_nodes;
+
+    public function __construct(int $n) {
+        $this->_root_node_sizes = array_fill(0, $n, 1);
+        $this->_nood_root_nodes = array_fill(0, $n, -1);
+    }
+
+    /*
+     * 根を探す
+     * (経路圧縮も同時に実行)
+     * @param int $node
+     * @return int
+     */
+    public function find(int $node): int {
+        // 根の場合、自身を戻す
+        if ($this->_nood_root_nodes[$node] == -1) {
+            return $node;
+        } else { // 根でない場合
+            $nodes = [];
+            // 親ノードを順繰り根に向かって進む
+            while ($this->_nood_root_nodes[$node] >= 0) {
+                // 順番に注意
+                $nodes[] = $node;
+                $node = $this->_nood_root_nodes[$node];
+            }
+            // 順繰り進んだすべてのノードの根を変更
+            foreach ($nodes as $node_value) {
+                // {注意} 右辺を$this->_nood_root_nodes[$node]としない(-1が入ることがある)
+                $this->_nood_root_nodes[$node_value] = $node;
+
+            }
+            return $node;
+        }
+    }
+
+    /**
+     * 2つの頂点を連結する
+     * @param int $node_x
+     * @param int $node_y
+     * @return bool 連結出来たかどうか
+     */
+    public function unite(int $node_x, int $node_y): bool {
+        // 代表値 (木の根) を求める
+        $root_x = $this->find($node_x);
+        $root_y = $this->find($node_y);
+
+        // すでに同じ集合に属するときは何もしない
+        if ($root_x === $root_y) {
+            return false;
+        }
+
+        // 根の頂点数が多きいものに小さいものを連結(木を低く保つ)
+        // (根の頂点数が小さいものの代表値(根)が大きいものになる)
+        if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
+            [$root_x, $root_y] = [$root_y, $root_x];
+        }
+
+        // 左の木が低い
+        $this->_nood_root_nodes[$root_y] = $root_x;
+        $this->_root_node_sizes[$root_x] += $this->_root_node_sizes[$root_y];
+
+        return true;
+    }
+
+    /**
+     * 2つの頂点が連結しているかどうか
+     * @param int $node_x
+     * @param int $node_y
+     * @return bool
+     */
+    public function getIsUnited(int $node_x, int $node_y): bool {
+        $node_x = $this->find($node_x);
+        $node_y = $this->find($node_y);
+        return $node_x == $node_y;
+    }
+
+    /**
+     * 頂点が連結している根の頂点数
+     * @param int $node_x
+     * @return int
+     */
+    public function getRootNodeSize(int $node_x): int {
+        return $this->_root_node_sizes[$this->find($node_x)];
+    }
+
+    /**
+     * 根かどうか
+     * @param int $node_x
+     * @return bool
+     */
+    public function getIsRootNode(int $node_x): bool {
+        if($this->_nood_root_nodes[$node_x] === -1) {
+            return true;
+        }
+        return false;
+    }
 }
 
-$size_max = max($sizes);
-$ans = array_sum($sizes) - $size_max + 1;
-
-echo $ans . PHP_EOL;
 

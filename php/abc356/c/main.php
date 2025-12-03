@@ -17,23 +17,23 @@ dfs(0, []);
 echo $ans . PHP_EOL;
 
 function dfs($key_num, array $key_selected) {
-    global $n, $m, $dist, $cars, $ans;
+    global $n, $m, $visiteds, $cars, $ans;
 
     // 再帰完了条件
     if($key_num > $n) {
         return;
     }
-    if(count($key_selected) === $dist) {
+    if(count($key_selected) === $visiteds) {
         for($i = 0; $i < $m; $i++) {
             [$c, $as, $r] = $cars[$i];
             if($r === 'o') {
-                for($j = 0; $j < $dist; $j++) {
+                for($j = 0; $j < $visiteds; $j++) {
                     $key_select = $key_selected[$j];
                     if(isset($as[$key_select + 1]) === false) return; // 鍵なし
                 }
             } else {
                 $has_all_key = true;
-                for($j = 0; $j < $dist; $j++) {
+                for($j = 0; $j < $visiteds; $j++) {
                     $key_select = $key_selected[$j];
                     if(isset($as[$key_select + 1]) === false) $has_all_key = false;
                 }

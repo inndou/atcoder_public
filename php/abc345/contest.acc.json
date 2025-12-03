@@ -37,7 +37,12 @@
       "id": "abc345_d",
       "label": "D",
       "title": "Tiling",
-      "url": "https://atcoder.jp/contests/abc345/tasks/abc345_d"
+      "url": "https://atcoder.jp/contests/abc345/tasks/abc345_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc345_e",

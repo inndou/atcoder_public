@@ -1,0 +1,72 @@
+{
+  "contest": {
+    "id": "pastbook2022",
+    "title": "典型アルゴリズム問題集 上級〜エキスパート編",
+    "url": "https://atcoder.jp/contests/pastbook2022"
+  },
+  "tasks": [
+    {
+      "id": "pastbook2022_a",
+      "label": "A",
+      "title": "区間分割の仕方を最適化する問題",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_a"
+    },
+    {
+      "id": "pastbook2022_b",
+      "label": "B",
+      "title": "編集距離",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_b"
+    },
+    {
+      "id": "pastbook2022_c",
+      "label": "C",
+      "title": "各部分木の大きさ",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_c"
+    },
+    {
+      "id": "pastbook2022_d",
+      "label": "D",
+      "title": "最小共通祖先",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    },
+    {
+      "id": "pastbook2022_e",
+      "label": "E",
+      "title": "最大流",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_e"
+    },
+    {
+      "id": "pastbook2022_f",
+      "label": "F",
+      "title": "最小費用流",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_f",
+      "directory": {
+        "path": "f",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    },
+    {
+      "id": "pastbook2022_g",
+      "label": "G",
+      "title": "一点更新・区間最小値",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_g"
+    },
+    {
+      "id": "pastbook2022_h",
+      "label": "H",
+      "title": "区間加算・区間最小値",
+      "url": "https://atcoder.jp/contests/pastbook2022/tasks/pastbook2022_h",
+      "directory": {
+        "path": "h",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    }
+  ]
+}

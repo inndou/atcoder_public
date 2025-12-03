@@ -42,13 +42,23 @@
       "id": "abc328_d",
       "label": "D",
       "title": "Take ABC",
-      "url": "https://atcoder.jp/contests/abc328/tasks/abc328_d"
+      "url": "https://atcoder.jp/contests/abc328/tasks/abc328_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc328_e",
       "label": "E",
       "title": "Modulo MST",
-      "url": "https://atcoder.jp/contests/abc328/tasks/abc328_e"
+      "url": "https://atcoder.jp/contests/abc328/tasks/abc328_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc328_f",

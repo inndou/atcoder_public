@@ -1,0 +1,75 @@
+<?php
+
+[$n] = fscanf(STDIN, "%d");
+//[$n, $m] = fscanf(STDIN, "%d %d");
+//$as = explode(' ', trim(fgets(STDIN)));
+$base_scs = [];
+for ($i = 0; $i < $n; $i++) {
+//while ($stdin = trim(fgets(STDIN))) {
+    $stdin = trim(fgets(STDIN));
+	[$s, $c] = explode(' ', $stdin);
+    $base = $s;
+    while ($base % 2 === 0) {
+        $base = intdiv($base, 2);
+    }
+    $base_scs[strval($base)] ??= [];
+    $base_scs[strval($base)][$s] ??= 0;
+    $base_scs[strval($base)][$s] += intval($c);
+}
+
+
+$LIMIT =60;
+$ans = 0;
+foreach ($base_scs as $base => $scs) {
+    $base = gmp_intval($base);
+    $array = [];
+    for($i = 0; $i < $LIMIT; $i++) {
+        if($base > gmp_pow(10, 19)) {
+            continue;
+        }
+        $key = gmp_strval($base);
+        if(isset($scs[$key])) {
+            $array[$key] = $scs[$key];
+        } else {
+            $array[$key] = 0;
+        }
+        $base = gmp_mul($base, 2);
+    }
+
+    foreach ($array as $s => $c) {
+        $c = $array[$s]; // refresh
+        if(isset($array[$s * 2])) {
+            $array[$s * 2] += intdiv($c, 2);
+            $array[$s] = $c % 2;
+        }
+    }
+
+    foreach ($array as $s => $c) {
+        $ans += $c;
+    }
+}
+
+echo $ans . PHP_EOL;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
