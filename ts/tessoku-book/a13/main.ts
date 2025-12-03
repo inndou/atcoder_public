@@ -7,21 +7,38 @@ function mainTessokuA13() {
     const as = stdins[1].split(" ").map(Number);
     as.sort((x: number, y: number) => x - y)
 
-    let j = 0;
+    let j = 0
     let ans = 0;
-    for( let i = 0; i < n; i++) {
-        while(j < n && as[j + 1] - as[i] <= k) {
+    for(let i = 0; i < n; i++) {
+        while(j < n && as[i] - as[j] <= k) {
             j++;
         }
 
-        if( j > i) {
-            ans += j - i
+        if(j > i) {
+            ans += j - i - 1;
         } else {
-            j++
+            j++;
         }
     }
 
-    console.log(ans)
+    //
+    //
+    //
+    // let j = 0;
+    // let ans = 0;
+    // for( let i = 0; i < n; i++) {
+    //     while(j < n && as[j + 1] - as[i] <= k) {
+    //         j++;
+    //     }
+    //
+    //     if( j > i) {
+    //         ans += j - i
+    //     } else {
+    //         j++
+    //     }
+    // }
+    //
+    // console.log(ans)
 
 
 

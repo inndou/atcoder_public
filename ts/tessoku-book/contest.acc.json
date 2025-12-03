@@ -774,7 +774,12 @@
       "id": "tessoku_book_bu",
       "label": "A73",
       "title": "Marathon Route",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bu"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bu",
+      "directory": {
+        "path": "a73",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bv",
