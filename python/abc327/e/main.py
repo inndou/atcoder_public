@@ -12,30 +12,42 @@ def main() -> None:
     p_s = list(map(int, input().split()))
     #a_s = [input().split() for _ in range(n)]
 
-    p_s.sort(key=lambda x: -x)
-    print(*p_s)
-    cums = [0] * (n + 1)
-    cum_divisors = [0] * (n + 1)
-    print(*cums)
-    base = 1
+    dps:list[list[float]] = [[-1] * (n + 1) for _ in range(n + 1)]
+    dps[0][0] = 0
     for i in range(1, n + 1):
-        cums[i] = cums[i - 1] + p_s[i - 1] * 0.9 ** (i - 1)
-        cum_divisors[i] = cum_divisors[i - 1] + base
-        base *= 0.9
+        for j in range(n + 1):
+            if dps[i - 1][j] < 0:
+                continue
 
-    print(*cums)
-    print(*cum_divisors)
+            p = p_s[i - 1]
+            # 追加なし
+            dps[i][j] = max(dps[i][j], dps[i - 1][j])
 
+            # 追加あり
+            if j + 1 <  n + 1:
+                dps[i][j + 1] = max(dps[i][j + 1], dps[i - 1][j] * 0.9 + p)
+
+    # print(dps)
+
+    # p_s.sort(key=lambda x: -x)
+    # print(*p_s)
+    # cums = [0] * (n + 1)
+    # cum_divisors = [0] * (n + 1)
+    # print(*cums)
+    base = 1
+    denominator = 0
     ans = -sys.maxsize
     for i in range(1, n + 1):
-        a = cums[i]
-        b = cum_divisors[i]
-        c = 1200 / math.sqrt(i)
-        ans = (a / b) - c
-        print(a, b, c, ans)
-        # pass
+        nominator = dps[n][i]
+        denominator = denominator + base
+        base *= 0.9
+        minus = 1200 / math.sqrt(i)
+        # print(nominator, denominator, minus)
+
+        ans = max(ans, nominator / denominator - minus)
 
     print(ans)
+
 
 
 

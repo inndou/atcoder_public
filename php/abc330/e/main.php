@@ -309,5 +309,6 @@ class BinaryIndexedTree {
 //}
 
 // TODO 20250831 mexはaの値がどんなに大きくても$n以下にはならない 事前の値を控える カウント更新 bit更新ができてなかったので x === a かつその値がもともと1個の場合にエラーが発生していた
+// TODO 20251203 pythonの方はlowerBoundなしでやっているが、実質的にlowerBound(1)である
 
 

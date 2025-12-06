@@ -43,6 +43,9 @@ echo $ans . PHP_EOL;
 //echo $ans . PHP_EOL;
 
 
+// TODO 20251206 l <=  a + k * m <= r から 変形してkを求める
+
+
 
 
 

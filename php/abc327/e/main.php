@@ -39,7 +39,7 @@ function dfs(int $index, int $count, $numerator) {
 
 }
 
-// TODO $k, $k-1 に対する$numeratorの$dpが必要
+// TODO $dp[$n][$k] に対する$numeratorの$dpが必要
 /*
  * サンプル1
  * 1000 600 1200 から 2つ

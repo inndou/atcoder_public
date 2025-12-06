@@ -1,16 +1,16 @@
 <?php
 
-//[$n] = fscanf(STDIN, "%d");
-[$n, $h] = fscanf(STDIN, "%d %d");
+[$t] = fscanf(STDIN, "%d");
 //$as = explode(' ', trim(fgets(STDIN)));
 //$as = [];
 //while ($stdin = trim(fgets(STDIN))) {
 //	$as[] = explode(' ', $stdin);
 //}
 
+for($i = 0; $i < $t; $i++) {
+    [$n, $h] = fscanf(STDIN, "%d %d");
 
-for ($i = 1; $i < $n; $i++) {
-    [$t, $l, $u] = fscanf(STDIN, "%d %d %d");
-
-
+    for ($j = 1; $j < $n; $j++) {
+        [$t, $l, $u] = fscanf(STDIN, "%d %d %d");
+    }
 }

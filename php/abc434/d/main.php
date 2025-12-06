@@ -8,7 +8,7 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$grid_num = 6; // TODO
+$grid_num = 2000; // TODO
 
 $udlrs = [];
 for($i = 0; $i < $n; $i++) {
@@ -59,6 +59,7 @@ for($y = 0; $y <= $grid_num; $y++) {
 for($i = 0; $i < $n; $i++) {
     [$u, $d, $l, $r] = $udlrs[$i];
     $cum_1 = $cum_1s[$d][$r] - $cum_1s[$d][$l - 1] - $cum_1s[$u - 1][$r] + $cum_1s[$u - 1][$l - 1];
+//    echo $cum_1 . PHP_EOL;
     echo 4000000 - $all_covered + $cum_1 . PHP_EOL;
 }
 
