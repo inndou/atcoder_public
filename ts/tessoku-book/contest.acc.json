@@ -797,7 +797,12 @@
       "id": "tessoku_book_bx",
       "label": "A76",
       "title": "River Crossing",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bx"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bx",
+      "directory": {
+        "path": "a76",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "typical90_a",

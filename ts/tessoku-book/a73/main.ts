@@ -138,8 +138,8 @@ const mainTessokuA73 = () => {
 	for(let i = 0; i < m; i++) {
 		let [a, b, c, d] = stdins[i + 1].trim().split(" ").map(Number);
 		a--; b--;
-		graphs[a].push([b, c * 100000 -d, d])
-		graphs[b].push([a, c * 100000 -d, d])
+		graphs[a].push([b, c * 10000 -d, []])
+		graphs[b].push([a, c * 10000 -d, []])
 	}
 
 	const queue = new HeapTessokuA73<PriorityValuePair<number[]>>(
@@ -169,12 +169,14 @@ const mainTessokuA73 = () => {
 				continue;
 			}
 
-			queue.push({priority: 0, value: [neighborNode, dist + neighborDist, neighborTree]})
+			queue.push({priority: dist + neighborDist, value: [neighborNode, dist + neighborDist, neighborTree]})
 			dists[neighborNode] = dist + neighborDist;
 		}
 	}
 
-	console.log(dists)
+	const a = Math.ceil(dists[n - 1] / 10000);
+	const b = (a * 10000 - dists[n - 1])
+	console.log(a, b);
 }
 
 mainTessokuA73();
