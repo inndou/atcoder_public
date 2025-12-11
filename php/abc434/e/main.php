@@ -7,6 +7,8 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
+// TODO セグ木の場合、配列オーバー
+
 $imos = [];
 for($i = 0; $i < $q; $i++) {
     [$l, $r] = fscanf(STDIN, "%d %d");
