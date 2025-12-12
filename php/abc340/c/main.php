@@ -130,3 +130,7 @@ function dfs($x) {
 ////}
 ////
 ////echo divide($n) . PHP_EOL;
+
+// 20251212 TODO スライム問題の解法でもメモ化再帰でもok(こちらが短め)
+
+
