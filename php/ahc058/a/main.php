@@ -26,7 +26,9 @@ $machine_powers = array_fill(0, $l, array_fill(0, $n, 0));
 
 $apple = 1;
 
+$current_turn = 0;
 for ($i = 0; $i < $t; $i++) {
+    $current_turn = $i;
     [$level, $id] = selectEmpowerMachine();
 
     if ($level === -1 && $id === -1) {
@@ -48,24 +50,75 @@ for ($i = 0; $i < $t; $i++) {
 
 //    echo $apple . PHP_EOL;
 }
-
 function selectEmpowerMachine(): array {
-    global $l, $n, $apple;
-    $hasMachine = false;
-    for($level = 0; $level < $l; $level++) {
-        for($id = 0; $id < $n; $id++) {
-            if($apple >= calcMachinePowerCost($level, $id)) {
-                $hasMachine = true;
-                break 2;
-            }
-        }
-    }
-    if(!$hasMachine) {
+    global $l, $n, $apple, $t, $current_turn;
+    global $machine_nums, $machine_powers, $machine_power_costs, $apple_increase_rates;
+
+    $remain = $t - $current_turn;
+    if ($remain <= 0) {
         return [-1, -1];
     }
 
-    return [$level, $id];
+    $best_level = -1;
+    $best_id = -1;
+    $best_score = 0.0; // gain/cost の最大値
+
+    // ---- Level 0 の評価 ----
+    for ($j = 0; $j < $n; $j++) {
+        $level = 0;
+        $cost = $machine_power_costs[$level][$j] * ($machine_powers[$level][$j] + 1);
+        if ($cost > $apple) continue;  // 買えない
+
+        $B0 = $machine_nums[0][$j];
+        if ($B0 <= 0) continue;
+
+        // ΔS0 = A_j * B0 * R
+        $deltaS = $apple_increase_rates[$j] * $B0 * $remain;
+        $gain = $deltaS - $cost;
+        if ($gain <= 0) continue;  // 回収できないなら無視
+
+        $score = $gain / $cost;
+        if ($score > $best_score) {
+            $best_score = $score;
+            $best_level = $level;
+            $best_id = $j;
+        }
+    }
+
+    // ---- Level 1 の評価 ----
+    if ($l >= 2) {
+        for ($j = 0; $j < $n; $j++) {
+            $level = 1;
+            $cost = $machine_power_costs[$level][$j] * ($machine_powers[$level][$j] + 1);
+            if ($cost > $apple) continue;
+
+            $B1 = $machine_nums[1][$j];
+            $P0 = $machine_powers[0][$j];
+            if ($B1 <= 0 || $P0 <= 0) continue;
+
+            // ΔS1 = A_j * P0 * B1 * R(R+1)/2
+            $deltaS = $apple_increase_rates[$j] * $P0 * $B1 * ($remain * ($remain + 1) / 2);
+            $gain = $deltaS - $cost;
+            if ($gain <= 0) continue;
+
+            $score = $gain / $cost;
+            if ($score > $best_score) {
+                $best_score = $score;
+                $best_level = $level;
+                $best_id = $j;
+            }
+        }
+    }
+
+    if ($best_level === -1) {
+        // どの強化も残りターンで回収できなさそう or そもそも買えない
+        return [-1, -1];
+    }
+
+    return [$best_level, $best_id];
 }
+
+
 
 
 function calcMachinePowerCost(int $level, int $id): int {
