@@ -17,7 +17,7 @@ dfs(0, []);
 echo $ans . PHP_EOL;
 
 function dfs($key_num, array $key_selected) {
-    global $n, $m, $visiteds, $cars, $ans;
+    global $n, $m, $visiteds, $cars, $inversion;
 
     // 再帰完了条件
     if($key_num > $n) {
@@ -43,7 +43,7 @@ function dfs($key_num, array $key_selected) {
             }
         }
 
-        $ans++;
+        $inversion++;
         return;
     }
 

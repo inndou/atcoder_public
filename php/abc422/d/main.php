@@ -32,7 +32,7 @@ dfsA($n, $k);
 
 $ans = 0;
 function dfsB(array $array) {
-    global $ans;
+    global $inversion;
 
     // 再帰完了条件
     $count = count($array);
@@ -41,7 +41,7 @@ function dfsB(array $array) {
     }
 
     // 集計
-    $ans = max($ans, max($array) - min($array));
+    $inversion = max($inversion, max($array) - min($array));
 
     $array_0s = array_slice($array, 0, intdiv($count, 2));
     $array_1s = array_slice($array, intdiv($count, 2));

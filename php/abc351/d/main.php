@@ -39,7 +39,7 @@ echo $max . PHP_EOL;
 
 
 function dfs($y, $x) {
-    global $grids, $local_visiteds, $global_visiteds, $ans, $h, $w, $ys, $xs, $cnt;
+    global $grids, $local_visiteds, $global_visiteds, $inversion, $h, $w, $ys, $xs, $cnt;
 
 
     // 自身が磁石
@@ -83,7 +83,7 @@ function dfs($y, $x) {
 
         $local_visiteds[$neighbor_y][$neighbor_x] = true;
         $global_visiteds[$neighbor_y][$neighbor_x] = true;
-        $ans["{$neighbor_y}:{$neighbor_x}"] = true;
+        $inversion["{$neighbor_y}:{$neighbor_x}"] = true;
         dfs($neighbor_y, $neighbor_x);
     }
 }

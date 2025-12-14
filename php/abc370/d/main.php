@@ -16,14 +16,14 @@ $eraseds = array_fill(0, $h, array_fill(0, $w, false));
 
 
 function erase(int $x, int $y) {
-    global $uf_hs, $uf_ws, $eraseds, $ans, $h, $w;
+    global $uf_hs, $uf_ws, $eraseds, $inversion, $h, $w;
     if (0 <= $x && $x < $h && 0 <= $y && $y < $w) {
 
         // 渡されたマス自体を消す
         if ($eraseds[$x][$y] === true) {
             return;
         }
-        $ans--;
+        $inversion--;
         $eraseds[$x][$y] = true;
 
         // 消されたマスが渡されたマスの隣接にある場合、連結する

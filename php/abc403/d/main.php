@@ -40,8 +40,8 @@ foreach ($dists as $dist_values) {
     foreach ($dist_values as $key => $value) {
         if($value === 0) {
             // TODO 清算
-            if($costs[0] > 0 && $costs[1] > 0) {
-                $ans += min($costs[0], $costs[1]);
+            if($machine_power_costs[0] > 0 && $machine_power_costs[1] > 0) {
+                $ans += min($machine_power_costs[0], $machine_power_costs[1]);
             }
             $costs = [0, 0];
         } else {

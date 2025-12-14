@@ -1,16 +1,15 @@
 <?php
 
-[$n] = fscanf(STDIN, "%d");
-[$s] = fscanf(STDIN, "%s");
+[$test_case] = fscanf(STDIN, "%d");
 //$as = [];
 //while ($stdin = trim(fgets(STDIN))) {
 //	$as[] = explode(' ', $stdin);
 //}
 
-echo $s;
-while (strlen($s) < $n) {
-    $s = 'o' . $s;
+for($i = 0; $i < $test_case; $i++) {
+    [$n, $h] = fscanf(STDIN, "%d %d");
+    for($j = 0; $j < $n; $j++) {
+        [$t, $l, $u] = fscanf(STDIN, "%d %d %d");
+    }
 }
-
-echo $s . PHP_EOL;
 

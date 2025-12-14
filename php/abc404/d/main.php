@@ -26,7 +26,7 @@ echo $ans . PHP_EOL;
 
 
 function dfs($zoo, $zoo_num, array $animal_nums, int $cost) {
-    global $ans, $zoo_animals, $n, $weapon_conditions, $m;
+    global $inversion, $zoo_animals, $n, $weapon_conditions, $m;
 
     // 追加
     foreach($zoo_animals[$zoo] as $animal) {
@@ -41,7 +41,7 @@ function dfs($zoo, $zoo_num, array $animal_nums, int $cost) {
                 return;
             }
         }
-        $ans = min($cost, $ans);
+        $inversion = min($cost, $inversion);
         return;
     }
 

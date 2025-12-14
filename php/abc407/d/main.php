@@ -16,7 +16,7 @@ dfs(0, 0, $placeds);
 echo $ans_max . PHP_EOL;
 
 function dfs(int $y, int $x, array $placeds): void {
-    global $ans_max, $h, $w, $costs;
+    global $ans_max, $h, $w, $machine_power_costs;
 
     // 範囲外($x >= $w) → 次の行へ
     if($x >= $w) {
@@ -31,7 +31,7 @@ function dfs(int $y, int $x, array $placeds): void {
         for($i = 0; $i < $h; $i++) {
             for($j = 0; $j < $w; $j++) {
                 if($placeds[$i][$j] === false) {
-                    $ans ^= $costs[$i][$j];
+                    $ans ^= $machine_power_costs[$i][$j];
                 }
             }
         }
