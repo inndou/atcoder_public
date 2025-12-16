@@ -1,162 +1,263 @@
 <?php
 
-//[$n] = fscanf(STDIN, "%d");
-[$n, $l, $t, $d] = fscanf(STDIN, "%d %d %d %d");
-$apple_increase_rates = array_map('intval', explode(' ', trim(fgets(STDIN))));
-$machine_power_costs[] = [];
-for($i = 0; $i < $l; $i++) {
-    $cs = array_map('intval', explode(' ', trim(fgets(STDIN))));
-    for($j = 0; $j < $n; $j++) {
-        $machine_power_costs[$i][$j] = $cs[$j];
-    }
+// 時間計測開始
+$start_time = microtime(true);
+$TIME_LIMIT = 1.75; // 安全マージンをとって1.75秒
+
+// --- 入力読み込み ---
+fscanf(STDIN, "%d %d %d %d", $N, $L, $T, $K);
+$A = array_map('intval', explode(' ', trim(fgets(STDIN))));
+$C = [];
+for($i = 0; $i < $L; $i++) {
+    $row = array_map('intval', explode(' ', trim(fgets(STDIN))));
+    foreach($row as $val) $C[] = $val; // 1次元配列に展開
 }
-$machine_nums = array_fill(0, $l, array_fill(0, $n, 1));
-$machine_powers = array_fill(0, $l, array_fill(0, $n, 0));
 
-/*
- * $n : ID数(10)
- * $l : レベル数(4)
- * $t : ターン数(500)
- * $k : 初期リンゴ
- * $apple_increase_rates(A): ID毎のリンゴの生産能力(リンゴ限定)
- * $costs(C): ID/レベル毎のリンゴの購入コスト
- * $machine_nums(B): ID/レベル毎の所持台数
- * $machine_powers(P): ID/レベル毎のリンゴ/機械の生産能力
- */
+// 定数
+$NUM_MACHINES = $N * $L;
 
-$apple = 1;
+// --- 1. 初期解の生成 (チューニング済みGreedy) ---
+// パラメータ設定
+$CHAIN_PENALTY = 0.05; // 0.0001だと厳しすぎて初期解が死ぬため緩和
 
-$current_turn = 0;
-for ($i = 0; $i < $t; $i++) {
-    $current_turn = $i;
-    [$level, $id] = selectEmpowerMachine();
+$solution = [];
+$apple = $K;
+$nums = array_fill(0, $NUM_MACHINES, 1);
+$powers = array_fill(0, $NUM_MACHINES, 0);
 
-    if ($level === -1 && $id === -1) {
-        echo -1 . PHP_EOL;
-    } else {
-        addMachinePower($level, $id);
-        echo $level . ' ' . $id . PHP_EOL;
-    }
-
-
-
-    // ターン終了時の処理
-    for($level = 0; $level < $l; $level++) {
-        for($id = 0; $id < $n; $id++) {
-            $apple += addApple($level, $id);
-            addMachineNum($level, $id);
-        }
-    }
-
-//    echo $apple . PHP_EOL;
+// 時間係数の事前計算 (高速化)
+$time_factors = [];
+for($t = 0; $t < $T; $t++) {
+    $rem = $T - $t;
+    // Level 0: rem
+    // Level 1: rem^2 / 2
+    // Level 2: rem^3 / 6
+    // Level 3: rem^4 / 24
+    $rem2 = $rem * $rem;
+    $rem3 = $rem2 * $rem;
+    $rem4 = $rem3 * $rem;
+    $time_factors[$t] = [
+        $rem,
+        $rem2 / 2.0,
+        $rem3 / 6.0,
+        $rem4 / 24.0
+    ];
 }
-function selectEmpowerMachine(): array {
-    global $l, $n, $apple, $t, $current_turn;
-    global $machine_nums, $machine_powers, $machine_power_costs, $apple_increase_rates;
 
-    $remain = $t - $current_turn;
-    if ($remain <= 0) {
-        return [-1, -1];
-    }
+// Greedy構築ループ
+for ($t = 0; $t < $T; $t++) {
+    $best_roi = -1.0;
+    $best_move = -1;
+    $best_cost = 0;
 
-    $best_level = -1;
-    $best_id = -1;
-    $best_score = 0.0; // gain/cost の最大値
+    // 高速化のためループ構造を最適化
+    for ($lv = 0; $lv < $L; $lv++) {
+        $tf = $time_factors[$t][$lv];
+        $offset = $lv * $N;
 
-    // ---- Level 0 の評価 ----
-    for ($j = 0; $j < $n; $j++) {
-        $level = 0;
-        $cost = $machine_power_costs[$level][$j] * ($machine_powers[$level][$j] + 1);
-        if ($cost > $apple) continue;  // 買えない
+        for ($sub_id = 0; $sub_id < $N; $sub_id++) {
+            $idx = $offset + $sub_id;
 
-        $B0 = $machine_nums[0][$j];
-        if ($B0 <= 0) continue;
+            // コスト計算
+            $cost = $C[$idx] * ($powers[$idx] + 1);
 
-        // ΔS0 = A_j * B0 * R
-        $deltaS = $apple_increase_rates[$j] * $B0 * $remain;
-        $gain = $deltaS - $cost;
-        if ($gain <= 0) continue;  // 回収できないなら無視
-
-        $score = $gain / $cost;
-        if ($score > $best_score) {
-            $best_score = $score;
-            $best_level = $level;
-            $best_id = $j;
-        }
-    }
-
-    // ---- Level 1 の評価 ----
-    if ($l >= 2) {
-        for ($j = 0; $j < $n; $j++) {
-            $level = 1;
-            $cost = $machine_power_costs[$level][$j] * ($machine_powers[$level][$j] + 1);
+            // 買えないならスキップ (Greedy構築時は厳密に)
             if ($cost > $apple) continue;
 
-            $B1 = $machine_nums[1][$j];
-            $P0 = $machine_powers[0][$j];
-            if ($B1 <= 0 || $P0 <= 0) continue;
+            $base = $A[$sub_id];
+            $cnt = $nums[$idx];
 
-            // ΔS1 = A_j * P0 * B1 * R(R+1)/2
-            $deltaS = $apple_increase_rates[$j] * $P0 * $B1 * ($remain * ($remain + 1) / 2);
-            $gain = $deltaS - $cost;
-            if ($gain <= 0) continue;
+            // 連鎖チェック (簡易版)
+            $chain_ok = true;
+            if ($lv > 0) {
+                // 直下のレベルのPowerが0なら効果が出ない
+                $lower_idx = $offset - $N + $sub_id;
+                if ($powers[$lower_idx] == 0) $chain_ok = false;
+            }
 
-            $score = $gain / $cost;
-            if ($score > $best_score) {
-                $best_score = $score;
-                $best_level = $level;
-                $best_id = $j;
+            $gain = $base * $cnt * $tf;
+            if (!$chain_ok) $gain *= $CHAIN_PENALTY;
+
+            // ROI (Return On Investment)
+            $roi = $gain / max(1, $cost);
+
+            if ($roi > $best_roi) {
+                $best_roi = $roi;
+                $best_move = $idx;
+                $best_cost = $cost;
             }
         }
     }
 
-    if ($best_level === -1) {
-        // どの強化も残りターンで回収できなさそう or そもそも買えない
-        return [-1, -1];
+    if ($best_move !== -1) {
+        $solution[$t] = $best_move;
+        $apple -= $best_cost;
+        $powers[$best_move]++;
+    } else {
+        $solution[$t] = -1;
     }
 
-    return [$best_level, $best_id];
+    // ターン終了処理 (シミュレーション)
+    // 1. Level 0 -> Apple
+    for ($j = 0; $j < $N; $j++) {
+        if ($powers[$j] > 0) {
+            $apple += $A[$j] * $nums[$j] * $powers[$j];
+        }
+    }
+    // 2. Level 1..3 -> Machine (昇順)
+    for ($lv = 1; $lv < $L; $lv++) {
+        $offset_curr = $lv * $N;
+        $offset_prev = $offset_curr - $N;
+        for ($j = 0; $j < $N; $j++) {
+            $idx_curr = $offset_curr + $j;
+            if ($powers[$idx_curr] > 0) {
+                $nums[$offset_prev + $j] += $nums[$idx_curr] * $powers[$idx_curr];
+            }
+        }
+    }
 }
 
+// 初期スコア
+$best_solution = $solution;
+$current_score = $apple;
+$best_score = $current_score;
 
+// --- 2. 山登り法 (Hill Climbing) ---
+// 関数呼び出しを排除し、ループ内インライン化で高速化
+$iter_count = 0;
 
+// シミュレーション用バッファ (メモリ確保コスト削減)
+$sim_nums = array_fill(0, $NUM_MACHINES, 1);
+$sim_powers = array_fill(0, $NUM_MACHINES, 0);
 
-function calcMachinePowerCost(int $level, int $id): int {
-    global $machine_power_costs, $machine_powers;
-    return $machine_power_costs[$level][$id] * ($machine_powers[$level][$id] + 1);
-}
-
-// 4パターンの処理の実装
-function addMachinePower(int $level, int $id): void {
-    global $apple, $machine_power_costs, $machine_powers;
-    $cost = calcMachinePowerCost($level, $id);
-    $apple -= $cost;
-    $machine_powers[$level][$id]++;
-}
-// nothing
-
-function addApple(int $level, int $id): int {
-    global $apple_increase_rates, $machine_nums, $machine_powers;
-    if($level === 0) {
-        return $apple_increase_rates[$id] * $machine_nums[$level][$id] * $machine_powers[$level][$id];
+while (true) {
+    $iter_count++;
+    if ($iter_count % 100 === 0) {
+        if ((microtime(true) - $start_time) > $TIME_LIMIT) break;
     }
 
-    return 0;
-}
-function addMachineNum(int $level, int $id): void {
-    if($level === 0) {
-        return;
+    // 近傍探索: 1箇所変更
+    $turn = mt_rand(0, $T - 1);
+    $old_move = $solution[$turn];
+
+    // 変更候補: 待機(-1) or ランダムなマシン
+    // 待機を多めに混ぜると詰まりにくい
+    if (mt_rand(0, 5) === 0) {
+        $new_move = -1;
+    } else {
+        $new_move = mt_rand(0, $NUM_MACHINES - 1);
     }
-    global $machine_nums, $machine_powers;
-    $machine_nums[$level - 1][$id] += $machine_nums[$level][$id] * $machine_powers[$level][$id];
+
+    if ($old_move === $new_move) continue;
+
+    $solution[$turn] = $new_move;
+
+    // --- 高速シミュレーション開始 ---
+    $sim_apple = $K;
+    // 配列リセット (fillよりループ代入が速い場合もあるが、単純化)
+    for($k=0; $k<$NUM_MACHINES; ++$k) {
+        $sim_nums[$k] = 1;
+        $sim_powers[$k] = 0;
+    }
+
+    // 500ターン回す
+    for ($t = 0; $t < $T; $t++) {
+        $mv = $solution[$t];
+
+        // 強化
+        if ($mv !== -1) {
+            // インライン展開: $C[$mv] * ($sim_powers[$mv] + 1)
+            $c = $C[$mv] * ($sim_powers[$mv] + 1);
+            if ($sim_apple >= $c) {
+                $sim_apple -= $c;
+                $sim_powers[$mv]++;
+            } else {
+                // お金が足りない場合は買わない (solution配列はそのままだが、効果は発揮しない)
+            }
+        }
+
+        // 生産 Lv0
+        for ($j = 0; $j < $N; $j++) {
+            if ($sim_powers[$j] > 0) {
+                $sim_apple += $A[$j] * $sim_nums[$j] * $sim_powers[$j];
+            }
+        }
+
+        // 生産 Lv1..3 (昇順処理)
+        for ($lv = 1; $lv < $L; $lv++) {
+            $offset_curr = $lv * $N;
+            $offset_prev = $offset_curr - $N;
+            for ($j = 0; $j < $N; $j++) {
+                $idx_curr = $offset_curr + $j;
+                if ($sim_powers[$idx_curr] > 0) {
+                    $sim_nums[$offset_prev + $j] += $sim_nums[$idx_curr] * $sim_powers[$idx_curr];
+                }
+            }
+        }
+    }
+    $new_score = $sim_apple;
+    // --- シミュレーション終了 ---
+
+    // 判定: スコアが上がれば採用 (山登り法)
+    if ($new_score > $current_score) {
+        $current_score = $new_score;
+        if ($current_score > $best_score) {
+            $best_score = $current_score;
+            $best_solution = $solution; // 配列コピー
+        }
+    } else {
+        // 却下: 元に戻す
+        $solution[$turn] = $old_move;
+    }
 }
 
+// --- 3. 最終結果出力 ---
+// 整合性チェックを行いながら出力
+$final_apple = $K;
+// $final_nums は出力には不要だが計算には必要
+$final_nums = array_fill(0, $NUM_MACHINES, 1);
+$final_powers = array_fill(0, $NUM_MACHINES, 0);
 
+for ($t = 0; $t < $T; $t++) {
+    $move = $best_solution[$t];
+    $actual_move = -1;
 
+    if ($move !== -1) {
+        $cost = $C[$move] * ($final_powers[$move] + 1);
+        if ($final_apple >= $cost) {
+            $final_apple -= $cost;
+            $final_powers[$move]++;
+            $actual_move = $move;
+        }
+    }
 
+    // 出力
+    if ($actual_move === -1) {
+        echo "-1" . PHP_EOL;
+    } else {
+        $lv = intdiv($actual_move, $N);
+        $id = $actual_move % $N;
+        echo "$lv $id" . PHP_EOL;
+    }
 
-
-
+    // 生産処理
+    for ($j = 0; $j < $N; $j++) {
+        if ($final_powers[$j] > 0) {
+            $final_apple += $A[$j] * $final_nums[$j] * $final_powers[$j];
+        }
+    }
+    for ($lv = 1; $lv < $L; $lv++) {
+        $offset_curr = $lv * $N;
+        $offset_prev = $offset_curr - $N;
+        for ($j = 0; $j < $N; $j++) {
+            $idx_curr = $offset_curr + $j;
+            if ($final_powers[$idx_curr] > 0) {
+                $final_nums[$offset_prev + $j] += $final_nums[$idx_curr] * $final_powers[$idx_curr];
+            }
+        }
+    }
+}
+?>
 
 
 
