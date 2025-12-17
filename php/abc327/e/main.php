@@ -8,25 +8,19 @@ $ps = array_reverse($ps);
 $dps = array_fill(0, $n + 1, array_fill(0, $n + 1, PHP_INT_MIN));
 $dps[0][0] = 0;
 
-//$muls = array_fill(0, $n + 1, 0);
-//for($i = 1; $i <= $n; $i++) {
-//    $muls[$i] = $ps[$i];
-//}
-
 for($i = 1; $i <= $n; $i++) { // $p のループ
     $mul = 1;
     for($j = 0; $j < $n; $j++) { // 文字数のループ
-        $p = $ps[$i - 1];
-        // 追加あり
-        if ($dps[$i - 1][$j] !== PHP_INT_MIN) {
+        if ($dps[$i - 1][$j] === PHP_INT_MIN) {
+            continue;
+        } else {
+            $p = $ps[$i - 1];
+            // 追加あり
             $dps[$i][$j + 1] = max($dps[$i][$j + 1], $dps[$i - 1][$j] + $p * $mul);
-        }
-        // 追加なし
-        if ($dps[$i - 1][$j] !== PHP_INT_MIN) {
+            // 追加なし
             $dps[$i][$j] = max($dps[$i][$j], $dps[$i - 1][$j]);
+            $mul *= 0.9;
         }
-
-        $mul *= 0.9;
     }
 }
 
@@ -77,7 +71,7 @@ echo $ans . PHP_EOL;
 //$numerator = 0;
 //$denominator = 0;
 //for($k = 1; $k < $n; $k++) {
-//    // TODO 毎回談策だと間に合わない？
+//    // TODO 毎回探索だと間に合わない？
 //    $numerator += $ps[$n - $k] * (0.9 ** ($k - 1));
 //    $denominator += (0.9 ** ($k - 1));
 //    $minus = 1200 / sqrt($k);
@@ -112,6 +106,7 @@ echo $ans . PHP_EOL;
  * 600 1000 1200 から 3つ
  * 0.9**2x600+0.9×1000+1.0×1200
  */
+// TODO 20251217 phpの場合、dpの中身の定数倍の調整が必要である(AIは1次元配列を推奨)
 
 
 
