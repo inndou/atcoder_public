@@ -10,33 +10,39 @@ while ($stdin = trim(fgets(STDIN))) {
     $edges[] = [$u, $v, $w];
 }
 
-// textをどうする？ 32まで
-// TODO 配列バージョンの作成
-$combinations = generateAllCombinations(range(0, 5), $k - 1);
+$combinations = [];
+generateAllCombinations($combinations, range(0, $m - 1), $n - 1);
 $hoge = '';
 
 
-
-function generateAllCombinations(array $array, int $k, int $start = 0, string $prefix = ''): array {
-    $text_length = count($array);
-
+function generateAllCombinations(array &$combinations, $array, int $k, int $start = 0, array $prefix_values = [], $depth = 0) {
+    $array_length = count($array);
     // 再帰完了条件
     if ($k === 0) {
-        return [$prefix];
+        /*
+         * 高速化のために
+         * $combinations[] = $prefix_values
+         * ではなくarray_sliceの使用
+         */
+        $combinations[] = array_slice($prefix_values, 0, $depth);
+        return;
     }
 
-    $combinations = [];
-    for ($i = $start; $i < $text_length - ($k - 1); $i++) { // $kが増えるごとループ長さは増えている
-        $char = $array[$i]; // 1文字選択
-        $prefix_char = $prefix . $char; // 接頭語
-
-        $all_combinations = generateAllCombinations($array, $k - 1, $i + 1, $prefix_char);
-        $combinations = array_merge($combinations, $all_combinations);
+    for ($i = $start; $i < $array_length - ($k - 1); $i++) { // $kが増えるごとループ長さは増えている
+        $value = $array[$i]; // 1値選択
+        $prefix_values[$depth] = $value; // 接頭値
+        generateAllCombinations($combinations, $array, $k - 1, $i + 1, $prefix_values, $depth + 1);
     }
-    return $combinations;
+    /*
+     * 高速化のために
+     * $combinations = array_merge($combinations, $all_combinations);
+     * や
+     * foreach ($all_combinations as $combination) {
+     *     $combinations[] = $combination;
+     * }
+     * ではなく外部から渡した$combinationsで一元化
+     */
 }
-
-var_dump(generateCombinations('abcde', 3)); // ['abc', 'abd', 'abe', ...]
 
 
 //$keys = array_keys($edges);
