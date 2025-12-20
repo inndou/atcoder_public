@@ -10,9 +10,22 @@ while ($stdin = trim(fgets(STDIN))) {
     $edges[] = [$u, $v, $w];
 }
 
+ini_set('memory_limit', '1500M');
+
 $combinations = [];
 generateAllCombinations($combinations, range(0, $m - 1), $n - 1);
-$hoge = '';
+
+// 最小全域木かどうか
+
+
+//$start_time = microtime(true);
+//$array = range(0, 32);
+//$array_length = count($array);
+//$combinations = [];
+//generateAllCombinations($combinations, $array, 7);
+//print_r($combinations[0]);
+//echo count($combinations) . PHP_EOL;
+//echo microtime(true) - $start_time . PHP_EOL;
 
 
 function generateAllCombinations(array &$combinations, $array, int $k, int $start = 0, array $prefix_values = [], $depth = 0) {
@@ -30,8 +43,9 @@ function generateAllCombinations(array &$combinations, $array, int $k, int $star
 
     for ($i = $start; $i < $array_length - ($k - 1); $i++) { // $kが増えるごとループ長さは増えている
         $value = $array[$i]; // 1値選択
-        $prefix_values[$depth] = $value; // 接頭値
+        $prefix_values[] = $value; // 接頭値
         generateAllCombinations($combinations, $array, $k - 1, $i + 1, $prefix_values, $depth + 1);
+        array_pop($prefix_values);
     }
     /*
      * 高速化のために

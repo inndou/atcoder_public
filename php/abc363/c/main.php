@@ -1,5 +1,7 @@
 <?php
 
+ini_set('memory_limit', '1000M');
+
 [$n, $k] = fscanf(STDIN, "%d %d");
 [$s] = fscanf(STDIN, "%s");
 //$as = explode(' ', trim(fgets(STDIN)));
@@ -7,11 +9,12 @@
 //while ($stdin = trim(fgets(STDIN))) {
 //	$as[] = explode(' ', $stdin);
 //}
-
-//$permutations = generateAllPermutations($s);
+//$permutations = [];
+//generateAllPermutations($permutations, str_split($s), strlen($s));
 //$caches = [];
 //$permutation_tmps = [];
 //foreach ($permutations as $permutation) {
+//    $permutation = implode('', $permutation);
 //    if(isset($caches[$permutation])) {
 //        continue;
 //    }
@@ -22,37 +25,89 @@
 //$permutations = $permutation_tmps;
 //$ans = 0;
 //foreach ($permutations as $permutation) {
-//    for($i = 0; $i <= $n - $k; $i++) {
-//        $string = substr($permutation, $i, $i + $k);
-//        if($string == strrev($string)) {
-//            $ans++;
-//        }
-//    }
+//   for($i = 0; $i <= $n - $k; $i++) {
+//       $string = substr($permutation, $i, $k);
+//       if($string == strrev($string)) {
+//           $ans++;
+//           break;
+//       }
+//   }
 //}
 //echo count($permutations) - $ans . PHP_EOL;
 
-$ans = 0;
-$chars = str_split($s);
-sort($chars);
-$is_success = true;
-$permutation_count = 0;
-while($is_success) {
-    $permutation = implode($chars);
-    $is_found = false;
-    for($i = 0; $i <= $n - $k; $i++) {
-        $string = substr($permutation, $i, $k);
-        if($string == strrev($string)) {
-            $is_found = true;
-            break;
+$target = range(0, 8);
+$start = microtime(true);
+$permutations = [];
+generateAllPermutations($permutations, $target, count($target));
+//generateAllPermutationStrs(implode('', $target));
+echo microtime(true) - $start . PHP_EOL;
+
+function generateAllPermutations(array &$permutations, array $array, int $k, array $prefix_values = []): void {
+    $array_length = count($array);
+    // 再起完了条件
+    if ($k === 0) {
+        $permutations[] = array_slice($prefix_values, 0, 9);
+        return;
+    }
+
+    for ($i = 0; $i < $array_length; $i++) {
+        $value = $array[$i]; // 1文字選択
+        $remain_values = array_merge(array_slice($array, 0, $i), array_slice($array, $i + 1)); // 残りの値
+        $prefix_values[] = $value;
+        generateAllPermutations($permutations, $remain_values, $k - 1, $prefix_values);
+        array_pop($prefix_values);
+    }
+}
+
+
+
+
+function generateAllPermutationStrs(string $text): array {
+
+    $text_length = strlen($text);
+
+    // 再起完了条件
+    if ($text_length <= 1) {
+        return [$text];
+    }
+
+    $permutations = [];
+    for ($i = 0; $i < $text_length; $i++) {
+        $char = $text[$i]; // 1文字選択
+        $remain_char = substr($text, 0, $i) . substr($text, $i + 1); // 残りの文字列
+
+        $all_permutations = generateAllPermutationStrs($remain_char);
+        foreach ($all_permutations as $permutation) {
+            $permutations[] = $char . $permutation;
         }
     }
-    if($is_found) {
-        $ans++;
-    }
-    $is_success = generateNextPermutation($chars);
-    $permutation_count++;
+
+    return $permutations;
 }
-echo $permutation_count - $ans . PHP_EOL;
+
+
+// $ans = 0;
+// $chars = str_split($s);
+// sort($chars);
+// $is_success = true;
+// $permutation_count = 0;
+// while($is_success) {
+//     $permutation = implode($chars);
+//     $is_found = false;
+//     for($i = 0; $i <= $n - $k; $i++) {
+//         $string = substr($permutation, $i, $k);
+//         if($string == strrev($string)) {
+//             $is_found = true;
+//             break;
+//         }
+//     }
+//     if($is_found) {
+//         $ans++;
+//     }
+//     $is_success = generateNextPermutation($chars);
+//     $permutation_count++;
+// }
+// echo $permutation_count - $ans . PHP_EOL;
 
 
 
@@ -87,34 +142,6 @@ function generateNextPermutation(array &$chars): bool {
     return true;
 }
 
-
-function generateAllPermutations(string $text): array {
-    global $memo;
-
-    $text_length = strlen($text);
-
-    // 再起完了条件
-    if(isset($memo[$text])) {
-        return $memo[$text];
-    }
-    if ($text_length < 2) {
-        return [$text];
-    }
-
-    $permutations = [];
-    for ($i = 0; $i < $text_length; $i++) {
-        $char = $text[$i]; // 1文字選択
-        $remain_char = substr($text, 0, $i) . substr($text, $i + 1); // 残りの文字列
-
-        $all_permutations = generateAllPermutations($remain_char);
-        $memo[$remain_char] = $all_permutations;
-        foreach ($all_permutations as $permutation) {
-            $permutations[] = $char . $permutation;
-        }
-    }
-
-    return $permutations;
-}
 
 
 //$chars = str_split($s);
