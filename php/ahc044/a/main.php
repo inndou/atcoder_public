@@ -132,7 +132,7 @@ function tryChangeB($abs) {
 
 
 function calculateScore(int $l): int {
-    global $abs, $ts;
+    global $edges, $ts;
 
     $score_sum = 0;
     $pos_counts = [];
@@ -142,9 +142,9 @@ function calculateScore(int $l): int {
         $pos_count_pre = $pos_counts[$pos_pre] ?? 0;
         // 奇数偶数による$a, $bの割り当て
         if($pos_count_pre % 2 === 1) {
-            $pos = $abs[$pos][0];
+            $pos = $edges[$pos][0];
         } else {
-            $pos = $abs[$pos][1];
+            $pos = $edges[$pos][1];
         }
 
         $pos_counts[$pos_pre] ??= 0;
@@ -165,8 +165,8 @@ function initializeAB(): int {
 };
 
 function outputAns(): void {
-    global $abs;
-    foreach($abs as $ab) {
+    global $edges;
+    foreach($edges as $ab) {
         [$a, $b] = $ab;
         echo "{$a} {$b}" . PHP_EOL;
     }

@@ -16,8 +16,8 @@ usort($abs, function($ab1, $ab2) {
 
 function calcAns(): array {
 	$ss = [[0, 0]];
-	global $abs;
-	foreach($abs as $i => $ab_values) {
+	global $edges;
+	foreach($edges as $i => $ab_values) {
 		[$a_to, $b_to] = $ab_values;
 
 		$min = PHP_INT_MAX;

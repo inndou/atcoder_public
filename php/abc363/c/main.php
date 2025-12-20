@@ -9,6 +9,8 @@ ini_set('memory_limit', '1000M');
 //while ($stdin = trim(fgets(STDIN))) {
 //	$as[] = explode(' ', $stdin);
 //}
+
+
 //$permutations = [];
 //generateAllPermutations($permutations, str_split($s), strlen($s));
 //$caches = [];
@@ -35,7 +37,7 @@ ini_set('memory_limit', '1000M');
 //}
 //echo count($permutations) - $ans . PHP_EOL;
 
-$target = range(0, 8);
+$target = range(0, 9);
 $start = microtime(true);
 $permutations = [];
 generateAllPermutations($permutations, $target, count($target));
@@ -43,14 +45,13 @@ generateAllPermutations($permutations, $target, count($target));
 echo microtime(true) - $start . PHP_EOL;
 
 function generateAllPermutations(array &$permutations, array $array, int $k, array $prefix_values = []): void {
-    $array_length = count($array);
     // 再起完了条件
     if ($k === 0) {
-        $permutations[] = array_slice($prefix_values, 0, 9);
+        $permutations[] = implode('',$prefix_values);
         return;
     }
 
-    for ($i = 0; $i < $array_length; $i++) {
+    for ($i = 0; $i < $k; $i++) {
         $value = $array[$i]; // 1文字選択
         $remain_values = array_merge(array_slice($array, 0, $i), array_slice($array, $i + 1)); // 残りの値
         $prefix_values[] = $value;
@@ -58,7 +59,6 @@ function generateAllPermutations(array &$permutations, array $array, int $k, arr
         array_pop($prefix_values);
     }
 }
-
 
 
 
