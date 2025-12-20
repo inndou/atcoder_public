@@ -22,18 +22,18 @@ for($i = 0; $i < $m; ++$i) {
     $in_degrees[$to]++;
 }
 
-$queue = new SplQueue();
-foreach ($in_degrees as $in_degree => $cnt) {
-    if($cnt === 0) {
-        $queue->enqueue($in_degree);
-        $dists[$in_degree] = 0;
+$queue = new SplPriorityQueue();
+foreach ($in_degrees as $node => $in_degree) {
+    if($in_degree === 0) {
+        $queue->insert($node, -$node);
+        $dists[$node] = 0;
     }
 }
 
 $sorted_nodes = [];
 while($queue->isEmpty() === false) {
-    $node = $queue->dequeue();
-    $sorted_nodes[] = $node;
+    $node = $queue->extract();
+    $sorted_nodes[] = $node + 1;
 
     foreach ($graphs[$node] as $neighbor_node) {
         $in_degrees[$neighbor_node]--;
@@ -42,11 +42,9 @@ while($queue->isEmpty() === false) {
             continue;
         }
 
-        $queue->enqueue($neighbor_node);
+        $queue->insert($neighbor_node, -$neighbor_node);
     }
 }
-
-print_r($sorted_nodes);
 
 if(count($sorted_nodes) === $n) {
     echo implode(' ', $sorted_nodes) . PHP_EOL;
