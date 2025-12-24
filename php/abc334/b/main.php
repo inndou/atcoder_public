@@ -3,15 +3,22 @@
 
 [$a, $m, $l, $r] = fscanf(STDIN, "%d %d %d %d");
 
-$ans = 0;
-if($l <= $a && $a <= $r) {
-    $ans += intdiv($r - $a, $m);
-    $ans += intdiv($a - $l, $m);
-    $ans ++;
+if ($a < $l) {
+    if(($l - $a) % $m === 0) {
+        echo intdiv($r - $a, $m) - intdiv($l - $a, $m) + 1 . PHP_EOL;
+    } else {
+        echo intdiv($r - $a, $m) - intdiv($l - $a, $m) . PHP_EOL;
+    }
+} else if($a > $r) {
+    if(($a - $r) % $m === 0) {
+        echo intdiv($a - $l, $m) - intdiv($a - $r, $m) + 1 . PHP_EOL;
+    } else {
+        echo intdiv($a - $l, $m) - intdiv($a - $r, $m) . PHP_EOL;
+    }
 } else {
-    $ans += intdiv($r - $l, $m);
+    echo intdiv($a - $l, $m) + intdiv($r - $a, $m) + 1 . PHP_EOL;
 }
-echo $ans . PHP_EOL;
+
 
 
 //if($l > $a) {

@@ -4,42 +4,68 @@
 
 [$n] = fscanf(STDIN, "%d");
 
-$queue = new SplPriorityQueue();
-$queue->insert($n, $n);
+// TODO heapでokだった？
 
+$memos = [];
+$memos[1] = 0;
+echo dfs($n, 0) . PHP_EOL;
 
-$dps = [];
-$cost = dfs($n);
-echo $cost . PHP_EOL;
-
-function dfs($x) {
-    global $dps;
-
-    // 再帰完了条件
-    if($x < 2) {
-        return 0;
+function dfs(int $x): int {
+    global $memos;
+    if(isset($memos[$x])) {
+        return $memos[$x];
     }
 
-    $cost = 0;
-    $value = intdiv($x, 2);
-    if(isset($dps[$value])) {
-        $cost += $dps[$value];
-    } else {
-        $dps[$value] = dfs($value);
-        $cost += $dps[$value];
-    }
+    $value = $x;
+    $lower = intdiv($x, 2);
+    $value += dfs($lower, $value);
+    $upper = intdiv($x + 1, 2);
+    $value += dfs($upper, $value);
 
-    $value = intdiv($x + 1, 2);
-    if(isset($dps[$value])) {
-        $cost += $dps[$value];
-    } else {
-        $dps[$value] = dfs($value);
-        $cost += $dps[$value];
-    }
-
-    $cost += $x;
-    return $cost;
+    $memos[$x] = $value;
+    return $value;
 }
+
+
+
+
+
+//$queue = new SplPriorityQueue();
+//$queue->insert($n, $n);
+//
+//
+//$dps = [];
+//$cost = dfs($n);
+//echo $cost . PHP_EOL;
+//
+//function dfs($x) {
+//    global $dps;
+//
+//    // 再帰完了条件
+//    if($x < 2) {
+//        return 0;
+//    }
+//
+//    $cost = 0;
+//    $value = intdiv($x, 2);
+//    if(isset($dps[$value])) {
+//        $cost += $dps[$value];
+//    } else {
+//        $dps[$value] = dfs($value);
+//        $cost += $dps[$value];
+//    }
+//
+//    $value = intdiv($x + 1, 2);
+//    if(isset($dps[$value])) {
+//        $cost += $dps[$value];
+//    } else {
+//        $dps[$value] = dfs($value);
+//        $cost += $dps[$value];
+//    }
+//
+//    $cost += $x;
+//    return $cost;
+//}
 
 //$queue = new SplPriorityQueue();
 //$queue->insert($n, $n);
@@ -132,5 +158,6 @@ function dfs($x) {
 ////echo divide($n) . PHP_EOL;
 
 // 20251212 TODO スライム問題の解法でもメモ化再帰でもok(こちらが短め)
+// 20251224 TODO メモ化再帰に慣れる
 
 

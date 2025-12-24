@@ -15,7 +15,7 @@ recurse($l, $r, $dimension, 'left'); // 左
 
 
 function recurse(int $left, int $right, int $dimension, string $dir) {
-    global $anss;
+    global $ans_set;
     // 再帰完了条件
     if($dimension < 0) {
         return;
@@ -36,7 +36,7 @@ function recurse(int $left, int $right, int $dimension, string $dir) {
         $middle_end = (intdiv($right, $length)) * $length; // 切り下げ
         recurse($left, $middle_start, $dimension - 1, 'left'); // 左
         for($i = $middle_start; $i < $middle_end; $i+=$length) { // 中央
-            $anss[] = [$i, $i + $length];
+            $ans_set[] = [$i, $i + $length];
         }
         recurse($middle_end, $right, $dimension - 1, 'right'); // 右
     } else {

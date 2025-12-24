@@ -3,36 +3,76 @@
 [$n] = fscanf(STDIN, "%d");
 
 $abs = [];
-$i = 0;
-$abs = [];
-while ($stdin = trim(fgets(STDIN))) {
-	[$a, $b] = array_map('intval', explode(' ', $stdin));
-    $a--; $b--;
-    if($a > $b) { // 方向の統一 $a が小さい
-        [$a, $b] = [$b, $a];
-    }
-    $abs[$a] = $i;
-    $abs[$b] = $i;
-    $i++;
+for($i = 0; $i < $n; $i++) {
+    [$a, $b] = fscanf(STDIN, "%d %d");
+    if($a > $b) [$a, $b] = [$b, $a];
+    $abs[] = [$a, -1];
+    $abs[] = [$b, $a];
 }
 
-ksort($abs);
+usort($abs, function($xs, $ys) {
+    return $xs[0] - $ys[0];
+});
 
 $stacks = [];
-foreach($abs as $pos_cur => $i_cur) {
-    [$pos_pre, $i_pre] = end($stacks);
-    if($i_pre === $i_cur) {
-        array_pop($stacks);
+for($i = 0; $i < $n * 2; $i++) {
+    [$pos_cur, $pair_cur] = $abs[$i];
+    if(count($stacks) > 0) {
+        [$pos_pre, $pair_pre] = $stacks[count($stacks) - 1];
+        if($pair_pre === -1) {
+            if ($pair_cur === $pos_pre) { // match
+                array_pop($stacks);
+            } else {
+                $stacks[] = [$pos_cur, $pair_cur];
+            }
+        } else {
+            $stacks[] = [$pos_cur, $pair_cur];
+        }
     } else {
-        array_push($stacks, [$pos_cur, $i_cur]);
+        $stacks[] = [$pos_cur, $pair_cur];
     }
 }
 
-if(count($stacks) > 1) {
+if(count($stacks) > 0) {
     echo 'Yes' . PHP_EOL;
 } else {
     echo 'No' . PHP_EOL;
 }
+
+
+
+
+//$abs = [];
+//$i = 0;
+//$abs = [];
+//while ($stdin = trim(fgets(STDIN))) {
+//	[$a, $b] = array_map('intval', explode(' ', $stdin));
+//    $a--; $b--;
+//    if($a > $b) { // 方向の統一 $a が小さい
+//        [$a, $b] = [$b, $a];
+//    }
+//    $abs[$a] = $i;
+//    $abs[$b] = $i;
+//    $i++;
+//}
+//
+//ksort($abs);
+//
+//$stacks = [];
+//foreach($abs as $pos_cur => $i_cur) {
+//    [$pos_pre, $i_pre] = end($stacks);
+//    if($i_pre === $i_cur) {
+//        array_pop($stacks);
+//    } else {
+//        array_push($stacks, [$pos_cur, $i_cur]);
+//    }
+//}
+//
+//if(count($stacks) > 1) {
+//    echo 'Yes' . PHP_EOL;
+//} else {
+//    echo 'No' . PHP_EOL;
+//}
 
 
 
@@ -113,5 +153,6 @@ if(count($stacks) > 1) {
 // TODO 20250913 (1,2), (3,4), (5,6) の場合、非交差 このパターンと平行ないくつかの線の組合せもありうる
 // TODO 円を切り開いて、交点があるか考える(円の弦のよくあるパターン)。その後スタックによって判断
 // TODO @see https://atcoder.jp/contests/abc338/editorial/9172
+//   - pairs と is_openersでアルゴリズム を記述した方が高速 anki
 
 
