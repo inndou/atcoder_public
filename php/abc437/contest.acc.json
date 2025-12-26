@@ -64,7 +64,12 @@
       "id": "abc437_f",
       "label": "F",
       "title": "Manhattan Christmas Tree 2",
-      "url": "https://atcoder.jp/contests/abc437/tasks/abc437_f"
+      "url": "https://atcoder.jp/contests/abc437/tasks/abc437_f",
+      "directory": {
+        "path": "f",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc437_g",
