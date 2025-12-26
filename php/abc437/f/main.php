@@ -24,7 +24,7 @@ for($j = 0; $j < $q; $j++){
     $queries = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
     if($queries[0] === 1) {
-        $i = $queries[1];
+        $i = $queries[1] - 1;
         $x = $queries[2];
         $y = $queries[3];
 
@@ -33,8 +33,8 @@ for($j = 0; $j < $q; $j++){
         $sts[2]->update($i, -$x + $y); // -+
         $sts[3]->update($i, -$x - $y); // --
     } else {
-        $l = $queries[1];
-        $r = $queries[2];
+        $l = $queries[1] - 1;
+        $r = $queries[2] - 1;
         $x = $queries[3];
         $y = $queries[4];
 
