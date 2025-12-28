@@ -17,42 +17,42 @@ for($i = 0; $i < $n; $i++){
 }
 
 
-//$dps = array_fill(0, $n, array_fill(0, $n, PHP_INT_MIN));
-//$dps[0][$n - 1] = 0;
-////cf. 単純なfor文2つの場合、左右右のようなパターンができる(左右左のようなパターンができない)
-////cf. 2少ない長さで、実際には1少ない状態から開始
-//for ($length = $n - 2; $length >= 0; $length--) {
-//    for ($l = 0; $l < $n - $length; $l++) {
-//        $r = $l + $length;
-//
-//        $score_1 = 0;
-//        // 右が中央にあるのに左を操作
-//        if ($l >= 1 && $l <= $pas[$l - 1][0] && $pas[$l - 1][0] <= $r) {
-//            $score_1 = $pas[$l - 1][1];
-//        }
-//
-//        $score_2 = 0;
-//        if ($r <= $n - 2 && $l <= $pas[$r + 1][0] && $pas[$r + 1][0] <= $r) {
-//            $score_2 = $pas[$r + 1][1];
-//        }
-//        // 同時に得点を得ることあり
-//
-//        if ($l == 0) {
-//            $dps[$l][$r] = $dps[$l][$r + 1] + $score_2;
-//        } elseif ($r == $n - 1) {
-//            $dps[$l][$r] = $dps[$l - 1][$r] + $score_1;
-//        } else {
-//            $dps[$l][$r] = max(
-//                $dps[$l - 1][$r] + $score_1,
-//                $dps[$l][$r + 1] + $score_2
-//            );
-//        }
-//    }
-//}
-//
-//$ans = 0;
-//for ($i = 0; $i < $n; $i++) $ans = max($ans, $dps[$i][$i]);
-//echo $ans . PHP_EOL;
+$dps = array_fill(0, $n, array_fill(0, $n, PHP_INT_MIN));
+$dps[0][$n - 1] = 0;
+//cf. 単純なfor文2つの場合、左右右のようなパターンができる(左右左のようなパターンができない)
+//cf. 2少ない長さで、実際には1少ない状態から開始
+for ($length = $n - 2; $length >= 0; $length--) {
+    for ($l = 0; $l < $n - $length; $l++) {
+        $r = $l + $length;
+
+        $score_1 = 0;
+        // 右が中央にあるのに左を操作
+        if ($l >= 1 && $l <= $pas[$l - 1][0] && $pas[$l - 1][0] <= $r) {
+            $score_1 = $pas[$l - 1][1];
+        }
+
+        $score_2 = 0;
+        if ($r <= $n - 2 && $l <= $pas[$r + 1][0] && $pas[$r + 1][0] <= $r) {
+            $score_2 = $pas[$r + 1][1];
+        }
+        // 同時に得点を得ることあり
+
+        if ($l == 0) {
+            $dps[$l][$r] = $dps[$l][$r + 1] + $score_2;
+        } elseif ($r == $n - 1) {
+            $dps[$l][$r] = $dps[$l - 1][$r] + $score_1;
+        } else {
+            $dps[$l][$r] = max(
+                $dps[$l - 1][$r] + $score_1,
+                $dps[$l][$r + 1] + $score_2
+            );
+        }
+    }
+}
+
+$ans = 0;
+for ($i = 0; $i < $n; $i++) $ans = max($ans, $dps[$i][$i]);
+echo $ans . PHP_EOL;
 
 
 
@@ -62,7 +62,7 @@ for($i = 0; $i < $n; $i++){
 
 $dps = array_fill(0, $n, array_fill(0, $n, PHP_INT_MIN));
 $dps[0][$n - 1] = 0;
-for($length = $n - 2; $length > 0; $length--){
+for($length = $n - 2; $length >= 0; $length--){
     for($left = 0; $left <= $n - $length - 1; $left++) {
         $right = $left + $length;
 
@@ -72,7 +72,8 @@ for($length = $n - 2; $length > 0; $length--){
                 $score = $pas[$left - 1][1];
             }
             $dps[$left][$right] = max($dps[$left][$right], $dps[$left - 1][$right] + $score);
-        } else if ($right + 1 <= $n - 1) {
+        }
+        if ($right + 1 <= $n - 1) {
             $score = 0;
             if (isset($pas[$right + 1]) && $left <= $pas[$right + 1][0] && $pas[$right + 1][0] <= $right) {
                 $score = $pas[$right + 1][1];
@@ -81,7 +82,9 @@ for($length = $n - 2; $length > 0; $length--){
         }
     }
 }
-print_r($dps);
+$ans = 0;
+for ($i = 0; $i < $n; $i++) $ans = max($ans, $dps[$i][$i]);
+echo $ans . PHP_EOL;
 
 
 //

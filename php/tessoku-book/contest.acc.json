@@ -159,7 +159,12 @@
       "id": "tessoku_book_v",
       "label": "A22",
       "title": "Sugoroku",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_v"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_v",
+      "directory": {
+        "path": "a22",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_w",
@@ -357,7 +362,12 @@
       "id": "tessoku_book_az",
       "label": "A52",
       "title": "Queue",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_az"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_az",
+      "directory": {
+        "path": "a52",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_ba",
@@ -450,13 +460,23 @@
       "id": "tessoku_book_bm",
       "label": "A65",
       "title": "Road to Promotion",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bm"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bm",
+      "directory": {
+        "path": "a65",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_bn",
       "label": "A66",
       "title": "Connect Query",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bn"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bn",
+      "directory": {
+        "path": "a66",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_bo",
