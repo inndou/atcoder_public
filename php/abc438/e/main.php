@@ -11,9 +11,9 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 // タブリング
 
 // $dps[0]の作成
-define('LEVELS', 30);
-$dps = array_fill(0, LEVELS, array_fill(0, $n, null));
-$buckets = array_fill(0, LEVELS, array_fill(0, $n, null));
+define('LEVEL', 30);
+$dps = array_fill(0, LEVEL, array_fill(0, $n, null));
+$buckets = array_fill(0, LEVEL, array_fill(0, $n, null));
 for ($j = 0; $j < $n; $j++) {
     $dps[0][$j] = $as[$j] - 1;
     $buckets[0][$j] = $j + 1;
@@ -21,7 +21,7 @@ for ($j = 0; $j < $n; $j++) {
 
 
 // 前処理
-for ($i = 1; $i < LEVELS; $i++) {
+for ($i = 1; $i < LEVEL; $i++) {
     for ($j = 0; $j < $n; $j++) {
         $dps[$i][$j] = $dps[$i - 1][$dps[$i - 1][$j]];
 //        $buckets[$i][$j] = $buckets[$i - 1][$j] + $buckets[$i - 1][$dps[$i - 1][$j]];
@@ -34,7 +34,7 @@ for($i = 0; $i < $q; $i++) {
     [$t, $b] = fscanf(STDIN, "%d %d");
     $place_cur = $b - 1;
     $ans = 0;
-    for ($j = LEVELS - 1; $j >= 0; $j--) {
+    for ($j = 0; $j < LEVEL; $j++) {
         if ((($t >> $j) & 1) === 1) {
             $ans += $buckets[$j][$place_cur];
             $place_cur = $dps[$j][$place_cur];

@@ -9,16 +9,19 @@ $ps = array_map(fn($value) => $value - 1, $ps);
 //	$as[] = explode(' ', $stdin);
 //}
 
-
-$bit = new BinaryIndexedTree($n);
-$inversion = 0;
+$uf = new UnionFind($n);
 for($i = 0; $i < $n; $i++){
-    $sum = $bit->sum($ps[$i]);
-    $inversion += $i - $sum;
-    // 全追加数 - 左にある(自身より前で自身より小さい)追加数
-    $bit->add($ps[$i], 1);
+    $p = $ps[$i];
+    $uf->unite($i, $p);
 }
-echo $inversion . PHP_EOL;
+
+$root_nodes = $uf->getRootNodes();
+$ans = 0;
+foreach ($root_nodes as $root_node) {
+    $root_node_size = $uf->getRootNodeSize($root_node);
+    $ans += intdiv($root_node_size * ($root_node_size - 1), 2);
+}
+echo $ans . PHP_EOL;
 
 
 
@@ -26,89 +29,128 @@ echo $inversion . PHP_EOL;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-class BinaryIndexedTree {
-    private int $_n;
-    private array $_trees;
+class UnionFind {
+    // 根の頂点数
+    private array $_root_node_sizes;
+    private array $_nood_root_nodes;
 
     public function __construct(int $n) {
-        $this->_n = $n;
-        // 1-indexed
-        $this->_trees = array_fill(1, $n, 0);
+        $this->_root_node_sizes = array_fill(0, $n, 1);
+        $this->_nood_root_nodes = array_fill(0, $n, -1);
     }
 
-    /**
-     * @see https://qiita.com/iorn121/items/d3c24c4d4b014531b782
-     * @param int $pos
-     * @param int $value
-     * @return void
-     */
-    public function add(int $pos, int $value): void {
-        // 次に更新すべきindexを計算
-        // -$indexは、$indexをビット反転して +1(ex. 110 → 001 → 010, 1100 → 0011 → 0100)
-        // $index & -$index(ex. 110 & 010 → 010, 1100 & 0100 → 0100)
-        // $index & -$index は $indexの1ビットの最下位を返す
-        // (そのビットの大きさだけジャンプ)
-        for ($index = $pos + 1; $index <= $this->_n; $index += $index & -$index) {
-            $this->_trees[$index] += $value;
-        }
-    }
-
-    /**
-     * @see https://qiita.com/iorn121/items/d3c24c4d4b014531b782
-     * @param int $right_pos
+    /*
+     * 根を探す
+     * (経路圧縮も同時に実行)
+     * @param int $node
      * @return int
      */
-    public function sum(int $right_pos): int {
-        if($right_pos < 0) {
-             return 0;
+    public function find(int $node): int {
+        // 根の場合、自身を戻す
+        if ($this->_nood_root_nodes[$node] == -1) {
+            return $node;
+        } else { // 根でない場合
+            $nodes = [];
+            // 親ノードを順繰り根に向かって進む
+            while ($this->_nood_root_nodes[$node] >= 0) {
+                // 順番に注意
+                $nodes[] = $node;
+                $node = $this->_nood_root_nodes[$node];
+            }
+            // 順繰り進んだすべてのノードの根を変更
+            foreach ($nodes as $node_value) {
+                // {注意} 右辺を$this->_nood_root_nodes[$node]としない(-1が入ることがある)
+                $this->_nood_root_nodes[$node_value] = $node;
+            }
+            return $node;
         }
-        $sum = 0;
-        // 次に更新すべきindexを計算
-        for ($index = $right_pos + 1; $index >= 1; $index -= $index & -$index) {
-            $sum += $this->_trees[$index];
-        }
-        return $sum;
     }
 
-
     /**
-     * bisect_leftと同じインデックス
-     * @param int $value
-     * @return int
+     * 2つの頂点を連結する
+     * @param int $node_x
+     * @param int $node_y
+     * @return bool 連結出来たかどうか
      */
-    public function lowerBound(int $value): int {
-        $i = 1;
-        // $n以下の最小の2 ** 〇
-        while ($i * 2 <= $this->_n) {
-            $i *= 2;
+    public function unite(int $node_x, int $node_y): bool {
+        // 代表値 (木の根) を求める
+        $root_x = $this->find($node_x);
+        $root_y = $this->find($node_y);
+
+        // すでに同じ集合に属するときは何もしない
+        if ($root_x === $root_y) {
+            return false;
         }
 
-        // 二分探索
-        $index_pre = 0;
-        for ($step = $i; $step > 0; $step = intdiv($step, 2)) {
-            $index_cur = $index_pre + $step;
-            if ($index_cur <= $this->_n && $this->_trees[$index_cur] < $value) { // 値が最小値を超えた場合、スキップ(さらに1/2の探索となる)
-                $value -= $this->_trees[$index_cur];
-                $index_pre = $index_cur;
+        // 根の頂点数が多きいものに小さいものを連結(木を低く保つ)
+        // (根の頂点数が小さいものの代表値(根)が大きいものになる)
+        if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
+            [$root_x, $root_y] = [$root_y, $root_x];
+        }
+
+        // 左の木が低い
+        $this->_nood_root_nodes[$root_y] = $root_x;
+        $this->_root_node_sizes[$root_x] += $this->_root_node_sizes[$root_y];
+
+        return true;
+    }
+
+    /**
+     * 2つの頂点が連結しているかどうか
+     * @param int $node_x
+     * @param int $node_y
+     * @return bool
+     */
+    public function getIsUnited(int $node_x, int $node_y): bool {
+        $node_x = $this->find($node_x);
+        $node_y = $this->find($node_y);
+        return $node_x == $node_y;
+    }
+
+    /**
+     * 頂点が連結している根の頂点数
+     * @param int $node_x
+     * @return int
+     */
+    public function getRootNodeSize(int $node_x): int {
+        return $this->_root_node_sizes[$this->find($node_x)];
+    }
+
+    /**
+     * 根かどうか
+     * @param int $node_x
+     * @return bool
+     */
+    public function getIsRootNode(int $node_x): bool {
+        if($this->_nood_root_nodes[$node_x] === -1) {
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * すべての根の取得
+     * @return array
+     */
+    public function getRootNodes(): array {
+        $root_nodes = [];
+        $node_number = count($this->_nood_root_nodes);
+        for($i = 0; $i < $node_number; $i++) {
+            if($this->_nood_root_nodes[$i] === -1) {
+                $root_nodes[] = $i;
             }
         }
-        return $index_pre;
+        return $root_nodes;
     }
 }
+
+
+
+
+
+
+
+
 
 
 

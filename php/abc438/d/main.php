@@ -22,19 +22,16 @@ $max_pre = PHP_INT_MIN;
 $max_diff_body_tails = array_fill(0, $n + 1, PHP_INT_MIN);
 $max_diff_body_index_tails = array_fill(0, $n + 1, PHP_INT_MIN);
 for($i = $n - 1; $i >= 0 ; $i--) {
-    if($cum_diff_body_tails[$i] > $cum_diff_body_tails[$i + 1]) {
-        $max_diff_body_tails[$i] = $cum_diff_body_tails[$i];
-    } else {
-        $max_diff_body_tails[$i] = $cum_diff_body_tails[$i + 1];
+    $value_best = $cum_diff_body_tails[$i];
+    $index_best = $i;
+
+    if ($max_diff_body_tails[$i + 1] > $value_best) {
+        $value_best = $max_diff_body_tails[$i + 1];
+        $index_best = $max_diff_body_index_tails[$i + 1];
     }
-    if($max_diff_body_tails[$i] > $max_pre) {
-        $max_diff_body_index_tails[$i] = $i;
-    } else {
-        $max_diff_body_index_tails[$i] = $max_diff_body_index_tails[$i + 1];
-    }
-    if($i !== $n - 1) { // tailの長さは最低1 なので選ばれないように重みづけ
-        $max_pre = $max_diff_body_tails[$i];
-    }
+
+    $max_diff_body_tails[$i] = $value_best;
+    $max_diff_body_index_tails[$i] = $index_best;
 }
 
 //print_r($cum_diff_body_tails);
@@ -57,12 +54,14 @@ echo $ans . PHP_EOL;
 
 
 
-// TODO ダブリングを準方向に
-// TODO 逆方向の累積和 memo あまり変わらず
 
 
-
-
+// TODO 20251229 かなり様々な累積和が出てくるので、いい練習になる
+//   - $max_diff_body_tails / $max_diff_body_index_tails の個所が、前後の比較のみにしないようにする(全体からベストの選択)
+//   - tail末尾がPHP_INT_MIN とした場合、tailの長さは最低1となる
+//   - 累積和の本数は、たぶんかなり減らせる(この問題の場合、diffの累積和は持たない方が賢明)
+//   - 一般的に逆方向の累積和 はそこまで効率的でないあまり変わらず
+//   - 動的計画法(dps[$n + 1][0, 1, 2]が最善手(4列以上にも対応)であるが、累積和の練習としてok
 
 
 
