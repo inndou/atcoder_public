@@ -13,7 +13,7 @@ def main() -> None:
         s = input()
         grids.append(s)
 
-    y_s = [-1, 0, 1, 0]
+    y_s = [1, 0, -1, 0]
     x_s = [0, 1, 0, -1]
     k_dirs = {
         'D': 0,
