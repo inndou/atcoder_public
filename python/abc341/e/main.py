@@ -26,22 +26,24 @@ class SegmentTree:
 
             child_pos = parent_pos
 
-    def query(self, leaf_left_pos: int, leaf_right_pos: int, segment_root_pos: int, segment_left_pos: int,
-              segment_right_pos: int) -> int:
-        # 全部含む
-        if leaf_left_pos <= segment_left_pos and segment_right_pos <= leaf_right_pos:
-            return self.__trees[segment_root_pos]
+    def query(self, leaf_left_pos: int, leaf_right_pos: int) -> int:
+        result = 0
 
-        # 全部含まない
-        if segment_right_pos <= leaf_left_pos or leaf_right_pos <= segment_left_pos:
-            return 0
+        tree_left_pos = leaf_left_pos + self.__leaf_size
+        tree_right_pos = leaf_right_pos + self.__leaf_size
 
-        segment_mid_pos = (segment_left_pos + segment_right_pos) // 2
-        segment_left_value = self.query(leaf_left_pos, leaf_right_pos, segment_root_pos * 2, segment_left_pos,
-                                        segment_mid_pos)
-        segment_right_value = self.query(leaf_left_pos, leaf_right_pos, segment_root_pos * 2 + 1, segment_mid_pos,
-                                         segment_right_pos)
-        return segment_left_value + segment_right_value
+        # Iterative Segment Tree
+        while tree_left_pos < tree_right_pos:
+            if tree_left_pos & 1:
+                result += self.__trees[tree_left_pos]
+                tree_left_pos += 1
+            if tree_right_pos & 1:
+                tree_right_pos -= 1
+                result += self.__trees[tree_right_pos]
+            tree_left_pos //= 2
+            tree_right_pos //= 2
+
+        return result
 
     def get_leaf_size(self) -> int:
         return self.__leaf_size
@@ -86,19 +88,19 @@ def main() -> None:
         r = queries[2] - 1
 
         if queries[0] == 1:
-            l_value = st.query(l - 1, l, 1, 0, st.get_leaf_size())
+            l_value = st.query(l - 1, l)
             if l_value == 0:
                 st.update(l - 1, 1)
             else:
                 st.update(l - 1, 0)
-            r_value = st.query(r, r + 1, 1, 0, st.get_leaf_size())
+            r_value = st.query(r, r + 1)
             if r_value == 0:
                 st.update(r, 1)
             else:
                 st.update(r, 0)
 
         else:
-            sum = st.query(l, r, 1, 0, st.get_leaf_size())
+            sum = st.query(l, r)
             # print(sum, r - l)
             if sum == r - l:
                 print("Yes")

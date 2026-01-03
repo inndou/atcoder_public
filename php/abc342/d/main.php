@@ -89,5 +89,6 @@ echo $ans . PHP_EOL;
 
 
 // TODO 20250918 最小素因数テーブル・0・1の特殊処理
+// TODO 20260103 python 0の場合、ans += cnt * (n - cnt) + cnt * (cnt - 1) // 2
 
 
