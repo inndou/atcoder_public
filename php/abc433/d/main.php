@@ -8,32 +8,33 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
-$a_plus_0_length_reminder_alls = [];
+$digit_max = 11;
+
+$dists = [];
 for($i = 0; $i < $n; $i++) {
     $a = $as[$i];
-    for($j = 0; $j <= 10; $j++) { // 10 桁
-        $a_plus_0_length_reminder_alls[$i][$j] = gmp_intval(gmp_mod(gmp_mul($a, (10 ** $j)), $m)); // TODO overflow
+    for($j = 0; $j < $digit_max; $j++) {
+        $a_pad = str_pad($a, strlen($a) + $j, '0', STR_PAD_RIGHT);
+        $rest = gmp_strval(gmp_mod($a_pad, $m));
+        $dists[$j][$rest] = ($dists[$j][$rest] ?? 0) + 1;
     }
 }
-
-$a_length_counts = array_fill(0, 11, 0);
-for($i = 0; $i < $n; $i++) {
-    $a = $as[$i];
-    $a_length_counts[strlen($a)]++;
-}
-
+//print_r($dists);
 
 $ans = 0;
 for($i = 0; $i < $n; $i++) {
-    $a_plus_0_length_reminders = $a_plus_0_length_reminder_alls[$i];
-//    $a_length = strlen($as[$i]);
-    $a = $as[$i];
-    for($j = 0; $j <= 10; $j++) {
-        if(($a_plus_0_length_reminders[$j] + $a) % $m === 0) {
-            $ans += $a_length_counts[$j];
-        }
+    $a = $as[$i]; // 右に来る
+    $target = $m - ($a % $m);
+    if($target === $m) {
+        $target = 0;
+    }
+    if(isset($dists[strlen($a)][$target])) {
+        $ans += $dists[strlen($a)][$target];
     }
 }
-
 echo $ans . PHP_EOL;
 
+
+
+
+// TODO 20260104 桁によっては結合時に20桁近くになる

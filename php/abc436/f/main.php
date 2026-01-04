@@ -10,53 +10,20 @@ $bs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
 asort($bs);
 
-print_r($bs);
+//print_r($bs);
 
 $st = new SegmentTree($n);
 $ans = 0;
 foreach ($bs as $pos => $b) {
-    $st->update($pos, $b);
+    $st->update($pos, 1);
 
-    $left_cnt = searchLeft($st, $pos, $b);
-    $right_cnt = searchRight($st, $pos, $b);
+    $left_cnt = $st->query(0, $pos, 1, 0, $st->getLeafSize());
+    $right_cnt = $st->query($pos + 1, $st->getLeafSize(), 1, 0, $st->getLeafSize());
 
-    echo $pos, ' ', $left_cnt, ' ', $right_cnt . PHP_EOL;
-    $ans += ($pos - $left_cnt + 1) * ($right_cnt - $pos);
-    // TODO 2 ** のパターン
+//    echo $pos, ' ', $left_cnt, ' ', $right_cnt . PHP_EOL;
+    $ans += ($left_cnt + 1) * ($right_cnt + 1);
 }
 echo $ans . PHP_EOL;
-
-function searchLeft($st, int $pos, int $b): int {
-    $ok = $pos;
-    $ng = -1;
-    while($ok - $ng > 1) {
-        $mid = intdiv($ok + $ng, 2);
-        if($st->query($mid, $pos + 1, 1, 0, $st->getLeafSize()) === $b) {
-            $ok = $mid;
-        } else {
-            $ng = $mid;
-        }
-    }
-
-    return $ok;
-}
-
-function searchRight($st, int $pos, int $b): int {
-    global $n;
-    $ok = $pos + 1;
-    $ng = $n + 1;
-    while($ng - $ok > 1) {
-        $mid = intdiv($ok + $ng, 2);
-        if($st->query($pos, $mid + 1, 1, 0, $st->getLeafSize()) === $b) {
-            $ok = $mid;
-        } else {
-            $ng = $mid;
-        }
-    }
-
-    $ok;
-    return $ok;
-}
 
 
 
@@ -110,7 +77,7 @@ class SegmentTree
             // 子の値を反映して上昇
             $child_left_pos = $parent_pos * 2;
             $child_right_pos = $parent_pos * 2 + 1;
-            $parent_value = min($this->_trees[$child_left_pos], $this->_trees[$child_right_pos]);
+            $parent_value = $this->_trees[$child_left_pos] + $this->_trees[$child_right_pos];
             $this->_trees[$parent_pos] = $parent_value;
 
             $child_pos = $parent_pos;
@@ -136,7 +103,7 @@ class SegmentTree
     {
         // 全部含まない
         if ($leaf_right_pos <= $segment_left_pos || $segment_right_pos <= $leaf_left_pos) {
-            return PHP_INT_MAX;
+            return 0;
         }
 
         // 全部含む
@@ -150,8 +117,10 @@ class SegmentTree
         $left = $this->query($leaf_left_pos, $leaf_right_pos, $segment_root_pos * 2, $segment_left_pos, $segment_middle_pos);
         $right = $this->query($leaf_left_pos, $leaf_right_pos, $segment_root_pos * 2 + 1, $segment_middle_pos, $segment_right_pos);
 
-        return min($left, $right);
+        return $left + $right;
     }
 }
+
+// TODO 20260104 一等星からの並び替え → 左右にある星の数 + 1の積
 
 
