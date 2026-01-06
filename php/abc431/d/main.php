@@ -11,31 +11,33 @@ for($i = 1; $i <= $n; $i++) {
 
 $w_max = intdiv($weight_sum, 2);
 
-$dps = array_fill(0, $n + 1, []);
-$dps[0][0] = 0;
+$dps = [];
+$dps[0] = 0;
 for($i = 1; $i <= $n; $i++) {
     [$weight, $head, $body] = $whbs[$i - 1];
-    foreach($dps[$i - 1] as $weight_pre => $point_pre){
+    $nexts = $dps;
+    foreach($dps as $weight_pre => $point_pre){
         // $head
         if($weight_pre + $weight <= $w_max) {
-            if(isset($dps[$i][$weight_pre + $weight])) {
-                $dps[$i][$weight_pre + $weight] = max($dps[$i][$weight_pre + $weight], $dps[$i - 1][$weight_pre] + $head);
+            if(isset($nexts[$weight_pre + $weight])) {
+                $nexts[$weight_pre + $weight] = max($nexts[$weight_pre + $weight], $dps[$weight_pre] + $head);
             } else {
-                $dps[$i][$weight_pre + $weight] = $dps[$i - 1][$weight_pre] + $head;
+                $nexts[$weight_pre + $weight] = $dps[$weight_pre] + $head;
             }
         }
 
         // $body
-        if(isset($dps[$i][$weight_pre])) {
-            $dps[$i][$weight_pre] = max($dps[$i][$weight_pre], $dps[$i - 1][$weight_pre] + $body);
+        if(isset($nexts[$weight_pre])) {
+            $nexts[$weight_pre] = max($nexts[$weight_pre], $dps[$weight_pre] + $body);
         } else {
-            $dps[$i][$weight_pre] = $dps[$i - 1][$weight_pre] + $body;
+            $nexts[$weight_pre] = $dps[$weight_pre] + $body;
         }
     }
+    $dps = $nexts;
 }
 
 $ans = -1;
-foreach ($dps[$n] as $weight => $point) {
+foreach ($dps as $weight => $point) {
     if($weight > intdiv($weight_sum, 2)){
         continue;
     }
@@ -86,3 +88,8 @@ echo $ans . PHP_EOL;
 //    $ans = max($ans, $dps[$i]);
 //}
 //echo $ans . PHP_EOL;
+
+
+// TODO 20260104 MLEとなりがち・
+//   - $dps = array_fill(0, $n + 1, []); とすることでギリ防げるが、1次元に落とす練習をしておく
+
