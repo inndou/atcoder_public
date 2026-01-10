@@ -33,11 +33,11 @@ for($y = 0; $y < $h; $y++) {
 echo $ans . PHP_EOL;
 
 function dfs(array $grids, int $y, $x) {
-    global $visiteds, $ys, $xs, $h, $w;
+    global $visiteds, $ys, $x_uniques, $h, $w;
 
     for($i = 0; $i < 8; $i++) {
         $neighbor_y = $y + $ys[$i];
-        $neighbor_x = $x + $xs[$i];
+        $neighbor_x = $x + $x_uniques[$i];
 
         // 範囲外
         if($neighbor_y < 0 || $neighbor_y >= $h || $neighbor_x < 0 || $neighbor_x >= $w) {

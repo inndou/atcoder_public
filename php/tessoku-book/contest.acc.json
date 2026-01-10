@@ -385,7 +385,12 @@
       "id": "tessoku_book_bc",
       "label": "A55",
       "title": "Set",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bc"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bc",
+      "directory": {
+        "path": "a55",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_bd",

@@ -23,7 +23,7 @@ for($i = 0; $i < 3; $i++){
 echo $false_cnt / ($true_cnt + $false_cnt) . PHP_EOL;
 
 function dfs(int $y, int $x, array &$routes, bool $is_good) {
-    global $ys, $xs, $false_cnt, $true_cnt;
+    global $ys, $x_uniques, $false_cnt, $true_cnt;
 
     // 再帰完了条件
     if(count($routes) === 9) {
@@ -37,7 +37,7 @@ function dfs(int $y, int $x, array &$routes, bool $is_good) {
 
     for($dir = 0; $dir < 4; $dir++){
         $y_neighbor = $y + $ys[$dir];
-        $x_neighbor = $x + $xs[$dir];
+        $x_neighbor = $x + $x_uniques[$dir];
         $is_good_neighbor = $is_good;
 
         // 範囲外
@@ -58,7 +58,7 @@ function dfs(int $y, int $x, array &$routes, bool $is_good) {
                 for($time = -2; $time <= 2; $time++) {
                     if($time === 0) continue;
                     $y_check = $y + $ys[$dir8] * $time;
-                    $x_check = $x + $xs[$dir8] * $time;
+                    $x_check = $x + $x_uniques[$dir8] * $time;
                     if(isset($routes["{$y_check}:{$x_check}"]) === true ) {
                         $check_pass_cnt++;
                     }
