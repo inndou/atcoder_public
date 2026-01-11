@@ -29,21 +29,70 @@ $as = explode(' ', trim(fgets(STDIN)));
 //}
 
 
-$lis_arrays = [];
+$tails = [];
+$dps = [];
 $length = 0;
 
 for ($i = 0; $i < $n; $i++) {
-//    $pos = bisect_left($lis_arrays, $as[$i]);
-    $pos = // 二分探索($lis_array, $as[$i])
-    $dp[$i] = $pos;
+    $pos = bisect_left($tails, $as[$i]);
+    $dps[$i] = $pos;
 
     // 回数ごとの最大長の更新
-    if ($dp[$i] >= $length) {
-        $lis_arrays[] = $as[$i];
+    if ($dps[$i] >= $length) {
+        $tails[] = $as[$i];
         $length++;
     } else {
-        $lis_arrays[$dp[$i]] = $as[$i];
+        $tails[$dps[$i]] = $as[$i];
     }
 }
 
 echo $length, PHP_EOL;
+
+
+
+//const mainTessokuA24 = () => {
+//	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
+//	const stdins = stdin.split("\n");
+//	const n = Number(stdins[0].trim());
+////	const [n, m] = stdins[0].trim().split(" ").map(Number);
+//	const as = stdins[1].trim().split(" ").map(Number);
+////	let as = [];
+////	for(let i = 0; i < n; i++) {
+////		as.push(stdins[i].trim().split(" "));
+////	}
+//
+//
+//	const tails = [];
+//	// const dps = [];
+//	let len = 0;
+//	for(let i = 0; i < n; i++) {
+//		let ok = -1;
+//		let ng = tails.length;
+//		while (ng - ok > 1) {
+//			const mid = Math.floor((ok + ng) / 2);
+//			if(tails[mid] < as[i]) {
+//				ok = mid;
+//			} else {
+//				ng = mid;
+//			}
+//		}
+//		ok++;
+//
+//		const pos = ok // 二分探索(tails)
+//
+//		// dps[i] = pos;
+//
+//		if(pos >= len) {
+//		// if(dps[i] >= len) {
+//			len++;
+//			tails.push(as[i])
+//		} else {
+//			tails[pos] = as[i]
+//		}
+//	}
+//
+//	console.log(len)
+//}
+//
+//
+//mainTessokuA24();
