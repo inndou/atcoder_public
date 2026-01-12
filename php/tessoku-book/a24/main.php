@@ -29,20 +29,20 @@ $as = explode(' ', trim(fgets(STDIN)));
 //}
 
 
-$tails = [];
 $dps = [];
 $length = 0;
+$lisPoss = []; // $posを利用する問題で使用する
 
 for ($i = 0; $i < $n; $i++) {
-    $pos = bisect_left($tails, $as[$i]);
-    $dps[$i] = $pos;
+    $pos = bisect_left($dps, $as[$i]);
+    $lisPoss[$i] = $pos;
 
     // 回数ごとの最大長の更新
-    if ($dps[$i] >= $length) {
-        $tails[] = $as[$i];
+    if ($pos >= $length) {
+        $dps[] = $as[$i];
         $length++;
     } else {
-        $tails[$dps[$i]] = $as[$i];
+        $dps[$pos] = $as[$i];
     }
 }
 
