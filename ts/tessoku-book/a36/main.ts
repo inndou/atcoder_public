@@ -1,5 +1,5 @@
 
-const main = () => {
+const mainTessokuA36 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
 //	const n = Number(stdins[0]);
@@ -10,11 +10,17 @@ const main = () => {
 //		as.push(stdins[0].split(" "));
 //	}
 
-	if (k % 2 === 0) {
-		console.log("Yes")
+	if((n - 1) * (n - 1) >= n && k % 2 == 0) {
+		console.log('Yes')
 	} else {
-		console.log("No")
+		console.log('No')
 	}
+
+	// if (k % 2 === 0) {
+	// 	console.log("Yes")
+	// } else {
+	// 	console.log("No")
+	// }
 }
 
-main();
+mainTessokuA36();

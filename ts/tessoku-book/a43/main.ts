@@ -7,17 +7,41 @@ const mainTessokuA43 = () => {
 //	const as = stdins[0].split(" ");
 //	let as = [];
 
+
 	let ans = 0;
-	for(let i = 0; i < n; i++) {
+	for (let i = 0; i < n; i++) {
 		const [a, b] = stdins[i + 1].split(" ");
-		if(b === 'E') {
-			ans = Math.max(ans, l - a);
+		if (b === "E") {
+			// console.log(a, b)
+			ans = Math.max(ans, (l - Number(a)))
 		} else {
-			ans = Math.max(ans, a);
+			// console.log(a, b)
+			ans = Math.max(ans, Number(a))
 		}
 	}
 
-	console.log(ans)
+	console.log(ans);
 }
 
 mainTessokuA43();
+
+
+
+
+
+
+
+
+	// let ans = 0;
+	// for(let i = 0; i < n; i++) {
+	// 	const [a, b] = stdins[i + 1].split(" ");
+	// 	if(b === 'E') {
+	// 		ans = Math.max(ans, l - a);
+	// 	} else {
+	// 		ans = Math.max(ans, a);
+	// 	}
+	// }
+	//
+	// console.log(ans)
+// }
+

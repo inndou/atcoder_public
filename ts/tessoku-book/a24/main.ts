@@ -1,4 +1,18 @@
 
+function bisectLeftTessokuA24(array: number[], target: number): number {
+	let ok = -1;
+	let ng = array.length;
+	while(ng - ok > 1) {
+		const mid = Math.floor((ng + ok) / 2);
+		if(array[mid] < target) {
+			ok = mid;
+		} else {
+			ng = mid;
+		}
+	}
+	return ok + 1;
+}
+
 const mainTessokuA24 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
@@ -10,37 +24,20 @@ const mainTessokuA24 = () => {
 //		as.push(stdins[i].trim().split(" "));
 //	}
 
+	const dps: number[] = [];
+	let length = 0;
+	for(let i = 0; i < n; i ++) {
+		const a = as[i];
+		const pos = bisectLeftTessokuA24(dps, as[i])
 
-	const tails = [];
-	// const dps = [];
-	let len = 0;
-	for(let i = 0; i < n; i++) {
-		let ok = -1;
-		let ng = tails.length;
-		while (ng - ok > 1) {
-			const mid = Math.floor((ok + ng) / 2);
-			if(tails[mid] < as[i]) {
-				ok = mid;
-			} else {
-				ng = mid;
-			}
-		}
-		ok++;
-
-		const pos = ok // 二分探索(tails)
-
-		// dps[i] = pos;
-
-		if(pos >= len) {
-		// if(dps[i] >= len) {
-			len++;
-			tails.push(as[i])
+		if(length < pos) {
+			dps.push(a);
+			length ++
 		} else {
-			tails[pos] = as[i]
+			dps[pos] = a;
 		}
 	}
-
-	console.log(len)
+	console.log(dps.length)
 }
 
 

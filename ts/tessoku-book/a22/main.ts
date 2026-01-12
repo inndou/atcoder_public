@@ -11,17 +11,17 @@ const mainTessokuA22 = () => {
 //		as.push(stdins[0].split(" "));
 //	}
 
-	const dps: number[] = Array(n + 1).fill(Number.MIN_SAFE_INTEGER);
-	dps[1] = 0;
-	for(let i = 1; i < n; i++) {
-		// A
-		dps[as[i - 1]] = Math.max(dps[i] + 100, dps[as[i - 1]])
-
-		// B
-		dps[bs[i - 1]] = Math.max(dps[i] + 150, dps[bs[i - 1]])
+	const dps = Array(n).fill(-1)
+	dps[0] = 0;
+	for (let i = 0; i < n - 1; i ++) {
+		const a  = as[i] - 1;
+		const b  = bs[i] - 1;
+		if(dps[i] === -1) continue;
+		dps[a] = Math.max(dps[a], dps[i] + 100)
+		dps[b] = Math.max(dps[b], dps[i] + 150)
 	}
 
-	console.log(dps[n])
+	console.log(dps[n - 1])
 }
 
 mainTessokuA22();

@@ -1,36 +1,37 @@
 
+function factorialTessokuA30(n: bigint, mod: bigint): bigint {
+	let result = 1n;
+	while(n > 1n) {
+		result = result * n % mod
+		n--;
+	}
+	return result;
+}
+
+function powModTessokuA30(base: bigint, exponent: bigint, mod: bigint):  bigint {
+	const max = exponent.toString(2).length
+	let result = 1n;
+	for(let i = 0; i < max; i++) {
+		if(((Number(exponent) >> i) & 1) === 1) {
+			result = result * base % mod;
+		}
+		base = base * base % mod;
+	}
+	return result;
+}
+
+
 const mainTessokuA30 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
-	const [n, r] = stdins[0].split(" ").map(Number);
+	const [n, r]: bigint[] = stdins[0].split(" ").map(BigInt);
 	const mod = 1000000007n;
 
-	const numerator = factorial(BigInt(n), mod)
-	const denominator = factorial(BigInt(r), mod) * factorial(BigInt(n - r), mod)
-	const ans = numerator * power(denominator, mod - 2n, mod) % mod
-	console.log(Number(ans))
+	const numerator = factorialTessokuA30(n, mod)
+	const denominator = factorialTessokuA30(n - r, mod) * factorialTessokuA30(r, mod);
+	const ans = numerator * powModTessokuA30(denominator, mod - 2n, mod) % mod;
+	console.log(Number(ans));
 }
-
-function power(x: bigint, y: bigint, mod: bigint): bigint {
-	let result: bigint = 1n;
-	const i_max: bigint = 30n; // 数値が上がりすぎないようにある程度の数に収める
-	for (let i: bigint = 0n; i < i_max; i++) {
-		const two_to_i_power = 2n ** i;
-		// if ((y / two_to_i_power) % 2 == 1) {
-		if (y & two_to_i_power) {
-			result = result * x % mod;
-		}
-		x = (x * x) % mod;
-	}
-	return result;
-}
-
-function factorial(x: bigint ,mod: bigint ): bigint  {
-	let result = 1n;
-	for(let i = 1n; i <= x; i++) {
-		result = i * result % mod
-	}
-	return result;
-}
-
 mainTessokuA30();
+
+

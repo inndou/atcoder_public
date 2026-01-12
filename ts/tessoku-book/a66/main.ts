@@ -75,22 +75,42 @@ const mainTessokuA66 = () => {
 //		return stdin.trim();
 //	});
 
-	const unionFind = new UnionFindTessokuA66(n);
+	const uf =  new UnionFindTessokuA66(n);
 	for(let i = 0; i < q; i++) {
-		const queries = stdins[i + 1].trim().split(" ").map(Number);
-		const u = queries[1] - 1;
-		const v = queries[2] - 1;
-
-		if(queries[0] === 1) {
-			unionFind.unite(u, v);
+		let [query, u, v] = stdins[i + 1].trim().split(" ").map(Number);
+		u--; v--;
+		if(query === 1) {
+			uf.unite(u, v);
 		} else {
-			if(unionFind.isUnited(u, v)) {
-				console.log("Yes");
+			const isUnited = uf.isUnited(u, v);
+			if (isUnited) {
+				console.log('Yes');
 			} else {
-				console.log("No");
+				console.log('No');
 			}
+
 		}
 	}
+
+
+
+
+	// const unionFind = new UnionFindTessokuA66(n);
+	// for(let i = 0; i < q; i++) {
+	// 	const queries = stdins[i + 1].trim().split(" ").map(Number);
+	// 	const u = queries[1] - 1;
+	// 	const v = queries[2] - 1;
+	//
+	// 	if(queries[0] === 1) {
+	// 		unionFind.unite(u, v);
+	// 	} else {
+	// 		if(unionFind.isUnited(u, v)) {
+	// 			console.log("Yes");
+	// 		} else {
+	// 			console.log("No");
+	// 		}
+	// 	}
+	// }
 
 }
 
