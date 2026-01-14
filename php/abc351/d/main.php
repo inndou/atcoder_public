@@ -39,7 +39,7 @@ echo $max . PHP_EOL;
 
 
 function dfs($y, $x) {
-    global $grids, $local_visiteds, $global_visiteds, $inversion, $h, $w, $ys, $x_uniques, $cnt;
+    global $grids, $local_visiteds, $global_visiteds, $inversion, $h, $w, $ylrs, $x_uniques, $cnt;
 
 
     // 自身が磁石
@@ -49,7 +49,7 @@ function dfs($y, $x) {
 
     $has_magnet = false;
     for($i = 0; $i < 4; $i++) { // 4方向が磁石の場合、完了
-        $neighbor_y = $y + $ys[$i];
+        $neighbor_y = $y + $ylrs[$i];
         $neighbor_x = $x + $x_uniques[$i];
 
         // 範囲外
@@ -68,7 +68,7 @@ function dfs($y, $x) {
     }
 
     for($i = 0; $i < 4; $i++) { // 4方向が磁石の場合、完了
-        $neighbor_y = $y + $ys[$i];
+        $neighbor_y = $y + $ylrs[$i];
         $neighbor_x = $x + $x_uniques[$i];
 
         // 範囲外

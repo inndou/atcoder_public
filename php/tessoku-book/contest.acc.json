@@ -562,7 +562,12 @@
       "id": "typical90_a",
       "label": "A77",
       "title": "Yokan Party（★4）",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/typical90_a"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/typical90_a",
+      "directory": {
+        "path": "a77",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_bz",

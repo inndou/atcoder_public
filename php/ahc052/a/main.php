@@ -153,7 +153,7 @@ function findNotPainted(): array {
 
 // 一番近いロボットの探索(幅優先にすべき)
 function findNearestRobot(int $is_not_paint_y, int $is_not_paint_x): array {
-    global $n, $is_paints, $robot_pos, $ys, $x_uniques, $vertical_walls, $horizontal_walls;
+    global $n, $is_paints, $robot_pos, $ylrs, $x_uniques, $vertical_walls, $horizontal_walls;
 
     $queue = new SplPriorityQueue();
     $queue->insert([$is_not_paint_y, $is_not_paint_x, []], 0);
@@ -171,7 +171,7 @@ function findNearestRobot(int $is_not_paint_y, int $is_not_paint_x): array {
         }
 
         for($dir = 0; $dir < 4; $dir++) {
-            $neighbor_y = $y + $ys[$dir];
+            $neighbor_y = $y + $ylrs[$dir];
             $neighbor_x = $x + $x_uniques[$dir];
             $neighbor_routes = $routes;
 

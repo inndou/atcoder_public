@@ -8,18 +8,20 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
-$ys = [];
+$ylrs = [];
 $query_alls = [];
 for($i = 0; $i < $q; $i++) {
     $queries = fscanf(STDIN, "%d %d %d");
     if($queries[0] === 1) {
         $x = $queries[1];
         $y = $queries[2];
-        $ys[] = $y;
+        $ylrs[] = $y;
 
     } else {
         $l = $queries[1];
         $r = $queries[2];
+        $ylrs[] = $l;
+        $ylrs[] = $r;
     }
     $query_alls[] = $queries;
 }
@@ -27,51 +29,64 @@ for($i = 0; $i < $q; $i++) {
 
 // 座標圧縮
 $a_uniques = array_unique($as);
-//sort($a_uniques);
-//$a_unique_ranks  = array_flip($a_uniques);
-//$a_unique_num = count($a_unique_ranks);
 
-$ays = array_merge($as, $ys);
-$ay_uniques = array_unique($ays);
-sort($ay_uniques);
-$ay_unique_ranks  = array_flip($ay_uniques);
-$ay_unique_num = count($ay_unique_ranks);
+$aylrs = array_merge($as, $ylrs);
+$aylry_uniques = array_unique($aylrs);
+sort($aylry_uniques);
+$aylry_unique_ranks  = array_flip($aylry_uniques);
+$aylr_unique_num = count($aylry_unique_ranks);
 
 // $bit
-$bit = new BinaryIndexedTree($ay_unique_num);
+$bit = new BinaryIndexedTree($aylr_unique_num);
 foreach($a_uniques as $a_unique) {
-    $ay_rank = $ay_unique_ranks[$a_unique];
-    $bit->update($ay_rank, 1);
+    $aylr_rank = $aylry_unique_ranks[$a_unique];
+    $bit->update($aylr_rank, 1);
 }
 
-print_r($ay_unique_ranks);
+print_r($aylry_unique_ranks);
 print_r($bit->getTrees());
 
-//for($i = 0; $i < $q; $i++) {
-//    $queries = fscanf(STDIN, "%d %d %d");
-//
-//    if($queries[0] === 1) {
-//        $x = $queries[1];
-//        $y = $queries[2];
-//        echo $x, ':', $y . PHP_EOL;
-//
-//    } else {
-//        $l = $queries[1];
-//        $r = $queries[2];
-//        echo $l, ':', $r . PHP_EOL;
-//    }
-//
-//}
+for($i = 0; $i < $q; $i++) {
+    $queries = $query_alls[$i];
 
-/**
+    if($queries[0] === 1) {
+        $x = $queries[1];
+        $y = $queries[2];
+
+        $a = $as[$x - 1];
+
+        $aylr_unique_rank = $aylry_unique_ranks[$a];
+        $bit->update($aylr_unique_rank, -1);
+        $aylr_unique_rank = $aylry_unique_ranks[$y];
+        $bit->update($aylr_unique_rank, 1);
+//        echo $x, ':', $y . PHP_EOL;
+
+    } else {
+        $l = $queries[1];
+        $r = $queries[2];
+        $aylr_unique_rank = $aylry_unique_ranks[$l];
+        $index_pre = getIndexPre($bit, $aylr_unique_rank);
+        $aylr_unique_rank = $aylry_unique_ranks[$r];
+        $index_next = getIndexNext($bit, $aylr_unique_rank, count($as));
+        echo $l, ':', $r . PHP_EOL;
+        $pre_sum = $bit->query($index_pre);
+        $next_sum = $bit->query($index_next);
+        $hoge = '';
+
+    }
+
+}
+
+print_r($bit->getTrees());/**
+ *
 * $index以下の前の$index
 * @param BinaryIndexedTree $bit
 * @param int $index
 * @return int
 */
 function getIndexPre(BinaryIndexedTree $bit, int $index): int {
-    // $sum = $bit->query($index - 1); // 未満の場合
-    $sum = $bit->query($index); // 以下の場合
+     $sum = $bit->query($index - 1); // 未満の場合
+//    $sum = $bit->query($index); // 以下の場合
     if($sum <= 0) {
         return -1;
     }
@@ -86,7 +101,7 @@ function getIndexPre(BinaryIndexedTree $bit, int $index): int {
 * @return int
 */
 function getIndexNext(BinaryIndexedTree $bit, int $index, int $exist_number): int {
-    // $sum = $bit->query($index); // より大きい場合
+//     $sum = $bit->query($index); // より大きい場合
     $sum = $bit->query($index - 1); // 以上の場合
     if($sum >= $exist_number) {
         return -1;
@@ -174,3 +189,10 @@ class BinaryIndexedTree {
         return $this->_trees;
     }
 }
+
+// TODO count用とsum用でBITを分ける必要がある
+//   座圧の必要なし・ユニークにした場合、$asの個数がずれるため省略
+//     getIndexPre/Nextは使用しなくてもok(模範解答はセグ木で実装している)
+
+
+
