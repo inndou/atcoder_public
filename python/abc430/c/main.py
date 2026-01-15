@@ -23,12 +23,16 @@ def main() -> None:
                 a_sum += 1
             j += 1
 
+        if j == n and a_sum < a: j += 1;
+
         while k < n and b_sum < b:
             if k < n and s[k] == 'b':
                 b_sum += 1
             k += 1
 
-        if k > j:
+        if k == n and b_sum < b: k += 1;
+
+        if  k > j:
             ans += k - j
 
         # print(i, j, k)
