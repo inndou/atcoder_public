@@ -13,36 +13,38 @@ def main() -> None:
 
     whbs = []
 
+    w_sum = 0
     for i in range(n):
         w, h, b = map(int, input().split())
         whbs.append((w, h, b))
+        w_sum += w
 
-    dp_curs = {} # w +-, h or b
+    dp_curs = {} # (h)w +, h or b
     dp_nexts = {}
     dp_curs[0] = 0
     for i in range(n):
-        dp_nexts = dp_curs.copy()
+        dp_nexts = {}
         w_cur, h_cur, b_cur = whbs[i]
         for w_pre, point_pre  in dp_curs.items():
             # 頭追加
-            if w_pre + w_cur in dp_nexts:
-                dp_nexts[w_pre + w_cur] = max(dp_nexts[w_pre + w_cur], point_pre + h_cur)
+            if w_pre + w_cur > w_sum // 2:
+                pass
             else:
-                dp_nexts[w_pre + w_cur] = point_pre + h_cur
+                if w_pre + w_cur in dp_nexts:
+                    dp_nexts[w_pre + w_cur] = max(dp_nexts[w_pre + w_cur], point_pre + h_cur)
+                else:
+                    dp_nexts[w_pre + w_cur] = point_pre + h_cur
 
             # 体追加
-            if w_pre - w_cur in dp_nexts:
-                dp_nexts[w_pre - w_cur] = max(dp_nexts[w_pre - w_cur], point_pre + b_cur)
+            if w_pre in dp_nexts:
+                dp_nexts[w_pre] = max(dp_nexts[w_pre], point_pre + b_cur)
             else:
-                dp_nexts[w_pre - w_cur] = point_pre + b_cur
+                dp_nexts[w_pre] = point_pre + b_cur
 
         dp_curs = dp_nexts.copy()
-    # 途中経過は必要ないけど、答えは同一
+
     ans = -sys.maxsize
     for w, point in dp_nexts.items():
-        if w > 0:
-            continue
-        # print(point)
         ans = max(ans, point)
 
     print(ans)

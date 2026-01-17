@@ -1,2 +1,9 @@
-4
-100 110 105 95
+6 5
+ahikst
+aikot
+5
+asahi
+okita
+kiai
+hash
+it
