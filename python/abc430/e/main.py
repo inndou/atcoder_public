@@ -44,7 +44,7 @@ def main() -> None:
         hash_a = full_hash_as[length]
         # print(hash_a)
         is_match = False
-        for i in range(0, length)[::-1]:
+        for i in range(1, length + 1)[::-1]:
             hash_b = (full_hash_bs[length + i] - full_hash_bs[i] * ten_to_powers[length]) % mod
             # print(hash_b)
             if hash_b == hash_a:
@@ -54,8 +54,6 @@ def main() -> None:
 
         if not is_match:
             print(-1)
-
-
 
 if __name__ == '__main__':
     main()
