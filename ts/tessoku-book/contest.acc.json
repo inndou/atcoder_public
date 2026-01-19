@@ -808,7 +808,12 @@
       "id": "typical90_a",
       "label": "A77",
       "title": "Yokan Party（★4）",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/typical90_a"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/typical90_a",
+      "directory": {
+        "path": "a77",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bz",
@@ -1067,7 +1072,12 @@
       "id": "tessoku_book_dm",
       "label": "B40",
       "title": "Divide by 100",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dm"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dm",
+      "directory": {
+        "path": "b40",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_dn",

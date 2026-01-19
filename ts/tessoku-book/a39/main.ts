@@ -6,35 +6,74 @@ const mainTessokuA39 = () => {
 	// const [n, m] = stdins[0].split(" ").map(Number);
 //	const as = stdins[0].split(" ");
 //	let as = [];
-// 	const heap = new Heap((x: number, y: number) => x - y);
-
-	const mainQueue = new Heap<PriorityValuePair<number[]>>(
+	const mainQueue = new HeapTessokuA39<PriorityValuePair<number[]>>(
 		(x, y) => x.priority - y.priority
 	);
 
 	for(let i = 0; i < n; i++) {
-		const [l, r] = stdins[i + 1].split(" ").map(Number);
-		mainQueue.push({ priority: r, value: [l, r] })
-	}
-	let ans = 0;
-	// let lPre;
-	let rPre = 0;
-	while (mainQueue.size() !== 0) {
-		const priorityValuePair = mainQueue.pop()
-		if(typeof priorityValuePair === "undefined") {
-			break;
-		}
-		const {priority, value: [lCur, rCur]} = priorityValuePair;
-		if(rPre > lCur) {
-			continue;
-		} else {
-			ans++;
-		}
-		// lPre = lCur;
-		rPre = rCur;
+		const [l, r] = stdins[1 + i].split(" ").map(Number);
+		// console.log(l, r)
+		mainQueue.push({priority: r, value:[l, r]})
 	}
 
+
+	let rPre = 0
+	let ans = 0;
+	for(let i = 0; i < n; i++) {
+		const result = mainQueue.pop();
+		if(typeof result !== "undefined") {
+			const {value: [l, r]} = result
+			// console.log(l, r)
+			if(l >= rPre) {
+				rPre = r;
+				ans++;
+			}
+		}
+	}
 	console.log(ans)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// const mainQueue = new Heap<PriorityValuePair<number[]>>(
+	// 	(x, y) => x.priority - y.priority
+	// );
+	//
+	// for(let i = 0; i < n; i++) {
+	// 	const [l, r] = stdins[i + 1].split(" ").map(Number);
+	// 	mainQueue.push({ priority: r, value: [l, r] })
+	// }
+	// let ans = 0;
+	// // let lPre;
+	// let rPre = 0;
+	// while (mainQueue.size() !== 0) {
+	// 	const priorityValuePair = mainQueue.pop()
+	// 	if(typeof priorityValuePair === "undefined") {
+	// 		break;
+	// 	}
+	// 	const {priority, value: [lCur, rCur]} = priorityValuePair;
+	// 	if(rPre > lCur) {
+	// 		continue;
+	// 	} else {
+	// 		ans++;
+	// 	}
+	// 	// lPre = lCur;
+	// 	rPre = rCur;
+	// }
+	//
+	// console.log(ans)
 
 
 
@@ -65,7 +104,7 @@ const mainTessokuA39 = () => {
 	// console.log(ans)
 }
 
-class Heap<T> {
+class HeapTessokuA39<T> {
 	#_comparator
 	#_heap: T[] = [];
 

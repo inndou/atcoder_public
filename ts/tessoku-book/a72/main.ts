@@ -6,49 +6,65 @@ const mainTessokuA72 = () => {
 	const [h, w, k] = stdins[0].trim().split(" ").map(Number);
 //	const as = stdins[0].trim().split(" ");
 // 	const graphs = Array.from({length: h}, () => Array(w).fill('.'));
-	const graphs: string[][] = stdins.slice(1, h + 1).map((stdin: string) => {
-		return [...stdin.trim()];
+	const graphs: number[][] = stdins.slice(1, h + 1).map((stdin: string) => {
+		const lines = stdin.trim()
+		const lineNums = [];
+		for(let i = 0; i < w; i++) {
+			if(lines[i] === "#") {
+				lineNums[i] = 0;
+			} else {
+				lineNums[i] = 1;
+			}
+		}
+		return lineNums;
+		// return [...stdin.trim()];
 	});
 
-	let ansMax: number = Number.MIN_SAFE_INTEGER;
+	// const graphVerticals:number[][] = [];
+	// for(let i = 0; i < h; i++) {
+	// 	for(let j = 0; j < w; j++) {
+	// 		graphVerticals[j][i] = graphs[i][j];
+	// 	}
+	// }
 
-	for(let i = 0; i < 1 << h; i++) {
-		const blackNums: number[] = []
-		for(let j = 0; j < w; j++) {
-			let blackNum = 0;
-			for(let k = 0; k < h; k++) {
-				if(((i >> k) & 1) == 1) {
-					blackNum++;
-				} else if(graphs[k][j] === "#") {
-					blackNum++;
+	let ans = Number.MIN_SAFE_INTEGER;
+	for(let i = 0; i < (1 << h); i++) {
+		let sum = i.toString(2).split("").filter(x => x === "1").length * w;
+		const k_rest = k - i.toString(2).split("").filter(x => x === "1").length;
+		// console.log(i)
+		// console.log(k_rest)
+		if(k_rest < 0) { // 行数不足
+			continue;
+		} else if(k_rest === 0) {
+			ans = Math.max(ans, sum);
+		}
+
+		const counts: number[] = Array(w).fill(0);
+		for(let j = 0; j < h; j++) {
+			if(((i >> j) & 1) !== 1 ){
+				for(let k = 0; k < w; k++) {
+					counts[k] += graphs[j][k];
+					if(graphs[j][k] === 0){
+						sum++;
+					}
 				}
 			}
-			blackNums[j] = blackNum;
 		}
-
-		blackNums.sort((x: number, y: number) => x - y)
-
-		// count
-		const columnNum: number = [...i.toString(2)].filter(x => x == "1").length
-		if(columnNum > k) { // 範囲外
-			continue;
+		// console.log(sum, k_rest)
+		if(k_rest > 0) {
+			counts.sort((x, y) => y - x)
+			sum += counts.slice(0, k_rest).reduce((x, y) => x + y)
 		}
-		let ans: number = 0;
-		for(let j = 0; j < w; j++) {
-			if(j < k - columnNum) {
-				ans += h
-			} else {
-				ans += blackNums[j];
-			}
-		}
-
-		ansMax = Math.max(ansMax, ans);
+		// console.log(sum)
+		ans = Math.max(ans, sum);
 	}
-
-	console.log(ansMax);
+	console.log(ans)
 }
 
 mainTessokuA72();
+
+// TODO if(((i >> j) & 1) !== 1 ){ に===1の場合のカウントも含めるとちょっとシンプル
+
 
 
 

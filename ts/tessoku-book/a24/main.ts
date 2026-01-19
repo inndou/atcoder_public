@@ -25,10 +25,12 @@ const mainTessokuA24 = () => {
 //	}
 
 	const dps: number[] = [];
+	const lisPos: number[] = [];
 	let length = 0;
 	for(let i = 0; i < n; i ++) {
 		const a = as[i];
 		const pos = bisectLeftTessokuA24(dps, as[i])
+		lisPos[i] = pos;
 
 		if(length < pos) {
 			dps.push(a);
@@ -37,6 +39,8 @@ const mainTessokuA24 = () => {
 			dps[pos] = a;
 		}
 	}
+	console.log(dps)
+	console.log(lisPos)
 	console.log(dps.length)
 }
 

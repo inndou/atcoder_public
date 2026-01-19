@@ -56,6 +56,10 @@ class SegmentTreeTessokuA59 {
 		const leafRightValue = this.query(leafLeftPos, leafRightPos, segmentRootPos * 2 + 1, segmentMiddlePos, segmentRightPos);
 		return leafLeftValue + leafRightValue;
 	}
+
+	get trees(): number[] {
+		return this.#_trees;
+	}
 }
 
 
@@ -67,25 +71,26 @@ const mainTessokuA59 = () => {
 	const [n, q] = stdins[0].trim().split(" ").map(Number);
 //	const as = stdins[0].trim().split(" ");
 
-	const segmentTree = new SegmentTreeTessokuA59(n);
-	stdins.slice(1, q + 1).map((stdin: string) => {
-		const queries = stdin.trim().split(" ").map(Number);
-
+	const st = new SegmentTreeTessokuA59(n);
+	// for(let i = 0; i < 8; i ++) {
+	// 	st.
+	// }
+	for(let i = 0; i < q; i++) {
+		const queries = stdins[i + 1].trim().split(" ").map(Number);
 		if(queries[0] === 1) {
 			const pos = queries[1] - 1;
 			const x = queries[2];
-
-			segmentTree.update(pos, x);
-
-		} else if(queries[0] === 2) {
+			st.update(pos, x)
+		} else {
 			const l = queries[1] - 1;
 			const r = queries[2] - 1;
-
-			let value = segmentTree.query(l, r, 1, 0, segmentTree.leafSize);
-			console.log(value);
+			// console.log(st.trees)
+			console.log(
+				st.query(0, r, 1, 0, st.leafSize)
+				- st.query(0, l, 1, 0, st.leafSize)
+			);
 		}
-	});
-
+	}
 }
 
 mainTessokuA59();
