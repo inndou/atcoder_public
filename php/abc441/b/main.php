@@ -10,40 +10,34 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$s_set = [];
-for($i =0; $i < $n; $i++) {
-    $s_set[$s[$i]] = true;
-}
-$t_set = [];
-for($i =0; $i < $m; $i++) {
-    $t_set[$t[$i]] = true;
-}
-
-
 for($i = 0; $i < $q; $i++) {
     [$w] = fscanf(STDIN, "%s");
-    $is_s = true;
+    $is_takahashi = true;
     for($j = 0; $j < strlen($w); $j++) {
-        $char = $w[$j];
-        if (isset($s_set[$char]) === false) {
-            $is_s = false;
+        if(str_contains($s, $w[$j]) === false) {
+            $is_takahashi = false;
             break;
         }
     }
-    $is_t = true;
+    $is_aoki = true;
     for($j = 0; $j < strlen($w); $j++) {
-        $char = $w[$j];
-        if (isset($t_set[$char]) === false) {
-            $is_t = false;
+        if(str_contains($t, $w[$j]) === false) {
+            $is_aoki = false;
             break;
         }
     }
 
-    if($is_s && $is_t === false) {
-        echo 'Takahashi' . PHP_EOL;
-    } else if($is_s === false && $is_t) {
-        echo 'Aoki' . PHP_EOL;
-    } else {
+    if(
+        ($is_takahashi && $is_aoki)
+        || (!$is_takahashi && !$is_aoki)
+    ) {
         echo 'Unknown' . PHP_EOL;
+    } else if($is_takahashi) {
+        echo 'Takahashi' . PHP_EOL;
+    } else {
+        echo 'Aoki' . PHP_EOL;
     }
 }
+
+
+// TODO 20260118 記述する速度が遅い

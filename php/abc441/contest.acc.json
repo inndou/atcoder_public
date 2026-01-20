@@ -53,13 +53,23 @@
       "id": "abc441_e",
       "label": "E",
       "title": "A > B substring",
-      "url": "https://atcoder.jp/contests/abc441/tasks/abc441_e"
+      "url": "https://atcoder.jp/contests/abc441/tasks/abc441_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc441_f",
       "label": "F",
       "title": "Must Buy",
-      "url": "https://atcoder.jp/contests/abc441/tasks/abc441_f"
+      "url": "https://atcoder.jp/contests/abc441/tasks/abc441_f",
+      "directory": {
+        "path": "f",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc441_g",

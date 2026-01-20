@@ -64,7 +64,12 @@
       "id": "abc331_f",
       "label": "F",
       "title": "Palindrome Query",
-      "url": "https://atcoder.jp/contests/abc331/tasks/abc331_f"
+      "url": "https://atcoder.jp/contests/abc331/tasks/abc331_f",
+      "directory": {
+        "path": "f",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc331_g",
