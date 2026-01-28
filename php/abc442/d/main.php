@@ -13,26 +13,28 @@ for($i = 0; $i < $n; $i++) {
     $a = $as[$i];
     $st->update($i, $a);
 }
-//print_r($st->getTrees());
 
 for($i = 0; $i < $q; $i++) {
     $queries = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
     if($queries[0] === 1) {
         $x = $queries[1] - 1;
-        $a_left = $st->query($x, $x + 1, 1, 0, $st->getLeafSize());
-        $a_right = $st->query($x + 1, $x + 2, 1, 0, $st->getLeafSize());
-        $st->update($x, $a_right);
+        $a_left = $st->query($x, $x + 1);
+        $a_right = $st->query($x + 1, $x + 2);
         $st->update($x + 1, $a_left);
-    } else if($queries[0] === 2) {
-        $l = $queries[1] - 1;
-        $r = $queries[2];
+        $st->update($x, $a_right);
+    } else {
 //        print_r($st->getTrees());
-        $ans = $st->query($l, $r, 1, 0, $st->getLeafSize());
-        echo $ans . PHP_EOL;
-
+        $l = $queries[1] - 1;
+        $r = $queries[2] - 1;
+        $value = $st->query($l, $r + 1);
+        echo $value . PHP_EOL;
     }
+
 }
+
+
+
 
 
 
@@ -101,11 +103,15 @@ class SegmentTree
     public function query(
         int $leaf_left_pos,
         int $leaf_right_pos,
-        int $segment_root_pos,
-        int $segment_left_pos,
-        int $segment_right_pos
+        int $segment_root_pos = 1,
+        int $segment_left_pos = 0,
+        int $segment_right_pos = -1
     ): int
     {
+        if ($segment_right_pos === -1) {
+            $segment_right_pos = $this->getLeafSize();
+        }
+
         // 全部含まない
         if ($leaf_right_pos <= $segment_left_pos || $segment_right_pos <= $leaf_left_pos) {
             return 0;
@@ -133,3 +139,33 @@ class SegmentTree
     }
 }
 
+
+
+
+
+
+//$st = new SegmentTree($n);
+//for($i = 0; $i < $n; $i++) {
+//    $a = $as[$i];
+//    $st->update($i, $a);
+//}
+////print_r($st->getTrees());
+//
+//for($i = 0; $i < $q; $i++) {
+//    $queries = array_map('intval', explode(' ', trim(fgets(STDIN))));
+//
+//    if($queries[0] === 1) {
+//        $x = $queries[1] - 1;
+//        $a_left = $st->query($x, $x + 1, 1, 0, $st->getLeafSize());
+//        $a_right = $st->query($x + 1, $x + 2, 1, 0, $st->getLeafSize());
+//        $st->update($x, $a_right);
+//        $st->update($x + 1, $a_left);
+//    } else if($queries[0] === 2) {
+//        $l = $queries[1] - 1;
+//        $r = $queries[2];
+////        print_r($st->getTrees());
+//        $ans = $st->query($l, $r, 1, 0, $st->getLeafSize());
+//        echo $ans . PHP_EOL;
+//
+//    }
+//}

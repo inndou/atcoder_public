@@ -20,7 +20,7 @@ ksort($pairs);
 $member_num = 3;
 $anss = [];
 
-$results = factorial($n);
+//$results = factorial($n);
 //print_r($results);
 
 for($key = 0; $key < $n; $key++) {
@@ -34,25 +34,24 @@ for($key = 0; $key < $n; $key++) {
     if($rest <= 2) {
         $anss[] = 0;
     } else {
-        $numerator = $results[$rest];
-        $denominator = gmp_mul($results[$member_num], $results[$rest - $member_num]);
-        $anss[] = gmp_div($numerator, $denominator);
+//        $numerator = $results[$rest];
+//        $denominator = gmp_mul($results[$member_num], $results[$rest - $member_num]);
+//        $anss[] = gmp_div($numerator, $denominator);
+//        $anss[] = gmp_strval(gmp_div($rest * ($rest - 1) * ($rest - 2), factorial($member_num)));
+        $anss[] = gmp_strval(gmp_div($rest * ($rest - 1) * ($rest - 2), gmp_fact($member_num)));
     }
-
 }
 echo implode(' ', $anss) . PHP_EOL;
 
 
-function factorial($n){
-    $results = array_fill(0, $n + 1, 1);
-    $result = 1;
-    $count = 1;
-    while($count <= $n) {
-        $result = gmp_mul($result, $count);
-        $results[$count] = $result;
-        $count++;
+function factorialMod(int $n, int $mod): int{
+    $value = 1;
+    while($n > 1){
+        $value = ($value * $n) % $mod;
+        $n--;
     }
-    return $results;
+
+    return $value;
 }
 
 

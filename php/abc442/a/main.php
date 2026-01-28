@@ -9,12 +9,12 @@
 //}
 
 $ans = 0;
-for ($i = 0; $i < strlen($s); $i++) {
-    if($s[$i] === 'j' || $s[$i] === 'i') {
-        $ans ++;
-    }
-}
-//$ans += substr_count('j', $s);
-//$ans += substr_count('i', $s);
+//for ($i = 0; $i < strlen($s); $i++) {
+//    if($s[$i] === 'j' || $s[$i] === 'i') {
+//        $ans ++;
+//    }
+//}
+$ans += substr_count($s, 'i');
+$ans += substr_count($s, 'j');
 echo $ans . PHP_EOL;
 
