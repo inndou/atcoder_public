@@ -62,105 +62,40 @@ for($i = 0; $i < $q; $i++) {
 
 
 
-class SegmentTree
-{
-    private int $_leaf_size;
-    private array $_trees;
+class SegmentTree {
+    private int $n;       // leaf size (power of 2)
+    private array $t;     // 1-indexed or 0-indexedどちらでもよいが高速なのは0-index
 
-    /**
-     * @return int
-     */
-    public function getLeafSize(): int
-    {
-        return $this->_leaf_size;
+    public function __construct(int $size) {
+        $this->n = 1;
+        while ($this->n < $size) $this->n <<= 1;
+
+        // 0-indexed: [0 .. 2*n-1)
+        $this->t = array_fill(0, $this->n * 2, 0);
     }
 
-
-    /**
-     * @param int $n
-     */
-    public function __construct(int $n)
-    {
-        $this->_leaf_size = 1;
-        while ($this->_leaf_size < $n) {
-            $this->_leaf_size *= 2;
-        }
-
-        // 完全二分木(1-indexed)
-        $tree_size = $this->_leaf_size * 2 - 1;
-        $this->_trees = array_fill(1, $tree_size, 0);
-    }
-
-    /**
-     * @param int $leaf_pos
-     * @param int $leaf_value
-     */
-    public function update(int $leaf_pos, int $leaf_value): void
-    {
-        // 初期値
-        $child_pos = $leaf_pos + $this->_leaf_size;
-        $this->_trees[$child_pos] = $leaf_value;
-
-        while ($child_pos> 1) {
-            // 完全二分木類似(1-indexed)
-            $parent_pos = intdiv($child_pos, 2);
-
-            // 子の値を反映して上昇
-            $child_left_pos = $parent_pos * 2;
-            $child_right_pos = $parent_pos * 2 + 1;
-            $parent_value = $this->_trees[$child_left_pos] + $this->_trees[$child_right_pos];
-            $this->_trees[$parent_pos] = $parent_value;
-
-            $child_pos = $parent_pos;
+    public function update(int $pos, int $value): void {
+        $i = $pos + $this->n;
+        $this->t[$i] = $value;
+        $i >>= 1;
+        while ($i > 0) {
+            $this->t[$i] = $this->t[$i*2] + $this->t[$i*2 + 1];
+            $i >>= 1;
         }
     }
 
-    /**
-     * 区間クエリの実行
-     * @param int $leaf_left_pos
-     * @param int $leaf_right_pos
-     * @param int $segment_root_pos
-     * @param int $segment_left_pos
-     * @param int $segment_right_pos
-     * @return int
-     */
-    public function query(
-        int $leaf_left_pos,
-        int $leaf_right_pos,
-        int $segment_root_pos = 1,
-        int $segment_left_pos = 0,
-        int $segment_right_pos = -1
-    ): int
-    {
-        // 初期値
-        if ($segment_right_pos === -1) {
-            $segment_right_pos = $this->getLeafSize();
+    // sum on [l, r)
+    public function query(int $l, int $r): int {
+        $l += $this->n;
+        $r += $this->n;
+        $res = 0;
+        while ($l < $r) {
+            if ($l & 1) $res += $this->t[$l++];
+            if ($r & 1) $res += $this->t[--$r];
+            $l >>= 1;
+            $r >>= 1;
         }
-
-        // 全部含まない
-        if ($leaf_right_pos <= $segment_left_pos || $segment_right_pos <= $leaf_left_pos) {
-            return 0;
-        }
-
-        // 全部含む
-        if ($leaf_left_pos <= $segment_left_pos && $segment_right_pos <= $leaf_right_pos) {
-            return $this->_trees[$segment_root_pos];
-        }
-
-        // 再帰処理
-        // intdivは数学的にはいらないが、計算上の浮動小数点の防止のために設定
-        $segment_middle_pos = intdiv($segment_left_pos + $segment_right_pos, 2);
-        $left = $this->query($leaf_left_pos, $leaf_right_pos, $segment_root_pos * 2, $segment_left_pos, $segment_middle_pos);
-        $right = $this->query($leaf_left_pos, $leaf_right_pos, $segment_root_pos * 2 + 1, $segment_middle_pos, $segment_right_pos);
-
-        return $left + $right;
-    }
-
-    /**
-     * @return array
-     */
-    public function getTrees(): array {
-        return $this->_trees;
+        return $res;
     }
 }
 
@@ -349,9 +284,9 @@ class SegmentTree
 //}
 
 // TODO count用とsum用でBIT/セグ木を分ける必要がある(又は内部的に2本の改変)
-
 //   座圧の必要なし・ユニークにした場合、$asの個数がずれるため省略
 //     getIndexPre/Nextは使用しなくてもok(模範解答はセグ木で実装している)
+//   phpのセグ木の場合、再帰ではないversionを使用する(2/3程度の時間)
 
 
 
