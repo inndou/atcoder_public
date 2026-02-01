@@ -28,7 +28,7 @@ while($queue->isEmpty() === false) {
 //        }
 //        $is_close = false;
     }
-    $open_time = $close_time + 100;
+    $open_time = min($t, $close_time + 100);
 
     // open
     if($queue->isEmpty() === true) {
