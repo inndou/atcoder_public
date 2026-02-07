@@ -30,7 +30,7 @@ while(true) {
             for($j = 0; $j < intdiv($a_length, 2) ; $j++) {
                 if($as[$j] + $as[$a_length - $j - 1] == $max) {
                 } else {
-                    break;
+                    break 2;
                 }
             }
             $ans[] = $max;
@@ -48,7 +48,8 @@ if($a_length % 2 === 0) {
     for($j = 0; $j < intdiv($a_length, 2) ; $j++) {
         if($a2s[$j] + $a2s[$a_length - $j - 1] == $max) {
         } else {
-            break;
+            echo implode(' ', $ans) . PHP_EOL;
+            exit;
         }
     }
     $ans[] = $max;
