@@ -27,7 +27,11 @@ for($i = 0; $i < $t; $i++) {
     for($y = $n - 2; $y >= 0; $y-- ) {
         for($x = 0; $x < $n; $x++) {
             if($graphs[$y][$x] === '#') {
-                if ($wall_queues[$x][count($wall_queues[$x]) - 1] === $y) {
+                if (
+                    ((isset($dps[$y + 1][$x - 1]) === true && $dps[$y + 1][$x - 1] === true)
+                    || $dps[$y + 1][$x] === true
+                    || (isset($dps[$y + 1][$x + 1]) === true && $dps[$y + 1][$x + 1] === true)
+                    ) && $wall_queues[$x][count($wall_queues[$x]) - 1] === $y) {
                     $dps[$y][$x] = true;
                     array_pop($wall_queues[$x]);
                 }

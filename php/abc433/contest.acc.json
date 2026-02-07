@@ -53,7 +53,12 @@
       "id": "abc433_e",
       "label": "E",
       "title": "Max Matrix 2",
-      "url": "https://atcoder.jp/contests/abc433/tasks/abc433_e"
+      "url": "https://atcoder.jp/contests/abc433/tasks/abc433_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc433_f",
