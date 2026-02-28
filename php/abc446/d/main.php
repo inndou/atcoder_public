@@ -58,16 +58,17 @@ function dfs($node, $depth) {
     $result_total = 1;
     foreach ($graphs[$depth] as $neighbor_node => $_) {
         if (isset($memos[$depth]) === true) {
+
             $result = $memos[$depth];
         } else {
             $result = dfs($neighbor_node, $depth + 1);
-            $memos[$depth] = $result_total;
         }
         if ($neighbor_node === $node + 1) {
             $result_total = max($result_total, $result + 1);
         }
     }
     $max = max($max, $result_total);
+    $memos[$depth] = $result_total;
     return $result_total;
 }
 
@@ -92,3 +93,9 @@ function bisect_left(array $as, int $target):int {
     $ok++;
     return $ok;
 }
+
+
+// TODO 20260223 LIS系の中で一番シンプルなDPでOK
+
+
+
