@@ -8,121 +8,151 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$max_flow = new MaxFlow($n);
+$uf = new UnionFind($n);
+$uvs = [];
 for($i = 0; $i < $m; $i++) {
     [$u, $v] = fscanf(STDIN, "%d %d");
     $u--;
     $v--;
-    $max_flow->addEdge($u, $v, $i);
-    $max_flow->addEdge($v, $u, $i);
+    $uvs[] = [$u, $v];
 }
-$flow_max_total = $max_flow->flow(0, $n - 1);
-echo $flow_max_total . PHP_EOL;
+krsort($uvs);
+
+$mod = 998244353;
+$cnt = $n;
+$ans = 0;
+foreach ($uvs as $key => [$u, $v]) {
+    if($uf->getIsUnited($u, $v) === true) {
+        $uf->unite($u, $v);
+    } else {
+        if($cnt > 2) {
+            $uf->unite($u, $v);
+            $cnt--;
+        } else {
+            $ans = ($ans + powMod(2, $key + 1, $mod) % $mod) % $mod ;
+        }
+    }
+}
+echo $ans . PHP_EOL;
 
 
-class MaxFlow
-{
-    private int $_node_size = 0;
-    private array $_visiteds = [];
-    private array $_graphs = [];
+function powMod(int $base, int $exponent, int $mod): int {
+    $result = 1;
+    /*
+     * for ($i = 0; $i < $i_max; $i++) {
+     *     if (($exponent >> $i) & 1 === 1) {
+     * の場合、$i_maxのエラーによる上限を決める必要があるので、while文で逆順で実行
+     */
+    while ($exponent > 0) {
+        if (($exponent & 1) === 1) {
+            $result = ($result * $base) % $mod;
+        }
+        $base = ($base * $base) % $mod;
+        $exponent >>= 1;
+    }
+    return $result;
+}
 
 
+class UnionFind {
+    // 根の頂点数
+    private array $_root_node_sizes;
+    private array $_nood_root_nodes;
 
     public function __construct(int $n) {
-        $this->_node_size = $n;
-        $this->_graphs = array_fill(0, $n, []);
+        $this->_root_node_sizes = array_fill(0, $n, 1);
+        $this->_nood_root_nodes = array_fill(0, $n, -1);
     }
 
-
-
-
-    /**
-     * 辺の追加
-      * @param int $from
-      * @param int $to
-      * @param int $capacity 最大流量
-      * @return void
-      */
-     public function addEdge(int $from, int $to, int $capacity) {
-         // 入力時には最大流量だが、実行時には残余グラフの容量として扱う
-         // 入力時には$from, $toだが、実行時には同じとして扱う
-         // 入力時のグラフのサイズが、逆辺のインデックスとなる
-         $reverse_index_on_to = count($this->_graphs[$to]);
-         $reverse_index_on_from = count($this->_graphs[$from]);
-
-         // 正方向の辺
-         $this->_graphs[$from][] = [$to, $capacity, $reverse_index_on_to]; // 辺の終点、容量、逆辺のインデックス
-         // 逆方向の辺
-         $this->_graphs[$to][] = [$from, 0, $reverse_index_on_from]; // 辺の終点、容量、逆辺のインデックス
-    }
-
-
-
-    /**
-     * 最大流を求める
-     * @param int $from
-     * @param int $target
+    /*
+     * 根を探す
+     * (経路圧縮も同時に実行)
+     * @param int $node
      * @return int
      */
-    public function flow(int $from, int $target): int {
-        $flow_max_total = 0;
-        while (true) {
-            // 訪問の初期化
-            $this->_visiteds = array_fill(0, $this->_node_size , false);
-            // 残余グラフの容量0の辺を通らないパスを見つけ、流量を返す
-            $flow_max = $this->dfs($from, $target, PHP_INT_MAX);
-
-            if ($flow_max === 0){
-                break;
+    public function find(int $node): int {
+        // 根の場合、自身を戻す
+        if ($this->_nood_root_nodes[$node] == -1) {
+            return $node;
+        } else { // 根でない場合
+            $nodes = [];
+            // 親ノードを順繰り根に向かって進む
+            while ($this->_nood_root_nodes[$node] >= 0) {
+                // 順番に注意
+                $nodes[] = $node;
+                $node = $this->_nood_root_nodes[$node];
             }
-            $flow_max_total += $flow_max;
+            // 順繰り進んだすべてのノードの根を変更
+            foreach ($nodes as $node_value) {
+                // {注意} 右辺を$this->_nood_root_nodes[$node]としない(-1が入ることがある)
+                $this->_nood_root_nodes[$node_value] = $node;
+            }
+            return $node;
         }
-        return $flow_max_total;
     }
 
+    /**
+     * 2つの頂点を連結する
+     * @param int $node_x
+     * @param int $node_y
+     * @return bool 連結出来たかどうか
+     */
+    public function unite(int $node_x, int $node_y): bool {
+        // 代表値 (木の根) を求める
+        $root_x = $this->find($node_x);
+        $root_y = $this->find($node_y);
 
+        // すでに同じ集合に属するときは何もしない
+        if ($root_x === $root_y) {
+            return false;
+        }
+
+        // 根の頂点数が多きいものに小さいものを連結(木を低く保つ)
+        // (根の頂点数が小さいものの代表値(根)が大きいものになる)
+        if ($this->_root_node_sizes[$root_x] < $this->_root_node_sizes[$root_y]) {
+            [$root_x, $root_y] = [$root_y, $root_x];
+        }
+
+        // 左の木が低い
+        $this->_nood_root_nodes[$root_y] = $root_x;
+        $this->_root_node_sizes[$root_x] += $this->_root_node_sizes[$root_y];
+
+        return true;
+    }
 
     /**
-     * 残余グラフの容量0の辺を通らないパスを見つけ、流量を返す
-     * @param int $from
-     * @param int $target
-     * @param int $flow
+     * 2つの頂点が連結しているかどうか
+     * @param int $node_x
+     * @param int $node_y
+     * @return bool
+     */
+    public function getIsUnited(int $node_x, int $node_y): bool {
+        $node_x = $this->find($node_x);
+        $node_y = $this->find($node_y);
+        return $node_x == $node_y;
+    }
+
+    /**
+     * 頂点が連結している根の頂点数
+     * @param int $node_x
      * @return int
      */
-    private function dfs(int $from, int $target, int $flow): int {
-        // 再帰完了条件
-        if ($from == $target) {
-            return $flow;
+    public function getRootNodeSize(int $node_x): int {
+        return $this->_root_node_sizes[$this->find($node_x)];
+    }
+
+    /**
+     * 根かどうか
+     * @param int $node_x
+     * @return bool
+     */
+    public function getIsRootNode(int $node_x): bool {
+        if($this->_nood_root_nodes[$node_x] === -1) {
+            return true;
         }
-
-        foreach ($this->_graphs[$from] as $reverse_index_on_from => $edges) {
-            [$to, $capacity, $reverse_index_on_to] = $edges;
-
-            // 探索済み
-            if ($this->_visiteds[$to] === true) {
-                continue;
-            }
-
-            // 容量0
-            if ($capacity === 0) {
-                continue;
-            }
-
-           $this->_visiteds[$from] = true;
-           $flow_max = $this->dfs($to, $target, min($flow, $capacity));
-
-            if ($flow_max >= 1) {
-                // 辺の容量を減らす
-                $this->_graphs[$from][$reverse_index_on_from][1] -= $flow_max;
-                // 逆辺の容量を増やす
-                $this->_graphs[$to][$reverse_index_on_to][1] += $flow_max;
-                return $flow_max;
-            }
-        }
-
-        // パスがない場合
-        return 0;
+        return false;
     }
 }
 
-
+// TODO 20220301 2 ** 〇 の和は10110と考えることができ、一番大きい桁の大きさで決定される
+//   - つないでいって数が2のところで判断

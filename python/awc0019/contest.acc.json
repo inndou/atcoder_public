@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0019",
+    "title": "AtCoder Weekday Contest 0019 Beta",
+    "url": "https://atcoder.jp/contests/awc0019"
+  },
+  "tasks": [
+    {
+      "id": "awc0019_a",
+      "label": "A",
+      "title": "Number of Successful Applicants",
+      "url": "https://atcoder.jp/contests/awc0019/tasks/awc0019_a"
+    },
+    {
+      "id": "awc0019_b",
+      "label": "B",
+      "title": "Cheerful Support Message",
+      "url": "https://atcoder.jp/contests/awc0019/tasks/awc0019_b"
+    },
+    {
+      "id": "awc0019_c",
+      "label": "C",
+      "title": "Consecutive Card Distribution",
+      "url": "https://atcoder.jp/contests/awc0019/tasks/awc0019_c"
+    },
+    {
+      "id": "awc0019_d",
+      "label": "D",
+      "title": "Conservation Plan for the Botanical Garden",
+      "url": "https://atcoder.jp/contests/awc0019/tasks/awc0019_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0019_e",
+      "label": "E",
+      "title": "Loading Cargo",
+      "url": "https://atcoder.jp/contests/awc0019/tasks/awc0019_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    }
+  ]
+}
