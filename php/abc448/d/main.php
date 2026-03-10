@@ -20,10 +20,11 @@ for($i = 0; $i < $n - 1; $i++) {
 $visiteds = array_fill(0, $n, false);
 $visiteds[0] = true;
 $anss = array_fill(0, $n, '');
-dfs(0, [$as[0] => 1],1);
+$routes = [$as[0] => 1];
+dfs(0, $routes,1);
 echo implode(PHP_EOL, $anss) . PHP_EOL;
 
-function dfs(int $node, array $routes, int $depth) {
+function dfs(int $node, array &$routes, int $depth) {
     global $graphs, $visiteds, $as, $anss;
 
     if($depth === count($routes)) {
@@ -49,6 +50,14 @@ function dfs(int $node, array $routes, int $depth) {
         }
     }
 }
+
+
+
+
+
+
+
+
 
 
 

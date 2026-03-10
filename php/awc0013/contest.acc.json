@@ -15,7 +15,12 @@
       "id": "awc0013_b",
       "label": "B",
       "title": "Investigation of Friend Relationships",
-      "url": "https://atcoder.jp/contests/awc0013/tasks/awc0013_b"
+      "url": "https://atcoder.jp/contests/awc0013/tasks/awc0013_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "awc0013_c",
