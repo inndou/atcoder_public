@@ -18,12 +18,12 @@ for($i = 0; $i < $q; $i++) {
         $l = $queries[1];
         $r = $queries[2];
         $v = $queries[3];
-        $st->rangeUpdate($l - 1, $r, $v, 1, 0, $st->getLeafSize());
+        $st->rangeUpdate($l - 1, $r, $v);
     } else {
         $l = $queries[1];
         $r = $queries[2];
-        echo $st->query($l - 1, $r, 1, 0, $st->getLeafSize()) . PHP_EOL;
-        print_r($st->getTrees());
+        echo $st->query($l - 1, $r) . PHP_EOL;
+//        print_r($st->getTrees());
     }
 }
 
@@ -63,10 +63,11 @@ class LazyPropagationSegmentTree
      * @param int $leaf_value
      */
     public function update(int $leaf_pos, int $leaf_value): void {
-        $value_cur = $this->query($leaf_pos, $leaf_pos + 1, 1, 0, $this->getLeafSize());
+        $value_cur = $leaf_value;
+        $value_pre = $this->query($leaf_pos, $leaf_pos + 1, 1, 0, $this->getLeafSize());
 
         // 内部的に遅延評価セグメント木を使用
-        $value_delta = $leaf_value - $value_cur;
+        $value_delta = $value_cur - $value_pre;
         if ($value_delta !== 0) {
             $this->rangeUpdate($leaf_pos, $leaf_pos + 1, $value_delta, 1, 0, $this->getLeafSize());
         }
@@ -84,10 +85,14 @@ class LazyPropagationSegmentTree
         int $leaf_left_pos,
         int $leaf_right_pos,
         int $add_value,
-        int $segment_root_pos,
-        int $segment_left_pos,
-        int $segment_right_pos
+        int $segment_root_pos = 1,
+        int $segment_left_pos = 0,
+        int $segment_right_pos = -1
     ): void {
+        if ($segment_right_pos === -1) {
+            $segment_right_pos = $this->getLeafSize();
+        }
+
         // 全部含まない
         if ($leaf_right_pos <= $segment_left_pos || $segment_right_pos <= $leaf_left_pos) {
             return;
@@ -95,12 +100,12 @@ class LazyPropagationSegmentTree
 
         // 全部含む
         if ($leaf_left_pos <= $segment_left_pos && $segment_right_pos <= $leaf_right_pos) {
-            $this->apply($segment_root_pos, $add_value);
+            $this->apply($segment_root_pos, $add_value, $segment_right_pos - $segment_left_pos);
             return;
         }
 
         // 子へ遅延を伝搬
-        $this->pushDown($segment_root_pos);
+        $this->pushDown($segment_root_pos, $segment_left_pos, $segment_right_pos);
 
         $segment_middle_pos = intdiv($segment_left_pos + $segment_right_pos, 2);
         $this->rangeUpdate($leaf_left_pos, $leaf_right_pos, $add_value, $segment_root_pos * 2, $segment_left_pos, $segment_middle_pos);
@@ -108,7 +113,6 @@ class LazyPropagationSegmentTree
 
         $child_left_pos = $segment_root_pos * 2;
         $child_right_pos = $segment_root_pos * 2 + 1;
-//        $this->_trees[$segment_root_pos] = min($this->_trees[$child_left_pos] ?? PHP_INT_MAX, $this->_trees[$child_right_pos] ?? PHP_INT_MAX);
         $this->_trees[$segment_root_pos] = ($this->_trees[$child_left_pos] ?? 0) + ($this->_trees[$child_right_pos] ?? 0);
     }
 
@@ -123,10 +127,15 @@ class LazyPropagationSegmentTree
     public function query(
         int $leaf_left_pos,
         int $leaf_right_pos,
-        int $segment_root_pos,
-        int $segment_left_pos,
-        int $segment_right_pos
+        int $segment_root_pos = 1,
+        int $segment_left_pos = 0,
+        int $segment_right_pos = -1
     ): int {
+        // 初期値
+        if ($segment_right_pos === -1) {
+            $segment_right_pos = $this->getLeafSize();
+        }
+
         // 全部含まない
         if ($leaf_right_pos <= $segment_left_pos || $segment_right_pos <= $leaf_left_pos) {
             return 0;
@@ -138,7 +147,7 @@ class LazyPropagationSegmentTree
         }
 
         // 子へ遅延を伝搬
-        $this->pushDown($segment_root_pos);
+        $this->pushDown($segment_root_pos, $segment_left_pos, $segment_right_pos);
 
         $segment_middle_pos = intdiv($segment_left_pos + $segment_right_pos, 2);
         $left = $this->query($leaf_left_pos, $leaf_right_pos, $segment_root_pos * 2, $segment_left_pos, $segment_middle_pos);
@@ -151,39 +160,45 @@ class LazyPropagationSegmentTree
      * 現在ノードにを計算し、遅延を伝播
      * @param int $segment_root_pos
      * @param int $add_value
+     * @param int $segment_size
+     * @return void
      */
-    private function apply(int $node, int $add_value, int $segLen): void {
-        $this->_trees[$node] += $add_value * $segLen;   // ★ 区間長を掛ける
-        $this->_lazy_values[$node] += $add_value;
+    private function apply(int $segment_root_pos, int $add_value, int $segment_size): void {
+        $this->_trees[$segment_root_pos] += $add_value * $segment_size;
+        $this->_lazy_values[$segment_root_pos] += $add_value;
     }
 
     /**
      * 子へ遅延を伝搬
      * @param int $segment_root_pos
      */
-    private function pushDown(int $segment_root_pos): void {
+    private function pushDown(int $segment_root_pos, int $segment_left_pos, int $segment_right_pos): void {
         $lazy_value = $this->_lazy_values[$segment_root_pos] ?? 0;
 
         if ($lazy_value === 0) {
             return;
         }
 
-        $child_middle_pos = intdiv($segment_root_pos, 2);
         $child_left_pos = $segment_root_pos * 2;
         $child_right_pos = $segment_root_pos * 2 + 1;
-
+        $segment_middle_pos = intdiv($segment_left_pos + $segment_right_pos, 2);
+        $segment_left_size = $segment_middle_pos - $segment_left_pos;
+        $segment_right_size = $segment_right_pos - $segment_middle_pos;
 
         if ($child_left_pos <= $this->_tree_size) {
-            $this->apply($child_left_pos, $lazy_value, $mid - $child_left_pos);
+            $this->apply($child_left_pos, $lazy_value, $segment_left_size);
         }
         if ($child_right_pos <= $this->_tree_size) {
-            $this->apply($child_right_pos, $lazy_value);
+            $this->apply($child_right_pos, $lazy_value, $segment_right_size);
         }
 
         // 自己の遅延を初期化
         $this->_lazy_values[$segment_root_pos] = 0;
     }
 
+    /**
+     * @return array
+     */
     public function getTrees(): array {
         return $this->_trees;
     }

@@ -25,7 +25,7 @@ def main() -> None:
                 dists[i][j] = w
                 dists[j][i] = w
 
-    print(dists)
+    # print(dists)
     for i in range(n):
         dists[i][i] = 0
 
@@ -39,22 +39,22 @@ def main() -> None:
     for i in range(1 << n):
         for j in range(n):
             for k in range(n):
-                if dps[i][j] == sys.maxsize:
+                if i & (1 << k) == 1:
+                    continue
+                if j == k:
                     continue
 
-                if not k in graphs[j]:
-                    continue
+                dist = dists[j][k]
+                dps[i | 1 << k][k] = min(dps[i | 1 << k][k], dps[i][j] + dist)
 
-                dist = graphs[j][k]
-                dps[i | 1 << j][k] = min(dps[i | 1 << j][k], dps[i][j] + dist)
-
-    ans = min(dps[(1 << n) - 1])
+    # ans = min(dps[(1 << n) - 1])
+    ans = dps[(1 << n) - 1][0]
     if ans == sys.maxsize:
         print(-1)
     else:
         print(ans)
 
-    print(dps)
+    # print(dps)
 
 if __name__ == '__main__':
     main()
