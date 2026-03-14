@@ -4,55 +4,124 @@
 //[$n, $m] = fscanf(STDIN, "%d %d");
 //$as = explode(' ', trim(fgets(STDIN)));
 $as = [];
-while ($stdin = trim(fgets(STDIN))) {
-	$as[] = array_map('intval', explode(' ', $stdin));
+while (count($as) < $n && ($stdin = fgets(STDIN)) !== false) {
+    $stdin = trim($stdin);
+    if ($stdin === '') {
+        continue;
+    }
+    $as[] = array_map('intval', explode(' ', $stdin));
 }
-
-$queue = new SplPriorityQueue();
-$queue->insert([0, 0, 0], 0);
-$visiteds = array_fill(0, $n, array_fill(0, $n, false));
-$dists = array_fill(0, $n, array_fill(0, $n, PHP_INT_MAX));
 
 $ys = [1, 0, -1, 0, 1, -1, -1, 1];
 $xs = [0, 1, 0, -1, 1, 1, -1, -1];
 
+// ------------------------------------------------------------
+// 完走保証用の目標順（列ジグザグ）を作る
+// 0列 下
+// 1列 上
+// 2列 下
+// ...
+// ------------------------------------------------------------
+$targetRoute = [];
+$targetPos = array_fill(0, $n, array_fill(0, $n, -1));
+
+$idx = 0;
+for ($x = 0; $x < $n; $x++) {
+    if (($x & 1) === 0) {
+        for ($y = 0; $y < $n; $y++) {
+            $targetRoute[] = [$y, $x];
+            $targetPos[$y][$x] = $idx;
+            $idx++;
+        }
+    } else {
+        for ($y = $n - 1; $y >= 0; $y--) {
+            $targetRoute[] = [$y, $x];
+            $targetPos[$y][$x] = $idx;
+            $idx++;
+        }
+    }
+}
+
+// ------------------------------------------------------------
+// 「今いるマスから、未訪問の隣接マスを1つ選んで進む」形式で
+// 目標順どおりに辿る
+// ------------------------------------------------------------
+$visiteds = array_fill(0, $n, array_fill(0, $n, false));
 $routes = [];
-dfs(0, 0);
-foreach($routes as [$y, $x]) {
-    echo ($y) . ' ' . ($x) . PHP_EOL;
-}
 
+// 開始地点は targetRoute[0]
+[$curY, $curX] = $targetRoute[0];
+$visiteds[$curY][$curX] = true;
+$routes[] = [$curY, $curX];
 
-function dfs($y, $x) {
-    global $n, $ys, $xs, $visiteds, $routes, $as;
+for ($step = 1; $step < $n * $n; $step++) {
+    [$wantY, $wantX] = $targetRoute[$step];
 
-    $visiteds[$y][$x] = true;
-    $routes[] = [$y, $x];
+    $found = false;
 
-    $nexts = [];
-    for($dir = 0; $dir < 8; $dir++) {
-        $neighbor_y = $y + $ys[$dir];
-        $neighbor_x = $x + $xs[$dir];
+    // 今いる位置から未訪問の隣接マスを見て、
+    // 目標順の次マスを選ぶ
+    for ($dir = 0; $dir < 8; $dir++) {
+        $ny = $curY + $ys[$dir];
+        $nx = $curX + $xs[$dir];
 
-        // 範囲外
-        if($neighbor_y < 0 || $neighbor_y >= $n || $neighbor_x < 0 || $neighbor_x >= $n) {
+        if ($ny < 0 || $ny >= $n || $nx < 0 || $nx >= $n) {
             continue;
         }
-        // 探索済み
-        if($visiteds[$neighbor_y][$neighbor_x] === true) {
+        if ($visiteds[$ny][$nx]) {
             continue;
         }
 
-        $nexts[] = [$neighbor_y, $neighbor_x, $as[$neighbor_y][$neighbor_x]];
+        if ($ny === $wantY && $nx === $wantX) {
+            $curY = $ny;
+            $curX = $nx;
+            $visiteds[$curY][$curX] = true;
+            $routes[] = [$curY, $curX];
+            $found = true;
+            break;
+        }
     }
 
-    usort($nexts, function($a, $b) {
-        return $a[2] <=> $b[2];
-    });
+    // 本来ここには来ないはずだが、保険として
+    if (!$found) {
+        $bestY = -1;
+        $bestX = -1;
+        $bestOrder = PHP_INT_MAX;
 
-    if(count($nexts) === 0) {
-        return;
+        for ($dir = 0; $dir < 8; $dir++) {
+            $ny = $curY + $ys[$dir];
+            $nx = $curX + $xs[$dir];
+
+            if ($ny < 0 || $ny >= $n || $nx < 0 || $nx >= $n) {
+                continue;
+            }
+            if ($visiteds[$ny][$nx]) {
+                continue;
+            }
+
+            if ($targetPos[$ny][$nx] < $bestOrder) {
+                $bestOrder = $targetPos[$ny][$nx];
+                $bestY = $ny;
+                $bestX = $nx;
+            }
+        }
+
+        if ($bestY === -1) {
+            // ここに来たらロジック破綻
+            fwrite(STDERR, "No next move found at step={$step}\n");
+            exit(1);
+        }
+
+        $curY = $bestY;
+        $curX = $bestX;
+        $visiteds[$curY][$curX] = true;
+        $routes[] = [$curY, $curX];
     }
-    dfs($nexts[0][0], $nexts[0][1]);
 }
 
+// ------------------------------------------------------------
+// 出力
+// ------------------------------------------------------------
+foreach ($routes as [$y, $x]) {
+    echo $y . ' ' . $x . PHP_EOL;
+}
