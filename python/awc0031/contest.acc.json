@@ -1,0 +1,59 @@
+{
+  "contest": {
+    "id": "awc0031",
+    "title": "AtCoder Weekday Contest 0031 Beta",
+    "url": "https://atcoder.jp/contests/awc0031"
+  },
+  "tasks": [
+    {
+      "id": "awc0031_a",
+      "label": "A",
+      "title": "Cooking Contest and Ingredients",
+      "url": "https://atcoder.jp/contests/awc0031/tasks/awc0031_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0031_b",
+      "label": "B",
+      "title": "Outstanding Score",
+      "url": "https://atcoder.jp/contests/awc0031/tasks/awc0031_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0031_c",
+      "label": "C",
+      "title": "Island Hopping Adventure",
+      "url": "https://atcoder.jp/contests/awc0031/tasks/awc0031_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0031_d",
+      "label": "D",
+      "title": "Library Inventory Check",
+      "url": "https://atcoder.jp/contests/awc0031/tasks/awc0031_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0031_e",
+      "label": "E",
+      "title": "Power Grid Blackout Crisis",
+      "url": "https://atcoder.jp/contests/awc0031/tasks/awc0031_e"
+    }
+  ]
+}

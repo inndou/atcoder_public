@@ -9,10 +9,11 @@
 //}
 
 $max_flow = new MaxFlow($n + $m + 2);
-for($i = 0; $i <= $m; $i++) {
+for($i = 0; $i < $n; $i++) {
     $max_flow->addEdge($n + $m, $i, 1);
 }
-for($i = $m; $i < $n + $m; $i++) {
+print_r($max_flow->getGraphs());
+for($i = $n; $i < $n + $m; $i++) {
     $max_flow->addEdge($i, $n + $m + 1, 1);
 }
 
@@ -20,7 +21,7 @@ for($i = 0; $i < $n; $i++) {
     $kcs = array_map('intval', explode(' ', trim(fgets(STDIN))));
     $cs = array_map(fn($x) => $x - 1, array_slice($kcs, 1));
     foreach($cs as $c) {
-        $max_flow->addEdge($c, $m + $i, 1);
+        $max_flow->addEdge($i, $n + $c, 1);
     }
 }
 
@@ -133,5 +134,12 @@ class MaxFlow
 
         // パスがない場合
         return 0;
+    }
+
+    /**
+     * @return array
+     */
+    public function getGraphs(): array {
+        return $this->_graphs;
     }
 }
