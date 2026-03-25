@@ -24,11 +24,11 @@ echo implode(' ', $ans) . PHP_EOL;
 
 
 function dfs(int $node, $dist, int $depth) {
-    global $graphs, $l, $s, $t, $ans;
+    global $graphs, $l, $s, $stop_time, $ans;
 
     // 再帰完了条件
     if ($depth === $l) {
-        if($s <= $dist && $dist <= $t) {
+        if($s <= $dist && $dist <= $stop_time) {
             $ans[] = $node;
         }
         return;

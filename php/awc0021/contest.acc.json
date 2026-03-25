@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0021",
+    "title": "AtCoder Weekday Contest 0021 Beta",
+    "url": "https://atcoder.jp/contests/awc0021"
+  },
+  "tasks": [
+    {
+      "id": "awc0021_a",
+      "label": "A",
+      "title": "Counting the Number of Successful Applicants",
+      "url": "https://atcoder.jp/contests/awc0021/tasks/awc0021_a"
+    },
+    {
+      "id": "awc0021_b",
+      "label": "B",
+      "title": "Scholarship Selection",
+      "url": "https://atcoder.jp/contests/awc0021/tasks/awc0021_b"
+    },
+    {
+      "id": "awc0021_c",
+      "label": "C",
+      "title": "Bargain Shopping Mall Tour",
+      "url": "https://atcoder.jp/contests/awc0021/tasks/awc0021_c"
+    },
+    {
+      "id": "awc0021_d",
+      "label": "D",
+      "title": "Checkpoint Rally",
+      "url": "https://atcoder.jp/contests/awc0021/tasks/awc0021_d"
+    },
+    {
+      "id": "awc0021_e",
+      "label": "E",
+      "title": "Field Watering Plan",
+      "url": "https://atcoder.jp/contests/awc0021/tasks/awc0021_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    }
+  ]
+}
