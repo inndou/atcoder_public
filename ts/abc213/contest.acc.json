@@ -9,7 +9,12 @@
       "id": "abc213_a",
       "label": "A",
       "title": "Bitwise Exclusive Or",
-      "url": "https://atcoder.jp/contests/abc213/tasks/abc213_a"
+      "url": "https://atcoder.jp/contests/abc213/tasks/abc213_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "abc213_b",
@@ -26,7 +31,12 @@
       "id": "abc213_c",
       "label": "C",
       "title": "Reorder Cards",
-      "url": "https://atcoder.jp/contests/abc213/tasks/abc213_c"
+      "url": "https://atcoder.jp/contests/abc213/tasks/abc213_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "abc213_d",

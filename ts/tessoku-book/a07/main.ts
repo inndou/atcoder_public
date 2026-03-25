@@ -6,18 +6,38 @@ const mainTessokuA07 = () => {
     const d = Number(stdins[0]);
     const n = Number(stdins[1]);
 
-    const dists: number[] = Array(d).fill(0);
+    let imoss = Array(d + 1).fill(0);
     for(let i = 0; i < n; i++) {
         const [l, r] = stdins[i + 2].split(" ").map(Number);
-        dists[l - 1]++;
-        dists[r]--;
+        imoss[l]++;
+        imoss[r + 1]--;
+    }
+    const dists = Array(d + 1).fill(0);
+    dists[0] = imoss[0];
+    for(let i = 1; i <= d; i++) {
+        dists[i] = dists[i - 1] + imoss[i]
     }
 
-    let ans = 0;
     for(let i = 0; i < d; i++) {
-        ans = ans + dists[i];
-        console.log(ans);
+        console.log(dists[i + 1])
     }
+
+
+
+
+
+    // const dists: number[] = Array(d).fill(0);
+    // for(let i = 0; i < n; i++) {
+    //     const [l, r] = stdins[i + 2].split(" ").map(Number);
+    //     dists[l - 1]++;
+    //     dists[r]--;
+    // }
+    //
+    // let ans = 0;
+    // for(let i = 0; i < d; i++) {
+    //     ans = ans + dists[i];
+    //     console.log(ans);
+    // }
 }
 
 mainTessokuA07()

@@ -1,5 +1,5 @@
 
-const main = () => {
+const mainTessokuA31 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
 	const n = Number(stdins[0]);
@@ -9,8 +9,14 @@ const main = () => {
 //	for(let i = 0; i < n; i++) {
 //		as.push(stdins[0].split(" "));
 //	}
-	console.log(Math.floor(n / 3) + Math.floor(n / 5) - Math.floor(n / 15));
+	let ans = Math.floor(n / 3) + Math.floor(n / 5) - Math.floor(n / 15)
+	console.log(ans)
+
+
+
+
+// 	console.log(Math.floor(n / 3) + Math.floor(n / 5) - Math.floor(n / 15));
 
 }
 
-main();
+mainTessokuA31();

@@ -4,33 +4,28 @@ function mainTessokuA08(){
     const stdins = stdin.split("\n");
     const [h, w] = stdins[0].split(" ").map(Number);
 
-    const xs = [];
-    for(let i = 0; i < h; i++ ) {
-        xs.push(stdins[i + 1].trim().split(" ").map(Number))
+    const grids = [];
+    for(let y = 0; y < h; y++) {
+        grids.push(stdins[y + 1].split(" ").map(Number));
     }
 
-    const dists = Array.from({length: h + 1}, () => Array(w + 1).fill(0));
-
-    for(let i = 1; i < h + 1; i++) {
-        for(let j = 1; j < w + 1; j++) {
-            dists[i][j] = dists[i][j - 1] + xs[i - 1][j- 1];
-        }
-    }
-    for(let j = 1; j < w + 1; j++) {
-        for (let i = 1; i < h + 1; i++) {
-            dists[i][j] = dists[i][j] + dists[i - 1][j]
+    const cums = Array.from({length: h + 1}, () => Array(w + 1).fill(0))
+    for(let y = 1; y <= h; y++) {
+        for (let x = 1; x <= w; x++) {
+            cums[y][x] = cums[y - 1][x] + cums[y][x - 1] - cums[y - 1][x - 1] + grids[y - 1][x - 1];
         }
     }
 
-    const q = Number(stdins[h + 1]);
+    // console.log(grids)
+    // console.log(cums)
+    const [q] = stdins[h + 1].split(" ").map(Number);
     for(let i = 0; i < q; i++) {
         const [a, b, c, d] = stdins[i + h + 2].split(" ").map(Number);
-
-        console.log(dists[c][d] - dists[c][b - 1] - dists[a - 1][d] + dists[a - 1][b - 1]);
+        // console.log(a, b, c, d);
+        const ans = cums[c][d] - cums[c][b - 1] - cums[a - 1][d] + cums[a - 1][b - 1];
+        console.log(ans)
     }
-
 }
-
 
 mainTessokuA08();
 

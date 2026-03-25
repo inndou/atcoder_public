@@ -6,22 +6,19 @@ const mainTessokuA28 = () => {
 //	const [n, m] = stdins[0].split(" ").map(Number);
 //	const as = stdins[0].split(" ");
 //	let as = [];
+
+	const mod = 10000;
 	let ans = 0;
 	for(let i = 0; i < n; i++) {
-		const [t, a] = stdins[i + 1].split(" ");
-		const a_num = Number(a);
-		if(t === '+') {
-			ans+=a_num;
-		} else if(t === '-') {
-			ans-=a_num;
+		const [t, a] = stdins[i + 1].trim().split(" ")
+		if(t == "+") {
+			ans = (ans + Number(a)) % mod;
+		} else if(t == "-") {
+			ans = (ans - Number(a) + mod) % mod;
 		} else {
-			ans*=a_num;
+			ans = (ans * Number(a)) % mod;
 		}
-		while (ans < 0) {
-			ans += 10000;
-		}
-		ans = ans % 10000
-		console.log(ans);
+		console.log(ans)
 	}
 }
 

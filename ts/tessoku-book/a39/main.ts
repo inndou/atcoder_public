@@ -6,34 +6,105 @@ const mainTessokuA39 = () => {
 	// const [n, m] = stdins[0].split(" ").map(Number);
 //	const as = stdins[0].split(" ");
 //	let as = [];
-// 	const heap = new Heap((x: number, y: number) => x - y);
-
-	const heap = new Heap<PriorityValuePair<number>>(
-		(a, b) => a.priority - b.priority
+	const mainQueue = new HeapTessokuA39<PriorityValuePair<number[]>>(
+		(x, y) => x.priority - y.priority
 	);
+
 	for(let i = 0; i < n; i++) {
-		const [l, r] = stdins[i + 1].split(" ").map(Number);
-		heap.push({ priority: r, value: l});
+		const [l, r] = stdins[1 + i].split(" ").map(Number);
+		// console.log(l, r)
+		mainQueue.push({priority: r, value:[l, r]})
 	}
 
-	let stopTimePre = Number.MIN_SAFE_INTEGER;
-	let ans = 0;
-	while (true) {
-		const values = heap.pop()
-		if(typeof values === 'undefined') {
-			break;
-		}
-		let {priority: stopTime, value: startTime} =  values;
 
-		if(stopTimePre <= startTime) {
-			stopTimePre = stopTime
-			ans++;
+	let rPre = 0
+	let ans = 0;
+	for(let i = 0; i < n; i++) {
+		const result = mainQueue.pop();
+		if(typeof result !== "undefined") {
+			const {value: [l, r]} = result
+			// console.log(l, r)
+			if(l >= rPre) {
+				rPre = r;
+				ans++;
+			}
 		}
 	}
 	console.log(ans)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// const mainQueue = new Heap<PriorityValuePair<number[]>>(
+	// 	(x, y) => x.priority - y.priority
+	// );
+	//
+	// for(let i = 0; i < n; i++) {
+	// 	const [l, r] = stdins[i + 1].split(" ").map(Number);
+	// 	mainQueue.push({ priority: r, value: [l, r] })
+	// }
+	// let ans = 0;
+	// // let lPre;
+	// let rPre = 0;
+	// while (mainQueue.size() !== 0) {
+	// 	const priorityValuePair = mainQueue.pop()
+	// 	if(typeof priorityValuePair === "undefined") {
+	// 		break;
+	// 	}
+	// 	const {priority, value: [lCur, rCur]} = priorityValuePair;
+	// 	if(rPre > lCur) {
+	// 		continue;
+	// 	} else {
+	// 		ans++;
+	// 	}
+	// 	// lPre = lCur;
+	// 	rPre = rCur;
+	// }
+	//
+	// console.log(ans)
+
+
+
+
+
+	// const heap = new Heap<PriorityValuePair<number>>(
+	// 	(a, b) => a.priority - b.priority
+	// );
+	// for(let i = 0; i < n; i++) {
+	// 	const [l, r] = stdins[i + 1].split(" ").map(Number);
+	// 	heap.push({ priority: r, value: l});
+	// }
+	//
+	// let stopTimePre = Number.MIN_SAFE_INTEGER;
+	// let ans = 0;
+	// while (true) {
+	// 	const values = heap.pop()
+	// 	if(typeof values === 'undefined') {
+	// 		break;
+	// 	}
+	// 	let {priority: stopTime, value: startTime} =  values;
+	//
+	// 	if(stopTimePre <= startTime) {
+	// 		stopTimePre = stopTime
+	// 		ans++;
+	// 	}
+	// }
+	// console.log(ans)
 }
 
-class Heap<T> {
+class HeapTessokuA39<T> {
 	#_comparator
 	#_heap: T[] = [];
 
@@ -153,6 +224,7 @@ interface PriorityValuePair<T> {
 	priority: number;
 	value: T;
 }
+mainTessokuA39();
 
 // const priorityHeap = new Heap<PriorityValuePair<number>>(
 // 	(a, b) => a.priority - b.priority // 優先度の小さい順に並ぶ最小ヒープ
@@ -170,5 +242,4 @@ interface PriorityValuePair<T> {
 // console.log(minHeap.pop());
 // console.log(minHeap.pop());
 
-mainTessokuA39();
 

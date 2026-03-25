@@ -1,87 +1,156 @@
+
 class SegmentTreeTessokuA58 {
-	#_leafSize: number;
 	#_trees: number[];
+	#_leafSize: number;
 
-	public getLeafSize() {
-		return this.#_leafSize;
-	}
-
-	public constructor(n: number) {
+	constructor(n: number) {
 		this.#_leafSize = 1;
-
-		while (this.#_leafSize < n) {
+		while(this.#_leafSize < n) {
 			this.#_leafSize *= 2;
 		}
-
-		// i-indexed
-		const treeSize = this.#_leafSize * 2;
-		this.#_trees = Array(treeSize + 1).fill(0);
+		this.#_trees = Array(this.#_leafSize * 2).fill(0)
 	}
 
 	public update(leafPos: number, leafValue: number) {
-		// 初期値
-		let childPos: number = leafPos + this.#_leafSize - 1;
+		let childPos = leafPos + this.#_leafSize;
 		this.#_trees[childPos] = leafValue;
 
-		let parentPos = childPos;
-		while (parentPos > 1) {
-			// 完全二分木類似(1-indexed)
-			parentPos = Math.floor(childPos / 2);
+		while (childPos > 1) {
+			let parentPos = Math.floor(childPos / 2);
 
-			// 子の値を反映して上昇
-			let childLeftValue = this.#_trees[parentPos * 2];
-			let childRightValue = this.#_trees[parentPos * 2 + 1];
-			this.#_trees[parentPos] = Math.max(childLeftValue, childRightValue);
+			const childLeftPos = parentPos * 2;
+			const childRightPos = parentPos * 2 + 1;
+			this.#_trees[parentPos] = Math.max(
+				this.#_trees[childLeftPos],
+				this.#_trees[childRightPos]
+			)
 
-			childPos = parentPos
+			childPos = parentPos;
 		}
 	}
 
-	public query(leafLeftPos: number, leafRightPos: number, segmentLeftPos: number, segmentRightPos: number, segmentRootPos: number): number {
-		if(leafRightPos <= segmentLeftPos || segmentRightPos <= leafLeftPos) {
-			return Number.MIN_SAFE_INTEGER;
-		}
-
+	public query(
+		leafLeftPos: number,
+		leafRightPos: number,
+		segmentRootPos: number,
+		segmentLeftPos: number,
+		segmentRightPos: number,
+	): number {
 		// 全部含む
 		if(leafLeftPos <= segmentLeftPos && segmentRightPos <= leafRightPos) {
 			return this.#_trees[segmentRootPos];
 		}
 
-		const segmentMiddlePos = Math.floor((segmentLeftPos + segmentRightPos) / 2);
-		const leftValue = this.query(leafLeftPos, leafRightPos, segmentLeftPos, segmentMiddlePos, segmentRootPos * 2);
-		const rightValue = this.query(leafLeftPos, leafRightPos, segmentMiddlePos, segmentRightPos, segmentRootPos * 2 + 1);
-		return Math.max(leftValue, rightValue);
+		// 全部含まない
+		if(leafRightPos <= segmentLeftPos || segmentRightPos <= leafLeftPos ) {
+			return 0;
+		}
+
+		const segmentMidPos = Math.floor((segmentLeftPos + segmentRightPos) / 2);
+		const leafLeftValue = this.query(leafLeftPos, leafRightPos, segmentRootPos * 2, segmentLeftPos, segmentMidPos);
+		const leafRightValue = this.query(leafLeftPos, leafRightPos, segmentRootPos * 2 + 1, segmentMidPos, segmentRightPos);
+		return Math.max(leafLeftValue, leafRightValue);
+	}
+
+	getTrees(): number[] {
+		return this.#_trees
+	}
+
+	getLeafSize(): number {
+		return this.#_leafSize
 	}
 }
-
-
 const mainTessokuA58 = () => {
 	const stdin = require("fs").readFileSync("/dev/stdin", "utf8").trim();
 	const stdins = stdin.split("\n");
-//	const n = Number(stdins[0].trim());
+	//	const n = Number(stdins[0].trim());
 	const [n, q] = stdins[0].trim().split(" ").map(Number);
-//	const as = stdins[0].trim().split(" ");
-//	const as = stdins.slice(1, n + 1).map((stdin: string) => {
-//		return stdin.trim();
-//	});
+	//	const as = stdins[0].trim().split(" ");
+	//	const as = stdins.slice(1, n + 1).map((stdin: string) => {
+	//		return stdin.trim();
+	//	});
 
-	const segmentTree = new SegmentTreeTessokuA58(n);
+	const st = new SegmentTreeTessokuA58(n + 1);
+	// st.update(0, 5);
+	// st.update(1, 4);
+	// st.update(2, 10);
+	// st.update(3, 10);
+	// st.update(4, 1);
+	// console.log(st.query(0, 3, 1, 0, st.getLeafSize()))
 	for(let i = 0; i < q; i++) {
 		const queries = stdins[i + 1].trim().split(" ").map(Number);
-
 		if(queries[0] === 1) {
-			const pos = queries[1];
+			const pos = queries[1] - 1;
 			const x = queries[2];
-
-			segmentTree.update(pos, x);
-
+			// console.log(queries)
+			// console.log(pos, x)
+			st.update(pos, x)
 		} else {
-			const l = queries[1];
-			const r = queries[2];
-
-			console.log(segmentTree.query(l, r, 1, segmentTree.getLeafSize() + 1, 1));
+			const l = queries[1]- 1
+			const r = queries[2]- 1
+			// console.log(queries)
+			// console.log(l, r)
+			console.log(st.query(l, r, 1, 0, st.getLeafSize()));
+			// console.log(st.getTrees())
 		}
 	}
-}
 
+	// const segmentTree = new SegmentTreeTessokuA58(n);
+	// for (let i = 0; i < q; i++) {
+	//     const queries = stdins[i + 1].trim().split(" ").map(Number);
+	//     if (queries[0] === 1) {
+	//         const pos = queries[1] - 1;
+	//         const x = queries[2];
+	//         segmentTree.update(pos, x);
+	//     }
+	//     else {
+	//         const l = queries[1];
+	//         const r = queries[2];
+	//         console.log(segmentTree.query(l, r));
+	//     }
+	// }
+};
 mainTessokuA58();
+
+// class SegmentTreeTessokuA58 {
+//     #_leafSize;
+//     #_trees;
+//     constructor(n) {
+//         this.#_leafSize = 1;
+//         while (this.#_leafSize < n) {
+//             this.#_leafSize *= 2;
+//         }
+//         const treeSize = this.#_leafSize * 2;
+//         this.#_trees = [...Array(treeSize + 1)].fill(0);
+//     }
+//     update(leafPos, leafValue) {
+//         let childPos = this.#_leafSize + leafPos;
+//         this.#_trees[childPos] = leafValue;
+//         while (childPos > 1) {
+//             const parentPos = Math.floor(childPos / 2);
+//             const childLeftPos = parentPos * 2;
+//             const childRightPos = parentPos * 2 + 1;
+//             const parentValue = Math.max(this.#_trees[childLeftPos], this.#_trees[childRightPos]);
+//             this.#_trees[parentPos] = parentValue;
+//             childPos = parentPos;
+//         }
+//     }
+//     #dfs(leafLeftPos, leafRightPos, segmentLeftPos, segmentRightPos, segmentRootPos) {
+//         // 全部含まない
+//         if (segmentRightPos <= leafLeftPos || leafRightPos <= segmentLeftPos) {
+//             return Number.MIN_SAFE_INTEGER;
+//         }
+//         // 全部含む
+//         if (leafLeftPos <= segmentLeftPos && segmentRightPos <= leafRightPos) {
+//             return this.#_trees[segmentRootPos];
+//         }
+//         // TODO Math.floor いる？
+//         const segmentMiddlePos = Math.floor((segmentLeftPos + segmentRightPos) / 2);
+//         const leftValue = this.#dfs(leafLeftPos, leafRightPos, segmentLeftPos, segmentMiddlePos, segmentRootPos * 2);
+//         const rightValue = this.#dfs(leafLeftPos, leafRightPos, segmentMiddlePos, segmentRightPos, segmentRootPos * 2 + 1);
+//         return Math.max(leftValue, rightValue);
+//     }
+//     query(leafLeftPos, leafRightPos) {
+//         return this.#dfs(leafLeftPos, leafRightPos, 0, this.#_leafSize, 1);
+//     }
+// }

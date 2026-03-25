@@ -1,37 +1,40 @@
-class SegmentTree {
-    #_leafSize;
-    #_trees;
-    getSize() {
-        return this.#_leafSize;
-    }
-    constructor(n) {
+class SegmentTreeTessokuA58 {
+    #_trees: number[];
+    #_leafSize: number;
+
+    constructor(n: int) {
         this.#_leafSize = 1;
-        while (this.#_leafSize < n) { // TODO イコールはいらない？
+        while(this.#_leafSize < n) {
             this.#_leafSize *= 2;
         }
-        const treeSize = this.#_leafSize * 2 - 1; // TODO
-        this.#_trees = [...Array(treeSize + 1).keys()].map(x => x + 1);
+        this.#_trees = Array(this.#_leafSize * 2).fill(0)
     }
-    update(leafPos, leafValue) {
-        // 0-indexed
-        let treePos = leafPos + this.#_leafSize - 1;
-        this.#_trees[treePos] = leafValue;
-        while (treePos > 1) { // TODO 1-indexed
-            treePos = treePos / 2;
-            this.#_trees[treePos] = Math.max(this.#_trees[treePos * 2]), this.#_trees[treePos];
+
+    #update(leafPos: number, leafValue: number) {
+        let childPos = leafPos + this.#_leafSize;
+        this.#_trees[childPos] = leafValue;
+
+        while (childPos > 1) {
+            let parentPos = Math.floor(childPos / 2);
+
+            const childLeftPos = parentPos * 2;
+            const childRightPos = parentPos * 2 + 1;
+            const parentValue = Math.max(
+                this.#_trees[childLeftPos],
+                this.#_trees[childRightPos]
+            )
+            this.#_trees[parentPos] = parentValue
+
+            childPos = parentPos;
         }
     }
-    query(left, right, start, last, key) {
-        if (right <= start || last <= left) {
-            return Number.MIN_SAFE_INTEGER;
-        }
-        if (left <= start && last <= right) {
-            return this.#_trees[key];
-        }
-        const middle = (start + last) / 2;
-        const leftValue = this.query(left, right, start, middle, key * 2);
-        const rightValue = this.query(left, right, middle, last, key * 2 + 1);
-        return Math.max(leftValue, rightValue);
+
+    #query() {
+
+    }
+
+    getTrees(): number[] {
+        return this.#_trees
     }
 }
 const mainTessokuA58 = () => {
@@ -43,17 +46,73 @@ const mainTessokuA58 = () => {
     //	const as = stdins.slice(1, n + 1).map((stdin: string) => {
     //		return stdin.trim();
     //	});
-    for (let i = 0; i < q; i++) {
-        const queries = stdins[q + 1].trim().split(" ").map(Number);
-        if (queries[0] === 1) {
-            const pos = queries[1];
-            const x = queries[2];
-        }
-        else {
-            const l = queries[1];
-            const r = queries[2];
-        }
-    }
+
+    // const st = new SegmentTreeTessokuA58(5);
+    // for(let i = 0; i < 5; i++) {
+        // st.update(0, 1)
+        // st.update(1, 1)
+        // st.update(2, 1)
+        // st.update(3, 1)
+        // st.update(4, 1)
+    // }
+    console.log(st.getTrees())
+
+    // const segmentTree = new SegmentTreeTessokuA58(n);
+    // for (let i = 0; i < q; i++) {
+    //     const queries = stdins[i + 1].trim().split(" ").map(Number);
+    //     if (queries[0] === 1) {
+    //         const pos = queries[1] - 1;
+    //         const x = queries[2];
+    //         segmentTree.update(pos, x);
+    //     }
+    //     else {
+    //         const l = queries[1];
+    //         const r = queries[2];
+    //         console.log(segmentTree.query(l, r));
+    //     }
+    // }
 };
 mainTessokuA58();
-//# sourceMappingURL=main.js.map
+
+// class SegmentTreeTessokuA58 {
+//     #_leafSize;
+//     #_trees;
+//     constructor(n) {
+//         this.#_leafSize = 1;
+//         while (this.#_leafSize < n) {
+//             this.#_leafSize *= 2;
+//         }
+//         const treeSize = this.#_leafSize * 2;
+//         this.#_trees = [...Array(treeSize + 1)].fill(0);
+//     }
+//     update(leafPos, leafValue) {
+//         let childPos = this.#_leafSize + leafPos;
+//         this.#_trees[childPos] = leafValue;
+//         while (childPos > 1) {
+//             const parentPos = Math.floor(childPos / 2);
+//             const childLeftPos = parentPos * 2;
+//             const childRightPos = parentPos * 2 + 1;
+//             const parentValue = Math.max(this.#_trees[childLeftPos], this.#_trees[childRightPos]);
+//             this.#_trees[parentPos] = parentValue;
+//             childPos = parentPos;
+//         }
+//     }
+//     #dfs(leafLeftPos, leafRightPos, segmentLeftPos, segmentRightPos, segmentRootPos) {
+//         // 全部含まない
+//         if (segmentRightPos <= leafLeftPos || leafRightPos <= segmentLeftPos) {
+//             return Number.MIN_SAFE_INTEGER;
+//         }
+//         // 全部含む
+//         if (leafLeftPos <= segmentLeftPos && segmentRightPos <= leafRightPos) {
+//             return this.#_trees[segmentRootPos];
+//         }
+//         // TODO Math.floor いる？
+//         const segmentMiddlePos = Math.floor((segmentLeftPos + segmentRightPos) / 2);
+//         const leftValue = this.#dfs(leafLeftPos, leafRightPos, segmentLeftPos, segmentMiddlePos, segmentRootPos * 2);
+//         const rightValue = this.#dfs(leafLeftPos, leafRightPos, segmentMiddlePos, segmentRightPos, segmentRootPos * 2 + 1);
+//         return Math.max(leftValue, rightValue);
+//     }
+//     query(leafLeftPos, leafRightPos) {
+//         return this.#dfs(leafLeftPos, leafRightPos, 0, this.#_leafSize, 1);
+//     }
+// }

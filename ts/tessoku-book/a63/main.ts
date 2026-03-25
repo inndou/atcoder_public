@@ -41,31 +41,72 @@ const mainTessokuA63 = () => {
 		graphs[b - 1].push(a - 1);
 	}
 
-	const queue = new QueueTessokuA63();
+	const queue = new QueueTessokuA63()
 	queue.push(0);
+	const dists: number[] = Array(n).fill(-1);
+	dists[0] = 0
+	const prevs = Array(n).fill(-1);
 
-	const dists = Array(n).fill(-1);
-	dists[0] = 0;
-
-	while (!queue.isEmpty()) {
+	while(!queue.isEmpty()) {
 		const node = queue.pop();
-		if(typeof node === "undefined") {
-			throw Error('Node is undefined.')
-		}
+		if (typeof node === "undefined") return;
 		const dist = dists[node];
 
 		for(const neighborNode of graphs[node]) {
+			const neighborDist = dists[neighborNode]
+
 			// 探索済み
-			if(dists[neighborNode] !== -1) {
+			if(neighborDist !== -1) {
 				continue;
 			}
 
 			dists[neighborNode] = dist + 1;
-			queue.push(neighborNode);
+			queue.push(neighborNode)
+			prevs[neighborNode] = node;
 		}
 	}
+	// console.log(dists)
+	// console.log(prevs)
 
-	console.log(dists.join("\n"))
+	dists.forEach((dist, node) => {
+		console.log(dist)
+	})
+
+
+
+
+
+
+
+
+
+
+
+	// const queue = new QueueTessokuA63();
+	// queue.push(0);
+	//
+	// const dists = Array(n).fill(-1);
+	// dists[0] = 0;
+	//
+	// while (!queue.isEmpty()) {
+	// 	const node = queue.pop();
+	// 	if(typeof node === "undefined") {
+	// 		throw Error('Node is undefined.')
+	// 	}
+	// 	const dist = dists[node];
+	//
+	// 	for(const neighborNode of graphs[node]) {
+	// 		// 探索済み
+	// 		if(dists[neighborNode] !== -1) {
+	// 			continue;
+	// 		}
+	//
+	// 		dists[neighborNode] = dist + 1;
+	// 		queue.push(neighborNode);
+	// 	}
+	// }
+	//
+	// console.log(dists.join("\n"))
 }
 
 mainTessokuA63();

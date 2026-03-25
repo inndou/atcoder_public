@@ -372,13 +372,23 @@
       "id": "tessoku_book_ah",
       "label": "A34",
       "title": "Game 3",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ah"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ah",
+      "directory": {
+        "path": "a34",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_ai",
       "label": "A35",
       "title": "Game 4",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ai"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ai",
+      "directory": {
+        "path": "a35",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_aj",
@@ -494,19 +504,34 @@
       "id": "tessoku_book_at",
       "label": "A46",
       "title": "Heuristic 1",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_at"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_at",
+      "directory": {
+        "path": "a46",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_aw",
       "label": "A49",
       "title": "Heuristic 2",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_aw"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_aw",
+      "directory": {
+        "path": "a49",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "future_contest_2018_qual_a",
       "label": "A50",
       "title": "山型足し算",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/future_contest_2018_qual_a"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/future_contest_2018_qual_a",
+      "directory": {
+        "path": "a50",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_ay",
@@ -556,7 +581,12 @@
       "id": "tessoku_book_bc",
       "label": "A55",
       "title": "Set",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bc"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bc",
+      "directory": {
+        "path": "a55",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bd",
@@ -595,7 +625,12 @@
       "id": "tessoku_book_bg",
       "label": "A59",
       "title": "RSQ (Range Sum Queries)",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bg"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bg",
+      "directory": {
+        "path": "a59",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bh",
@@ -689,13 +724,23 @@
       "id": "tessoku_book_bp",
       "label": "A68",
       "title": "Maximum Flow",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bp"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bp",
+      "directory": {
+        "path": "a68",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bq",
       "label": "A69",
       "title": "Bipartite Matching",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bq"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bq",
+      "directory": {
+        "path": "a69",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_br",
@@ -729,7 +774,12 @@
       "id": "tessoku_book_bu",
       "label": "A73",
       "title": "Marathon Route",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bu"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bu",
+      "directory": {
+        "path": "a73",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bv",
@@ -747,79 +797,144 @@
       "id": "tessoku_book_bx",
       "label": "A76",
       "title": "River Crossing",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bx"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bx",
+      "directory": {
+        "path": "a76",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "typical90_a",
       "label": "A77",
       "title": "Yokan Party（★4）",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/typical90_a"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/typical90_a",
+      "directory": {
+        "path": "a77",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_bz",
       "label": "B01",
       "title": "A+B Problem",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bz"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bz",
+      "directory": {
+        "path": "b01",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_ca",
       "label": "B02",
       "title": "Divisor Check",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ca"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ca",
+      "directory": {
+        "path": "b02",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cb",
       "label": "B03",
       "title": "Supermarket 1",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cb"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cb",
+      "directory": {
+        "path": "b03",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cc",
       "label": "B04",
       "title": "Binary Representation 2",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cc"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cc",
+      "directory": {
+        "path": "b04",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_ce",
       "label": "B06",
       "title": "Lottery",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ce"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ce",
+      "directory": {
+        "path": "b06",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "math_and_algorithm_al",
       "label": "B07",
       "title": "Convenience Store 2",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/math_and_algorithm_al"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/math_and_algorithm_al",
+      "directory": {
+        "path": "b07",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cg",
       "label": "B08",
       "title": "Counting Points",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cg"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cg",
+      "directory": {
+        "path": "b08",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_ch",
       "label": "B09",
       "title": "Papers",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ch"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ch",
+      "directory": {
+        "path": "b09",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cj",
       "label": "B11",
       "title": "Binary Search 2",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cj"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cj",
+      "directory": {
+        "path": "b11",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_ck",
       "label": "B12",
       "title": "Equation",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ck"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ck",
+      "directory": {
+        "path": "b12",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cl",
       "label": "B13",
       "title": "Supermarket 2",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cl"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_cl",
+      "directory": {
+        "path": "b13",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cm",
@@ -831,7 +946,12 @@
       "id": "dp_a",
       "label": "B16",
       "title": "Frog 1",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/dp_a"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/dp_a",
+      "directory": {
+        "path": "b16",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cp",
@@ -957,7 +1077,12 @@
       "id": "tessoku_book_dm",
       "label": "B40",
       "title": "Divide by 100",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dm"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_dm",
+      "directory": {
+        "path": "b40",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_dn",
@@ -1029,7 +1154,11 @@
       "id": "tessoku_book_ee",
       "label": "B58",
       "title": "Jumping",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ee"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_ee",
+      "directory": {
+        "path": "b58",
+        "submit": "main.php"
+      }
     },
     {
       "id": "tessoku_book_ef",

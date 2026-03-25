@@ -152,7 +152,12 @@
       "id": "math_and_algorithm_n",
       "label": "014",
       "title": "Factorization",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_n"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_n",
+      "directory": {
+        "path": "014",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_o",
@@ -169,43 +174,78 @@
       "id": "math_and_algorithm_p",
       "label": "016",
       "title": "Greatest Common Divisor of N Integers",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_p"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_p",
+      "directory": {
+        "path": "016",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_q",
       "label": "017",
       "title": "Least Common Multiple of N Integers",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_q"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_q",
+      "directory": {
+        "path": "017",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_r",
       "label": "018",
       "title": "Convenience Store 1",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_r"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_r",
+      "directory": {
+        "path": "018",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_s",
       "label": "019",
       "title": "Choose Cards 1",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_s"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_s",
+      "directory": {
+        "path": "019",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_t",
       "label": "020",
       "title": "Choose Cards 2",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_t"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_t",
+      "directory": {
+        "path": "020",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_u",
       "label": "021",
       "title": "Combination Easy",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_u"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_u",
+      "directory": {
+        "path": "021",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_v",
       "label": "022",
       "title": "Choose Cards 3",
-      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_v"
+      "url": "https://atcoder.jp/contests/math-and-algorithm/tasks/math_and_algorithm_v",
+      "directory": {
+        "path": "022",
+        "testdir": "test",
+        "submit": "main.cpp"
+      }
     },
     {
       "id": "math_and_algorithm_w",
