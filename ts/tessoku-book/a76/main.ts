@@ -1,5 +1,6 @@
 
 class SegmentTreeTessokuA76 {
+	#_mod = 1_000_000_007
 	#_leafSize: number;
 	#_trees: number[];
 
@@ -29,7 +30,7 @@ class SegmentTreeTessokuA76 {
 			const leftChildValue = this.#_trees[leftChildPos];
 			const rightChildValue = this.#_trees[leftRightPos];
 
-			this.#_trees[parentPos] = leftChildValue + rightChildValue;
+			this.#_trees[parentPos] = (leftChildValue + rightChildValue) % this.#_mod;
 
 			childPos = parentPos;
 		}
@@ -55,7 +56,7 @@ class SegmentTreeTessokuA76 {
 		const segmentMiddlePos = Math.floor((segmentLeftPos + segmentRightPos) / 2);
 		const leafLeftValue = this.query(leafLeftPos, leafRightPos, segmentRootPos * 2, segmentLeftPos, segmentMiddlePos);
 		const leafRightValue = this.query(leafLeftPos, leafRightPos, segmentRootPos * 2 + 1, segmentMiddlePos, segmentRightPos);
-		return leafLeftValue + leafRightValue;
+		return (leafLeftValue + leafRightValue) % this.#_mod;
 	}
 
 	get trees(): number[] {
@@ -117,11 +118,10 @@ const mainTessokuA76 = () => {
 		const leftValue = x - r;
 		const rightValue = x - l;
 
-		const leftPos = bisectRightTessokuA76(xs, leftValue) - 1;
-		const rightPos = bisectLeftTessokuA76(xs, rightValue);
-		// console.log(leftValue, leftPos, rightValue, rightPos)
+		const leftPos = bisectLeftTessokuA76(xs, leftValue);
+		const rightPos = bisectRightTessokuA76(xs, rightValue);
 
-		const sum = st.query(leftPos + 1, rightPos, 1, 0, st.leafSize)
+		const sum = st.query(leftPos, rightPos, 1, 0, st.leafSize)
 		st.update(i, sum % mod);
 	}
 	console.log(st.query(n + 1, n + 2, 1, 0, st.leafSize))

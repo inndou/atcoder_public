@@ -946,7 +946,12 @@
       "id": "dp_a",
       "label": "B16",
       "title": "Frog 1",
-      "url": "https://atcoder.jp/contests/tessoku-book/tasks/dp_a"
+      "url": "https://atcoder.jp/contests/tessoku-book/tasks/dp_a",
+      "directory": {
+        "path": "b16",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
     },
     {
       "id": "tessoku_book_cp",
