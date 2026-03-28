@@ -19,8 +19,8 @@ def main() -> None:
 
     ans = 0
     for i in range(0, n - k + 1):
-        a_max = st_max.query(i, i + k, 1, 0, st_max.get_leaf_size())
-        a_min = st_min.query(i, i + k, 1, 0, st_min.get_leaf_size())
+        a_max = st_max.query(i, i + k)
+        a_min = st_min.query(i, i + k)
         ans = max(ans, a_max - a_min)
 
     print(ans)
@@ -48,7 +48,7 @@ class SegmentTreeMax:
 
             child_pos = parent_pos
 
-    def query(self, leaf_left_pos: int, leaf_right_pos: int, segment_root_pos: int, segment_left_pos: int, segment_right_pos: int)-> int:
+    def query(self, leaf_left_pos: int, leaf_right_pos: int)-> int:
         # 範囲外
         if leaf_left_pos >= leaf_right_pos:
             return -sys.maxsize
@@ -98,7 +98,7 @@ class SegmentTreeMin:
 
             child_pos = parent_pos
 
-    def query(self, leaf_left_pos: int, leaf_right_pos: int, segment_root_pos: int, segment_left_pos: int, segment_right_pos: int)-> int:
+    def query(self, leaf_left_pos: int, leaf_right_pos: int)-> int:
         # 範囲外
         if leaf_left_pos >= leaf_right_pos:
             return sys.maxsize
