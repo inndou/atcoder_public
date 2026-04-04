@@ -11,10 +11,10 @@
 $dists = [];
 for($i = 0; $i < $n; $i++) {
     $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
-    if($i === $n - 1) $as = [];
-    $dists[] = [...array_fill(0, $i + 1, 0), ...$as];
-    for($j = $i; $j < $n; $j++) {
-
+//    if($i === $n - 1) $as = [];
+//    $dists[] = [...array_fill(0, $i + 1, 0), ...$as];
+    for($j = $i + 1; $j < $n; $j++) {
+        $dists[$i][$j] = $as[$j - $i - 1];
     }
 }
 
@@ -22,8 +22,7 @@ for($i = 0; $i < $n; $i++) {
 $queue = new SplPriorityQueue();
 $queue->setExtractFlags(SplPriorityQueue::EXTR_BOTH);
 for($i = 0; $i < $n; $i++) {
-    for($j = $i; $j < $n; $j++) {
-        if($i === $j) continue;
+    for($j = $i + 1; $j < $n; $j++) {
         $queue->insert([$i, $j], -$dists[$i][$j]);
     }
 }
@@ -58,7 +57,12 @@ function dfs($node) {
             continue;
         }
 
-        if(max($dists[$start_node][$neighbor_node], $dists[$neighbor_node][$start_node]) !== $dist + $neighbor_dist) {
+        if(isset($dists[$start_node][$neighbor_node])) {
+            $tmp = $dists[$start_node][$neighbor_node];
+        } else {
+            $tmp = $dists[$neighbor_node][$start_node];
+        }
+        if($tmp !== $dist + $neighbor_dist) {
             echo 'No' . PHP_EOL;
             exit;
         }
