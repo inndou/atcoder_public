@@ -1,0 +1,59 @@
+{
+  "contest": {
+    "id": "awc0044",
+    "title": "AtCoder Weekday Contest 0044 Beta",
+    "url": "https://atcoder.jp/contests/awc0044"
+  },
+  "tasks": [
+    {
+      "id": "awc0044_a",
+      "label": "A",
+      "title": "Refilling Water",
+      "url": "https://atcoder.jp/contests/awc0044/tasks/awc0044_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    },
+    {
+      "id": "awc0044_b",
+      "label": "B",
+      "title": "Library Book Survey on the Bookshelf",
+      "url": "https://atcoder.jp/contests/awc0044/tasks/awc0044_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    },
+    {
+      "id": "awc0044_c",
+      "label": "C",
+      "title": "Range Addition",
+      "url": "https://atcoder.jp/contests/awc0044/tasks/awc0044_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    },
+    {
+      "id": "awc0044_d",
+      "label": "D",
+      "title": "Optimizing Delivery Routes",
+      "url": "https://atcoder.jp/contests/awc0044/tasks/awc0044_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    },
+    {
+      "id": "awc0044_e",
+      "label": "E",
+      "title": "Restoration of Compressed Number Sequence",
+      "url": "https://atcoder.jp/contests/awc0044/tasks/awc0044_e"
+    }
+  ]
+}

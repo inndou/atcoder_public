@@ -19,14 +19,18 @@ def main() -> None:
     for i in range(n + 1):
         cums[i] = cums[i] % k
     # print(cums)
-    dists = [0] * k
+    dists: dict[int, int] = {}
     for i in range(n + 1):
-        dists[cums[i]] += 1
+        if cums[i] in dists:
+            dists[cums[i]] += 1
+        else:
+            dists[cums[i]] = 1
+
 
     # print(dists)
     ans = 0
-    for i in range(k):
-        value = dists[i]
+    for i, dist in dists.items():
+        value = dist
         if value - 1 >= 0:
             # print(math.factorial(value - 1))
             # ans += math.factorial(value - 1)
