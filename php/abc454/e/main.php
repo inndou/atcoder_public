@@ -9,9 +9,9 @@
 //}
 
 
-// 上左下右の順で優先
-$ys = [-1, 0, 1, 0];
-$xs = [0, -1, 0, 1];
+// 左上下右の順で優先
+$ys = [0, -1, 1, 0];
+$xs = [-1, 0, 0, 1];
 
 for($i = 0; $i < $t; $i++) {
     [$n, $a, $b] = fscanf(STDIN, "%d %d %d");
@@ -78,8 +78,8 @@ function dfs($y, $x, $route) {
 
         $visiteds[$neighbor_y][$neighbor_x] = true;
         $route .= match($dir) {
-            0 => 'U',
-            1 => 'L',
+            0 => 'L',
+            1 => 'U',
             2 => 'D',
             3 => 'R',
         };
