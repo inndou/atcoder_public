@@ -29,7 +29,7 @@ for($i = 0; $i < $q; $i++) {
         $queue_big->insert($a, -$a);
         $queue_big->insert($b, -$b);
         $middle = $queue_big->extract();
-    } else if($a < $middle && $middle < $b) {
+    } else if($a <= $middle && $middle <= $b) {
         $queue_small->insert($a, $a);
         $queue_big->insert($b, -$b);
     }

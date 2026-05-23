@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0074",
+    "title": "AtCoder Weekday Contest 0074 Beta",
+    "url": "https://atcoder.jp/contests/awc0074"
+  },
+  "tasks": [
+    {
+      "id": "awc0074_a",
+      "label": "A",
+      "title": "Ribbon Cut",
+      "url": "https://atcoder.jp/contests/awc0074/tasks/awc0074_a"
+    },
+    {
+      "id": "awc0074_b",
+      "label": "B",
+      "title": "Maximum Sum of a Contiguous Subarray",
+      "url": "https://atcoder.jp/contests/awc0074/tasks/awc0074_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0074_c",
+      "label": "C",
+      "title": "Light Switch Operation",
+      "url": "https://atcoder.jp/contests/awc0074/tasks/awc0074_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0074_d",
+      "label": "D",
+      "title": "Safe School Route",
+      "url": "https://atcoder.jp/contests/awc0074/tasks/awc0074_d"
+    },
+    {
+      "id": "awc0074_e",
+      "label": "E",
+      "title": "Jamming and Communication Network",
+      "url": "https://atcoder.jp/contests/awc0074/tasks/awc0074_e"
+    }
+  ]
+}
