@@ -9,7 +9,7 @@
 //}
 
 $st_min = new SegmentTreeMin($n);
-$st_sum = new SegmentTreeSum($n);
+$st_sum = new SegmentTreeSum($n + $q);
 $dists = array_fill(0, $n, 0);
 $counts = array_fill(0, $n, 0);
 $counts[0] = -$n;
@@ -30,10 +30,10 @@ for($i = 0; $i < $q; $i++) {
         $st_sum->update($count, $value_count + 1);
     } else {
         $y = $queries[1];
-        $min = $st_min->query(0, $n);
+        $min = $st_min->query(0,    $n);
 //        print_r($st_min->getTrees());
 //        echo $min . PHP_EOL;
-        echo ($st_sum->query($min + $y - 1, $n)) . PHP_EOL;
+        echo ($st_sum->query($min + $y - 1, $n + $q)) . PHP_EOL;
 //        print_r($st_sum->getTrees());
     }
 }
