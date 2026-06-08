@@ -1,0 +1,54 @@
+{
+  "contest": {
+    "id": "awc0086",
+    "title": "AtCoder Weekday Contest 0086 Beta",
+    "url": "https://atcoder.jp/contests/awc0086"
+  },
+  "tasks": [
+    {
+      "id": "awc0086_a",
+      "label": "A",
+      "title": "Watching the Fireworks Festival",
+      "url": "https://atcoder.jp/contests/awc0086/tasks/awc0086_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0086_b",
+      "label": "B",
+      "title": "Training Without Consecutive Repetitions",
+      "url": "https://atcoder.jp/contests/awc0086/tasks/awc0086_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0086_c",
+      "label": "C",
+      "title": "Switching the Lights",
+      "url": "https://atcoder.jp/contests/awc0086/tasks/awc0086_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0086_d",
+      "label": "D",
+      "title": "Shortest Delivery Route",
+      "url": "https://atcoder.jp/contests/awc0086/tasks/awc0086_d"
+    },
+    {
+      "id": "awc0086_e",
+      "label": "E",
+      "title": "Dance Synchronization",
+      "url": "https://atcoder.jp/contests/awc0086/tasks/awc0086_e"
+    }
+  ]
+}

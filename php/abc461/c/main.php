@@ -54,4 +54,21 @@ while($queue->isEmpty() === false) {
     }
 }
 
+while ($queue_sub->isEmpty() === false) {
+    [$c_sub, $v_sub] = $queue_sub->dequeue();
+    if($total_cnt < $k) {
+        $ans += $v_sub;
+        $total_cnt++;
+    } else {
+        echo $ans . PHP_EOL;
+        exit;
+    }
+}
+
 echo $ans . PHP_EOL;
+
+
+
+
+// TODO 20260606 TODO 末尾の色の処理が抜けている
+

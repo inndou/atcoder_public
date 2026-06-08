@@ -22,7 +22,7 @@ for ($i = 1; $i <= $h; $i++) {
 
 $ans = 0;
 for ($start = 1; $start <= $h; $start++) {
-    for ($length = 0; $length <= $h - $start; $length++) {
+    for ($length = 0; $length <=  $h - $start; $length++) {
         $j = 1;
         for($i = 1; $i <= $w; $i++) {
             while($j <= $w && $cums[$start + $length][$j] - $cums[$start + $length][$i - 1] - $cums[$start - 1][$j] + $cums[$start - 1][$i - 1] <= $k) {
@@ -32,9 +32,6 @@ for ($start = 1; $start <= $h; $start++) {
                 $j++;
             }
 
-            if ($j <= $w && $cums[$start + $length][$j] - $cums[$start + $length][$i - 1] - $cums[$start - 1][$j] + $cums[$start - 1][$i - 1] === $k) {
-                $ans++;
-            }
 
             if ($j <= $i) {
                 // 開始と完了が同じ場合は完了を進める
@@ -47,3 +44,6 @@ for ($start = 1; $start <= $h; $start++) {
 echo $ans . PHP_EOL;
 
 // 2次元尺取り
+
+// TODO 20260606 同じ右端で左端を進める場合がある(単純な尺取りの場合は、右端を進めるときに左端のバリーエーションを取り逃す)
+
