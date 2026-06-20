@@ -24,7 +24,6 @@ $sub_queue = new SplPriorityQueue();
 $ans = 0;
 $sum = 0;
 for($time = 0; $time <= $time_max; $time++) {
-//foreach ($times as $time) {
     // main出る
     while($main_queue->isEmpty() === false && $main_queue->top()[0] === $time) {
         // sub入る
