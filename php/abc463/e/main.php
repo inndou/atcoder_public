@@ -62,6 +62,7 @@ while ($queue->isEmpty() === false) {
         $dists[$neighbor_node] = $dists[$node] + $neighbor_dist;
         $queue->insert($neighbor_node, -$dists[$neighbor_node]);
     }
+    unset($xs[$node]);
 }
 
 //print_r(array_slice($dists, 1));
