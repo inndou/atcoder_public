@@ -34,7 +34,13 @@ for($roop = 0; $roop < $t; $roop++) {
             $queue->enqueue($y_target);
             $dists[$y_target] = $dist + 1;
         }
-        for($i = 0; $i < $k; $i++) {
+
+        if($x * $k >= $y && $x * $k <= $y + $k - 1) {
+            echo $dist + 1 . PHP_EOL;
+            break;
+        }
+
+        for($i = 0; $i < $k; $i = $i++) {
             $y_target = $x * $k + $i;
             if($y_target === $y) {
                 echo $dist + 1 . PHP_EOL;
