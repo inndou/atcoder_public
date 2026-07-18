@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0118",
+    "title": "AtCoder Weekday Contest 0118 Beta",
+    "url": "https://atcoder.jp/contests/awc0118"
+  },
+  "tasks": [
+    {
+      "id": "awc0118_a",
+      "label": "A",
+      "title": "Password Recovery",
+      "url": "https://atcoder.jp/contests/awc0118/tasks/awc0118_a"
+    },
+    {
+      "id": "awc0118_b",
+      "label": "B",
+      "title": "Pairing Socks",
+      "url": "https://atcoder.jp/contests/awc0118/tasks/awc0118_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0118_c",
+      "label": "C",
+      "title": "Cut the Ribbon and Collect the Passwords",
+      "url": "https://atcoder.jp/contests/awc0118/tasks/awc0118_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0118_d",
+      "label": "D",
+      "title": "Hospital Reception Window",
+      "url": "https://atcoder.jp/contests/awc0118/tasks/awc0118_d"
+    },
+    {
+      "id": "awc0118_e",
+      "label": "E",
+      "title": "Card Elimination Game",
+      "url": "https://atcoder.jp/contests/awc0118/tasks/awc0118_e"
+    }
+  ]
+}
