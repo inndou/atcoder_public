@@ -22,9 +22,10 @@ def main() -> None:
     while i < n - at_len + 1:
         if s[i:i + at_len] == 'ATCODER':
             if i == 0 or i == n - at_len:
-                cnt += 0
+                pass
             else:
-                cnt += 1
+                pass
+            cnt += 1
             i += at_len - 1
         else:
             if cnt != 0:
@@ -38,7 +39,7 @@ def main() -> None:
     if cnt != 0:
         heapq.heappush(que, (-cnt, cnt))
 
-    # TODO 端のあつかい
+    # TODO 端のあつかい 端は + 1 -1の個所の省略
     ans = 0
     while len(que) > 0:
         priority, value = heapq.heappop(que)
