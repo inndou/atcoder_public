@@ -29,8 +29,11 @@ def main() -> None:
             if len(que) > 0:
                 priority, (e_cur, c_cur) = heapq.heappop(que)
                 c_sum = c_cur
-                c_sum -= 1
-                ans += 1
+                if e_cur >= d:
+                    c_sum -= 1
+                    ans += 1
+                else:
+                    break
             else:
                 break
         else:
@@ -41,8 +44,11 @@ def main() -> None:
                 if len(que) > 0:
                     priority, (e_cur, c_cur) = heapq.heappop(que)
                     c_sum = c_cur
-                    c_sum -= 1
-                    ans += 1
+                    if e_cur >= d:
+                        c_sum -= 1
+                        ans += 1
+                    else:
+                        break
                 else:
                     break
 
