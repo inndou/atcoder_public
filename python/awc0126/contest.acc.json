@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0126",
+    "title": "AtCoder Weekday Contest 0126 Beta",
+    "url": "https://atcoder.jp/contests/awc0126"
+  },
+  "tasks": [
+    {
+      "id": "awc0126_a",
+      "label": "A",
+      "title": "Wi-Fi Coverage Range",
+      "url": "https://atcoder.jp/contests/awc0126/tasks/awc0126_a"
+    },
+    {
+      "id": "awc0126_b",
+      "label": "B",
+      "title": "Winning of Consecutive Number Tickets",
+      "url": "https://atcoder.jp/contests/awc0126/tasks/awc0126_b"
+    },
+    {
+      "id": "awc0126_c",
+      "label": "C",
+      "title": "Detour for Road Closure",
+      "url": "https://atcoder.jp/contests/awc0126/tasks/awc0126_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0126_d",
+      "label": "D",
+      "title": "Bead Sequence",
+      "url": "https://atcoder.jp/contests/awc0126/tasks/awc0126_d"
+    },
+    {
+      "id": "awc0126_e",
+      "label": "E",
+      "title": "Disruption of Communication Network",
+      "url": "https://atcoder.jp/contests/awc0126/tasks/awc0126_e"
+    }
+  ]
+}

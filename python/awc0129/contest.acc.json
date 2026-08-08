@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0129",
+    "title": "AtCoder Weekday Contest 0129 Beta",
+    "url": "https://atcoder.jp/contests/awc0129"
+  },
+  "tasks": [
+    {
+      "id": "awc0129_a",
+      "label": "A",
+      "title": "Addressing Wedding Invitations",
+      "url": "https://atcoder.jp/contests/awc0129/tasks/awc0129_a"
+    },
+    {
+      "id": "awc0129_b",
+      "label": "B",
+      "title": "Available Time Slots for Meeting Rooms",
+      "url": "https://atcoder.jp/contests/awc0129/tasks/awc0129_b"
+    },
+    {
+      "id": "awc0129_c",
+      "label": "C",
+      "title": "Darts with Bonus Area",
+      "url": "https://atcoder.jp/contests/awc0129/tasks/awc0129_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0129_d",
+      "label": "D",
+      "title": "Maze and Trap Squares",
+      "url": "https://atcoder.jp/contests/awc0129/tasks/awc0129_d"
+    },
+    {
+      "id": "awc0129_e",
+      "label": "E",
+      "title": "Pile of Cards",
+      "url": "https://atcoder.jp/contests/awc0129/tasks/awc0129_e"
+    }
+  ]
+}

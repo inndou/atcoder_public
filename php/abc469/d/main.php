@@ -14,10 +14,19 @@ $candidate_singles = [];
 $has_single_a_candidate = false;
 $has_single_b_candidate = false;
 $abs = [];
+$has_all_a = true;
+$has_all_b = true;
 for($i = 0; $i < $m; $i++) {
     [$a, $b] = fscanf(STDIN, "%d %d");
     if($i === 0) {
         $candidate_bases = [$a, $b];
+    } else {
+        if($candidate_bases[0] !== $a && $candidate_bases[0] !== $b) {
+            $has_all_a = false;
+        }
+        if($candidate_bases[1] !== $a && $candidate_bases[1] !== $b) {
+            $has_all_b = false;
+        }
     }
     if(
         in_array($a, $candidate_bases, true) === false
@@ -59,6 +68,16 @@ for($i = 0; $i < $m; $i++) {
     $abs[] = [$a, $b];
 }
 
+if($has_all_a === true || $has_all_b === true) {
+    $anss = [];
+    foreach ($abs as [$a, $b]) {
+        $anss[] = $a;
+        $anss[] = $b;
+    }
+    echo count(array_values(array_unique($anss))) - 1 . PHP_EOL;
+    exit;
+}
+
 if(isset($candidates) === false) {
     $candidates = $candidate_bases;
 }
@@ -84,7 +103,6 @@ foreach ($combinations as [$x, $y]) {
     $ans++;
 }
 echo $ans . PHP_EOL;
-
 
 
 function generateAllCombinations(array &$combinations, $array, int $k, int $start = 0, array $prefix_values = [], $depth = 0) {
