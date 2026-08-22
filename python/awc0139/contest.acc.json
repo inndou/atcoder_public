@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0139",
+    "title": "AtCoder Weekday Contest 0139 Beta",
+    "url": "https://atcoder.jp/contests/awc0139"
+  },
+  "tasks": [
+    {
+      "id": "awc0139_a",
+      "label": "A",
+      "title": "Tallying the Popularity Vote",
+      "url": "https://atcoder.jp/contests/awc0139/tasks/awc0139_a"
+    },
+    {
+      "id": "awc0139_b",
+      "label": "B",
+      "title": "Square Tablecloth",
+      "url": "https://atcoder.jp/contests/awc0139/tasks/awc0139_b"
+    },
+    {
+      "id": "awc0139_c",
+      "label": "C",
+      "title": "Conversion of Encrypted Messages",
+      "url": "https://atcoder.jp/contests/awc0139/tasks/awc0139_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0139_d",
+      "label": "D",
+      "title": "Project Deadline",
+      "url": "https://atcoder.jp/contests/awc0139/tasks/awc0139_d"
+    },
+    {
+      "id": "awc0139_e",
+      "label": "E",
+      "title": "Installation of Advertising Billboards",
+      "url": "https://atcoder.jp/contests/awc0139/tasks/awc0139_e"
+    }
+  ]
+}
