@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0154",
+    "title": "AtCoder Weekday Contest 0154 Beta",
+    "url": "https://atcoder.jp/contests/awc0154"
+  },
+  "tasks": [
+    {
+      "id": "awc0154_a",
+      "label": "A",
+      "title": "Speaker Volume",
+      "url": "https://atcoder.jp/contests/awc0154/tasks/awc0154_a"
+    },
+    {
+      "id": "awc0154_b",
+      "label": "B",
+      "title": "Placement of Emergency Helicopters",
+      "url": "https://atcoder.jp/contests/awc0154/tasks/awc0154_b"
+    },
+    {
+      "id": "awc0154_c",
+      "label": "C",
+      "title": "Watering the Flower Bed",
+      "url": "https://atcoder.jp/contests/awc0154/tasks/awc0154_c"
+    },
+    {
+      "id": "awc0154_d",
+      "label": "D",
+      "title": "Importance of Relay Cities",
+      "url": "https://atcoder.jp/contests/awc0154/tasks/awc0154_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0154_e",
+      "label": "E",
+      "title": "Laser Pointer Experiment",
+      "url": "https://atcoder.jp/contests/awc0154/tasks/awc0154_e"
+    }
+  ]
+}

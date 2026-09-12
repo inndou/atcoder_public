@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0153",
+    "title": "AtCoder Weekday Contest 0153 Beta",
+    "url": "https://atcoder.jp/contests/awc0153"
+  },
+  "tasks": [
+    {
+      "id": "awc0153_a",
+      "label": "A",
+      "title": "Sensor Data Restoration",
+      "url": "https://atcoder.jp/contests/awc0153/tasks/awc0153_a"
+    },
+    {
+      "id": "awc0153_b",
+      "label": "B",
+      "title": "Nearest Shelter",
+      "url": "https://atcoder.jp/contests/awc0153/tasks/awc0153_b"
+    },
+    {
+      "id": "awc0153_c",
+      "label": "C",
+      "title": "Watering Record",
+      "url": "https://atcoder.jp/contests/awc0153/tasks/awc0153_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0153_d",
+      "label": "D",
+      "title": "Emergency Transport Network",
+      "url": "https://atcoder.jp/contests/awc0153/tasks/awc0153_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0153_e",
+      "label": "E",
+      "title": "Infection Simulation",
+      "url": "https://atcoder.jp/contests/awc0153/tasks/awc0153_e"
+    }
+  ]
+}

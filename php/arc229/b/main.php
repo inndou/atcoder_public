@@ -29,6 +29,7 @@ for($i = 0; $i < $t; $i++) {
 
         for ($j = 0; $j < $a_len; $j++) {
             $as[$j] -= $minuses[$j];
+            $as[$j] = max($as[$j], 0);
         }
     }
 
