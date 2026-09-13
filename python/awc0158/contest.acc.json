@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0158",
+    "title": "AtCoder Weekday Contest 0158 Beta",
+    "url": "https://atcoder.jp/contests/awc0158"
+  },
+  "tasks": [
+    {
+      "id": "awc0158_a",
+      "label": "A",
+      "title": "Refilling Water",
+      "url": "https://atcoder.jp/contests/awc0158/tasks/awc0158_a"
+    },
+    {
+      "id": "awc0158_b",
+      "label": "B",
+      "title": "Maximum Danger Interval",
+      "url": "https://atcoder.jp/contests/awc0158/tasks/awc0158_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0158_c",
+      "label": "C",
+      "title": "A Boat Going Down the River",
+      "url": "https://atcoder.jp/contests/awc0158/tasks/awc0158_c"
+    },
+    {
+      "id": "awc0158_d",
+      "label": "D",
+      "title": "A Walk Through the Flower Garden",
+      "url": "https://atcoder.jp/contests/awc0158/tasks/awc0158_d"
+    },
+    {
+      "id": "awc0158_e",
+      "label": "E",
+      "title": "Chain of Felling",
+      "url": "https://atcoder.jp/contests/awc0158/tasks/awc0158_e"
+    }
+  ]
+}

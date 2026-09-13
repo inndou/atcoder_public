@@ -12,7 +12,12 @@ $s_len = strlen($s);
 
 $n = 10 ** $s_len;
 $primes = generatePrimes($n);
-$hoge = 7;
+foreach ($primes as $prime) {
+    if(sameForm($s, $prime) === true) {
+        echo $prime . PHP_EOL;
+        exit;
+    }
+}
 
 function generatePrimes(int $n): array {
     $is_primes= array_fill(2, $n - 1, true); // 2から$nまで
@@ -32,18 +37,30 @@ function sameForm(string $s, int $value):bool {
         return false;
     }
     $dists = [];
+    $value_dists = [];
     for($i = 0; $i < strlen($s); $i++) {
         $s_char = $s[$i];
         $value_char = strval($value)[$i];
 
         if(isset($dists[$s_char]) === true) {
             if($dists[$s_char] === $value_char) {
+                if(isset($value_dists[$value_char]) === true) {
+                    if($value_dists[$value_char] === $s_char) {
+
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return false;
+                }
+
 
             } else {
                 return false;
             }
         } else {
             $dists[$s_char] = $value_char;
+            $value_dists[$value_char] = $s_char;
         }
     }
 
