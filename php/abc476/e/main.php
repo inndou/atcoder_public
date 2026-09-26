@@ -21,10 +21,32 @@ for($i = 0; $i < $n; $i++) {
 
 for($i = 0; $i < $m; $i++) {
     [$l, $r] = fscanf(STDIN, "%d %d");
-    $min_value = $st_min->query($l, $r);
-    $max_value = $st_max->query($l, $r);
-    echo $min_value, ' ', $max_value . PHP_EOL;
+    $min_value = $st_min->query($l - 1, $r);
+    $max_value = $st_max->query($l - 1, $r);
+//    echo $min_value, ' ', $max_value . PHP_EOL;
+
+    $pos_min = $poss[$min_value];
+    $pos_max = $poss[$max_value];
+//    echo $pos_min, ' ', $pos_max . PHP_EOL;
+
+    $st_min->update($pos_min, $max_value);
+    $st_max->update($pos_min, $max_value);
+    $st_min->update($pos_max, $min_value);
+    $st_max->update($pos_max, $min_value);
+
+    $poss[$min_value] = $pos_max;
+    $poss[$max_value] = $pos_min;
+//    echo PHP_EOL;
+//    for($j = 0; $j < $n; $j++) {
+//        echo $st_min->query($j, $j + 1) . PHP_EOL;
+//    }
 }
+
+$anss = [];
+for($j = 0; $j < $n; $j++) {
+    $anss[] = $st_min->query($j, $j + 1);
+}
+echo implode(' ', $anss) . PHP_EOL;
 
 
 

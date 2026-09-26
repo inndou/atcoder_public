@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0165",
+    "title": "AtCoder Weekday Contest 0165 Beta",
+    "url": "https://atcoder.jp/contests/awc0165"
+  },
+  "tasks": [
+    {
+      "id": "awc0165_a",
+      "label": "A",
+      "title": "Waterflow on Stairs",
+      "url": "https://atcoder.jp/contests/awc0165/tasks/awc0165_a"
+    },
+    {
+      "id": "awc0165_b",
+      "label": "B",
+      "title": "Longest Uphill",
+      "url": "https://atcoder.jp/contests/awc0165/tasks/awc0165_b"
+    },
+    {
+      "id": "awc0165_c",
+      "label": "C",
+      "title": "Company Positions and Salaries",
+      "url": "https://atcoder.jp/contests/awc0165/tasks/awc0165_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0165_d",
+      "label": "D",
+      "title": "Packing Balls into Boxes",
+      "url": "https://atcoder.jp/contests/awc0165/tasks/awc0165_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0165_e",
+      "label": "E",
+      "title": "Overtaking on a Straight Course",
+      "url": "https://atcoder.jp/contests/awc0165/tasks/awc0165_e"
+    }
+  ]
+}
