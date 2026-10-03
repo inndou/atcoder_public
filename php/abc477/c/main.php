@@ -30,8 +30,8 @@ for($i = 1; $i < strlen($s) + 1; $i++) {
 
 for($i = 0; $i < $q; $i++) {
     [$l, $r] = fscanf(STDIN, "%d %d");
-    $left = $cums[$l];
-    $right = $cums[$r - strlen($t) + 2];
+    $left = $cums[$l - 1];
+    $right = $cums[$r - strlen($t) + 1];
     if($right - $left > 0) {
         echo 'Yes' . PHP_EOL;
     } else {
