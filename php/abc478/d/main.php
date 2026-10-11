@@ -24,9 +24,9 @@ for($i = 0; $i < $n; $i++) {
     foreach ($imos[$i] as $x => $cnt) {
         if($cnt > 0) {
             $elements[$x] ??= 0;
-            $elements[$x]++;
+            $elements[$x] += $cnt;
         } if($cnt < 0) {
-            $elements[$x]--;
+            $elements[$x] += $cnt;
             if($elements[$x] === 0) {
                 unset($elements[$x]);
             }
