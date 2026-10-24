@@ -27,6 +27,7 @@ for($i = 0; $i < $q; $i++) {
 
     $l_sum = $a_cums[$l_array] - $a_cums[$l_key];
     $r_sum = $a_cums[$r_key];
+    $middle = $a_cums[$r_array] - $a_cums[$l_array - 1];
     $ans = $l_sum + $r_sum;
 
     echo $l_sum + $r_sum . PHP_EOL;
