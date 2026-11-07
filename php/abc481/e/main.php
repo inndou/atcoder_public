@@ -27,7 +27,7 @@ for($i = 0; $i < $t; $i++) {
     }
 
     ksort($imos);
-    // TODO fix 分数どうする
+    // TODO fix 分数どうする ok
     // TODO fix 0どうする ok
 
     $counts = array_count_values($imos);

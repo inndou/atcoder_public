@@ -54,7 +54,7 @@ for($i = 0; $i < $t; $i++) {
 }
 
 function dfs($y, $x, $route) {
-    global $ys, $xs, $n, $a, $b, $visiteds, $route;
+    global $ys, $xs, $n, $a_cur, $b, $visiteds, $route;
 
     if($y === $n - 1 && $x === $n - 1) {
         throw new Exception();
@@ -68,7 +68,7 @@ function dfs($y, $x, $route) {
             continue;
         }
         // 障害物
-        if($neighbor_y === $a && $neighbor_x === $b) {
+        if($neighbor_y === $a_cur && $neighbor_x === $b) {
             continue;
         }
         // 探索済み
