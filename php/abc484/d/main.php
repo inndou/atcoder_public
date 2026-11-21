@@ -11,7 +11,7 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 $dists = [];
 $ans = 0;
 $a_pre = '';
-for($i = 0; $i < $n; $i++) {
+for($i = 0; $i < $n;$i++) {
     $a_cur = $as[$i];
     if($a_cur === $a_pre) {
         $a_pre = $a_cur;
