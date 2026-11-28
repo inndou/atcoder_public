@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0206",
+    "title": "AtCoder Weekday Contest 0206 Beta",
+    "url": "https://atcoder.jp/contests/awc0206"
+  },
+  "tasks": [
+    {
+      "id": "awc0206_a",
+      "label": "A",
+      "title": "Bowling Record",
+      "url": "https://atcoder.jp/contests/awc0206/tasks/awc0206_a"
+    },
+    {
+      "id": "awc0206_b",
+      "label": "B",
+      "title": "Empty Seats at the Wedding Venue",
+      "url": "https://atcoder.jp/contests/awc0206/tasks/awc0206_b"
+    },
+    {
+      "id": "awc0206_c",
+      "label": "C",
+      "title": "Electronic Sugoroku",
+      "url": "https://atcoder.jp/contests/awc0206/tasks/awc0206_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0206_d",
+      "label": "D",
+      "title": "Broadcasting Station with Dwindling Materials",
+      "url": "https://atcoder.jp/contests/awc0206/tasks/awc0206_d"
+    },
+    {
+      "id": "awc0206_e",
+      "label": "E",
+      "title": "Jump Action",
+      "url": "https://atcoder.jp/contests/awc0206/tasks/awc0206_e"
+    }
+  ]
+}
