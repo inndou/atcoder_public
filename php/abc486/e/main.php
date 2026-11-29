@@ -33,12 +33,12 @@ for($i = 0; $i < $t; $i++) {
             while ($queue->isEmpty() === false) {
                 [$node, $pre_dist] = $queue->extract();
 
+                if(isset($dist_comps[$node]) === true) {
+                    continue;
+                }
+
                 // 隣接する頂点の探索
                 foreach ($graphs[$node] as $neighbor_node => $neighbor_dist) {
-                    if(isset($dist_comps) === true) {
-                        continue;
-                    }
-
                     // 距離の比較
                     if ($pre_dist < $neighbor_dist) {
                         continue;
@@ -54,6 +54,8 @@ for($i = 0; $i < $t; $i++) {
                     $queue->insert($neighbor_node, -$dists[$neighbor_node]);
                 }
             }
+
+            $ans = max($dists);
         }
 
     }
