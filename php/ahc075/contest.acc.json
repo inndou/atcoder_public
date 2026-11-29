@@ -1,0 +1,20 @@
+{
+  "contest": {
+    "id": "ahc075",
+    "title": "AtCoder Heuristic Contest 075",
+    "url": "https://atcoder.jp/contests/ahc075"
+  },
+  "tasks": [
+    {
+      "id": "ahc075_a",
+      "label": "A",
+      "title": "Testcase Generation",
+      "url": "https://atcoder.jp/contests/ahc075/tasks/ahc075_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    }
+  ]
+}
