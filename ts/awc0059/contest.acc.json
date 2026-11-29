@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0059",
+    "title": "AtCoder Weekday Contest 0059 Beta",
+    "url": "https://atcoder.jp/contests/awc0059"
+  },
+  "tasks": [
+    {
+      "id": "awc0059_a",
+      "label": "A",
+      "title": "Card Battle",
+      "url": "https://atcoder.jp/contests/awc0059/tasks/awc0059_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0059_b",
+      "label": "B",
+      "title": "Scholarship Selection",
+      "url": "https://atcoder.jp/contests/awc0059/tasks/awc0059_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0059_c",
+      "label": "C",
+      "title": "Orchard Harvest",
+      "url": "https://atcoder.jp/contests/awc0059/tasks/awc0059_c"
+    },
+    {
+      "id": "awc0059_d",
+      "label": "D",
+      "title": "Balanced Diet",
+      "url": "https://atcoder.jp/contests/awc0059/tasks/awc0059_d"
+    },
+    {
+      "id": "awc0059_e",
+      "label": "E",
+      "title": "Deepest Common Boss",
+      "url": "https://atcoder.jp/contests/awc0059/tasks/awc0059_e"
+    }
+  ]
+}

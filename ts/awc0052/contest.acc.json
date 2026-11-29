@@ -1,0 +1,59 @@
+{
+  "contest": {
+    "id": "awc0052",
+    "title": "AtCoder Weekday Contest 0052 Beta",
+    "url": "https://atcoder.jp/contests/awc0052"
+  },
+  "tasks": [
+    {
+      "id": "awc0052_a",
+      "label": "A",
+      "title": "Consecutive Rising Temperatures",
+      "url": "https://atcoder.jp/contests/awc0052/tasks/awc0052_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0052_b",
+      "label": "B",
+      "title": "Circular Card Rotation",
+      "url": "https://atcoder.jp/contests/awc0052/tasks/awc0052_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0052_c",
+      "label": "C",
+      "title": "Shopping Challenge",
+      "url": "https://atcoder.jp/contests/awc0052/tasks/awc0052_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0052_d",
+      "label": "D",
+      "title": "Virus Testing and Infected Terminals",
+      "url": "https://atcoder.jp/contests/awc0052/tasks/awc0052_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0052_e",
+      "label": "E",
+      "title": "The Adventurer's Journey",
+      "url": "https://atcoder.jp/contests/awc0052/tasks/awc0052_e"
+    }
+  ]
+}

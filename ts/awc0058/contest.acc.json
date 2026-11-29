@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0058",
+    "title": "AtCoder Weekday Contest 0058 Beta",
+    "url": "https://atcoder.jp/contests/awc0058"
+  },
+  "tasks": [
+    {
+      "id": "awc0058_a",
+      "label": "A",
+      "title": "Mountain Climbing Training",
+      "url": "https://atcoder.jp/contests/awc0058/tasks/awc0058_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0058_b",
+      "label": "B",
+      "title": "Apple Harvest",
+      "url": "https://atcoder.jp/contests/awc0058/tasks/awc0058_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0058_c",
+      "label": "C",
+      "title": "Snow Depth Survey",
+      "url": "https://atcoder.jp/contests/awc0058/tasks/awc0058_c"
+    },
+    {
+      "id": "awc0058_d",
+      "label": "D",
+      "title": "Shortest Time for Delivery Route",
+      "url": "https://atcoder.jp/contests/awc0058/tasks/awc0058_d"
+    },
+    {
+      "id": "awc0058_e",
+      "label": "E",
+      "title": "Period of Stable Temperature",
+      "url": "https://atcoder.jp/contests/awc0058/tasks/awc0058_e"
+    }
+  ]
+}

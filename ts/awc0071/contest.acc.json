@@ -1,0 +1,54 @@
+{
+  "contest": {
+    "id": "awc0071",
+    "title": "AtCoder Weekday Contest 0071 Beta",
+    "url": "https://atcoder.jp/contests/awc0071"
+  },
+  "tasks": [
+    {
+      "id": "awc0071_a",
+      "label": "A",
+      "title": "Depth of Parentheses",
+      "url": "https://atcoder.jp/contests/awc0071/tasks/awc0071_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0071_b",
+      "label": "B",
+      "title": "Sandwich Melody",
+      "url": "https://atcoder.jp/contests/awc0071/tasks/awc0071_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0071_c",
+      "label": "C",
+      "title": "Equal Load Distribution",
+      "url": "https://atcoder.jp/contests/awc0071/tasks/awc0071_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0071_d",
+      "label": "D",
+      "title": "Delivery",
+      "url": "https://atcoder.jp/contests/awc0071/tasks/awc0071_d"
+    },
+    {
+      "id": "awc0071_e",
+      "label": "E",
+      "title": "Installation of Wi-Fi Access Points",
+      "url": "https://atcoder.jp/contests/awc0071/tasks/awc0071_e"
+    }
+  ]
+}
