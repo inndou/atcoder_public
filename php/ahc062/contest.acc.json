@@ -1,0 +1,20 @@
+{
+  "contest": {
+    "id": "ahc062",
+    "title": "UNIQUE VISION Programming Contest 2026 Spring (AtCoder Heuristic Contest 062)",
+    "url": "https://atcoder.jp/contests/ahc062"
+  },
+  "tasks": [
+    {
+      "id": "ahc062_a",
+      "label": "A",
+      "title": "King's Tour ",
+      "url": "https://atcoder.jp/contests/ahc062/tasks/ahc062_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    }
+  ]
+}

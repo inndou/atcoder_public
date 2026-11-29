@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0125",
+    "title": "AtCoder Weekday Contest 0125 Beta",
+    "url": "https://atcoder.jp/contests/awc0125"
+  },
+  "tasks": [
+    {
+      "id": "awc0125_a",
+      "label": "A",
+      "title": "Warehouse Package Inspection",
+      "url": "https://atcoder.jp/contests/awc0125/tasks/awc0125_a"
+    },
+    {
+      "id": "awc0125_b",
+      "label": "B",
+      "title": "Defense of the Flower Bed",
+      "url": "https://atcoder.jp/contests/awc0125/tasks/awc0125_b"
+    },
+    {
+      "id": "awc0125_c",
+      "label": "C",
+      "title": "Gear Synchronization",
+      "url": "https://atcoder.jp/contests/awc0125/tasks/awc0125_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0125_d",
+      "label": "D",
+      "title": "Fruit Selection",
+      "url": "https://atcoder.jp/contests/awc0125/tasks/awc0125_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0125_e",
+      "label": "E",
+      "title": "Switching Communication Modes",
+      "url": "https://atcoder.jp/contests/awc0125/tasks/awc0125_e"
+    }
+  ]
+}

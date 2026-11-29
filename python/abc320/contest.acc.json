@@ -43,7 +43,12 @@
       "id": "abc320_e",
       "label": "E",
       "title": "Somen Nagashi",
-      "url": "https://atcoder.jp/contests/abc320/tasks/abc320_e"
+      "url": "https://atcoder.jp/contests/abc320/tasks/abc320_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.py"
+      }
     },
     {
       "id": "abc320_f",

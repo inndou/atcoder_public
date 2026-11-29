@@ -13,5 +13,12 @@ for($i = 0; $i < $t; $i++) {
 	$as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 	$bs = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
+    sort($bs);
+
+
+
+
+
+
 }
 

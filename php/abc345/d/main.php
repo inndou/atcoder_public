@@ -20,7 +20,7 @@ dfs(range(0, $n - 1), $grids, ['y' => -1, 'x' => -1, 'is_success' => null, 'is_c
 
 
 function dfs(array $tile_indexes, array $grids, array $results) {
-    global $abs, $h, $w;
+    global $edges, $h, $w;
 
     if($results['is_success'] === true) {
         $is_complete = true;
@@ -50,13 +50,13 @@ function dfs(array $tile_indexes, array $grids, array $results) {
         for($i = 0; $i < 2; $i++) {
             // 縦横入れ替え
             if($i === 1) {
-                if($abs[$tile_index][1] === $abs[$tile_index][0]) {
+                if($edges[$tile_index][1] === $edges[$tile_index][0]) {
                     continue;
                 }
-                [$abs[$tile_index][1], $abs[$tile_index][0]] = [$abs[$tile_index][0], $abs[$tile_index][1]];
+                [$edges[$tile_index][1], $edges[$tile_index][0]] = [$edges[$tile_index][0], $edges[$tile_index][1]];
             }
             // 埋める
-            [$results, $grid_tmps] = fillGrids($abs[$tile_index][0], $abs[$tile_index][1], $grids);
+            [$results, $grid_tmps] = fillGrids($edges[$tile_index][0], $edges[$tile_index][1], $grids);
             if(count($results) !== 0) {
                 if ($results['is_success'] === true) {
                     dfs($tile_rests, $grid_tmps, $results);

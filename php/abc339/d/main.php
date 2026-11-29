@@ -8,98 +8,196 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$maps = [];
-$players = [];
-for ($dir = 0; $dir < $n; $dir++) {
-    [$s] = fscanf(STDIN, "%s");
-    $ss = str_split($s);
-    $maps[] = $ss;
-    for($j = 0; $j < $n; $j++) {
-        if($ss[$j] == 'P') {
-            $players[] = [$dir, $j];
+$grids = [];
+$starts = [];
+for($y = 0; $y < $n; $y++) {
+    $stdin = trim(fgets(STDIN));
+  	$grids[] = $stdin;
+    for($x = 0; $x < $n; $x++) {
+        if($stdin[$x] == 'P') {
+            $starts[] = [$y, $x]; // P1, P2は区別なしでok
         }
     }
 }
 
+
+
+$queue = new SplQueue();
+$dists = array_fill(0, $n * $n, array_fill(0, $n * $n, -1));
+$node0 = packNode($starts[0][0], $starts[0][1], $n);
+$node1 = packNode($starts[1][0], $starts[1][1], $n);
+if($node0 > $node1) [$node0, $node1] = [$node1, $node0]; // replace
+//$cross_node = packNode($node0, $node1, $n * $n);
+$dists[$node0][$node1] = 0;
+$queue->enqueue([$node0, $node1]);
+
 $ys = [1, 0, -1, 0];
 $xs = [0, 1, 0, -1];
-$h = $n;
-$w = $n;
 
-$queue_player0 = new SplQueue();
-$queue_player0->enqueue($players[0]);
-$queue_player1 = new SplQueue();
-$queue_player1->enqueue($players[1]);
-$queue_dist = new SplQueue();
-$queue_dist->enqueue(0);
-$visiteds = [];
-$visiteds[packNode($n, $players[0][0], $players[0][1]) * $n * $n + packNode($n, $players[1][0], $players[1][1])] = true;
+while($queue->isEmpty() === false) {
+//    $cross_node = $queue->dequeue();
+//    [$node0, $node1] = unpackNode($cross_node, $n * $n);
+    [$node0, $node1] = $queue->dequeue();
+    if($node0 > $node1) [$node0, $node1] = [$node1, $node0]; // replace
+    [$y0, $x0] = unpackNode($node0, $n);
+    [$y1, $x1] = unpackNode($node1, $n);
+    $dist = $dists[$node0][$node1];
 
-while ($queue_player0->isEmpty() === false) {
-    [$y0, $x0] = $queue_player0->dequeue();
-    [$y1, $x1] = $queue_player1->dequeue();
-    $dist = $queue_dist->dequeue();
+    if($y0 === $y1 && $x0 === $x1) {
+        echo $dist . PHP_EOL;
+        exit;
+    }
 
-    for($dir = 0; $dir < 4; $dir++) {
+    for ($dir = 0; $dir < 4; $dir++) {
         $neighbor_y0 = $y0 + $ys[$dir];
         $neighbor_x0 = $x0 + $xs[$dir];
         $neighbor_y1 = $y1 + $ys[$dir];
         $neighbor_x1 = $x1 + $xs[$dir];
 
-        // 移動
-        [$y0_cur, $x0_cur] = move($y0, $x0, $neighbor_y0, $neighbor_x0);
-        [$y1_cur, $x1_cur] = move($y1, $x1, $neighbor_y1, $neighbor_x1);
-
-        // 出会う
-        if($y0_cur === $y1_cur && $x0_cur === $x1_cur) {
-            echo $dist + 1 . PHP_EOL;
-            exit;
+        // 範囲外
+        if($neighbor_y0 < 0 || $n <= $neighbor_y0) {
+            $neighbor_y0 = $y0;
         }
+        if($neighbor_x0 < 0 || $n <= $neighbor_x0) {
+            $neighbor_x0 = $x0;
+        }
+        if($neighbor_y1 < 0 || $n <= $neighbor_y1) {
+            $neighbor_y1 = $y1;
+        }
+        if($neighbor_x1 < 0 || $n <= $neighbor_x1) {
+            $neighbor_x1 = $x1;
+        }
+
+        // 壁
+        if($grids[$neighbor_y0][$neighbor_x0] === '#') {
+            $neighbor_y0 = $y0;
+            $neighbor_x0 = $x0;
+        }
+        if($grids[$neighbor_y1][$neighbor_x1] === '#') {
+            $neighbor_y1 = $y1;
+            $neighbor_x1 = $x1;
+        }
+
+        $neighbor_node0 = packNode($neighbor_y0, $neighbor_x0, $n);
+        $neighbor_node1 = packNode($neighbor_y1, $neighbor_x1, $n);
+        if($neighbor_node0 > $neighbor_node1) [$neighbor_node0, $neighbor_node1] = [$neighbor_node1, $neighbor_node0]; // replace
 
         // 探索済み
-        $neighbor_node = packNode($n, $y0_cur, $x0_cur) * $n * $n + packNode($n, $y1_cur, $x1_cur);
-        if(
-            isset($visiteds[$neighbor_node]) === true
-            && $visiteds[$neighbor_node] === true
-        ) {
+        if($dists[$neighbor_node0][$neighbor_node1] !== -1) {
             continue;
         }
-        $visiteds[$neighbor_node] = true;
 
-        $queue_player0->enqueue([$y0_cur, $x0_cur]);
-        $queue_player1->enqueue([$y1_cur, $x1_cur]);
-        $queue_dist->enqueue($dist + 1);
+        $dists[$neighbor_node0][$neighbor_node1] = $dist + 1;
+        $queue->enqueue([$neighbor_node0, $neighbor_node1]);
     }
 }
 
-echo '-1' . PHP_EOL;
+echo -1 . PHP_EOL;
 
 
-function move(int $y_pre, int $x_pre, int $y_cur, int $x_cur): array {
-    global $h, $w, $maps;
 
-    // 範囲外(とどまる)
-    if($y_cur >= $h || $y_cur < 0 || $x_cur >= $w || $x_cur < 0) {
-        return [$y_pre, $x_pre];
-    }
-
-    // 壁(とどまる)
-    if($maps[$y_cur][$x_cur] === "#") {
-        return [$y_pre, $x_pre];
-    }
-
-    return [$y_cur, $x_cur];
-}
-
-function packNode(int $w, int $y, int $x): int {
+function packNode($y, $x, $w): int {
     return $y * $w + $x;
 }
 
-function unpackNode(int $w, int $node): array {
-    $y = intdiv($node, $w);
-    $x = $node % $w;
-    return [$y, $x];
+function unpackNode($node, $w): array {
+    return [intdiv($node, $w), $node % $w];
 }
+
+
+
+//$maps = [];
+//$players = [];
+//for ($dir = 0; $dir < $n; $dir++) {
+//    [$s] = fscanf(STDIN, "%s");
+//    $ss = str_split($s);
+//    $maps[] = $ss;
+//    for($j = 0; $j < $n; $j++) {
+//        if($ss[$j] == 'P') {
+//            $players[] = [$dir, $j];
+//        }
+//    }
+//}
+//
+//$ys = [1, 0, -1, 0];
+//$xs = [0, 1, 0, -1];
+//$h = $n;
+//$w = $n;
+//
+//$queue_player0 = new SplQueue();
+//$queue_player0->enqueue($players[0]);
+//$queue_player1 = new SplQueue();
+//$queue_player1->enqueue($players[1]);
+//$queue_dist = new SplQueue();
+//$queue_dist->enqueue(0);
+//$visiteds = [];
+//$visiteds[packNode($n, $players[0][0], $players[0][1]) * $n * $n + packNode($n, $players[1][0], $players[1][1])] = true;
+//
+//while ($queue_player0->isEmpty() === false) {
+//    [$y0, $x0] = $queue_player0->dequeue();
+//    [$y1, $x1] = $queue_player1->dequeue();
+//    $dist = $queue_dist->dequeue();
+//
+//    for($dir = 0; $dir < 4; $dir++) {
+//        $neighbor_y0 = $y0 + $ys[$dir];
+//        $neighbor_x0 = $x0 + $xs[$dir];
+//        $neighbor_y1 = $y1 + $ys[$dir];
+//        $neighbor_x1 = $x1 + $xs[$dir];
+//
+//        // 移動
+//        [$y0_cur, $x0_cur] = move($y0, $x0, $neighbor_y0, $neighbor_x0);
+//        [$y1_cur, $x1_cur] = move($y1, $x1, $neighbor_y1, $neighbor_x1);
+//
+//        // 出会う
+//        if($y0_cur === $y1_cur && $x0_cur === $x1_cur) {
+//            echo $dist + 1 . PHP_EOL;
+//            exit;
+//        }
+//
+//        // 探索済み
+//        $neighbor_node = packNode($n, $y0_cur, $x0_cur) * $n * $n + packNode($n, $y1_cur, $x1_cur);
+//        if(
+//            isset($visiteds[$neighbor_node]) === true
+//            && $visiteds[$neighbor_node] === true
+//        ) {
+//            continue;
+//        }
+//        $visiteds[$neighbor_node] = true;
+//
+//        $queue_player0->enqueue([$y0_cur, $x0_cur]);
+//        $queue_player1->enqueue([$y1_cur, $x1_cur]);
+//        $queue_dist->enqueue($dist + 1);
+//    }
+//}
+//
+//echo '-1' . PHP_EOL;
+//
+//
+//function move(int $y_pre, int $x_pre, int $y_cur, int $x_cur): array {
+//    global $h, $w, $maps;
+//
+//    // 範囲外(とどまる)
+//    if($y_cur >= $h || $y_cur < 0 || $x_cur >= $w || $x_cur < 0) {
+//        return [$y_pre, $x_pre];
+//    }
+//
+//    // 壁(とどまる)
+//    if($maps[$y_cur][$x_cur] === "#") {
+//        return [$y_pre, $x_pre];
+//    }
+//
+//    return [$y_cur, $x_cur];
+//}
+//
+//function packNode(int $w, int $y, int $x): int {
+//    return $y * $w + $x;
+//}
+//
+//function unpackNode(int $w, int $node): array {
+//    $y = intdiv($node, $w);
+//    $x = $node % $w;
+//    return [$y, $x];
+//}
 
 
 

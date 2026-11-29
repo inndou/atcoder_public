@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0038",
+    "title": "AtCoder Weekday Contest 0038 Beta",
+    "url": "https://atcoder.jp/contests/awc0038"
+  },
+  "tasks": [
+    {
+      "id": "awc0038_a",
+      "label": "A",
+      "title": "Mountain View",
+      "url": "https://atcoder.jp/contests/awc0038/tasks/awc0038_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0038_b",
+      "label": "B",
+      "title": "Souvenir Selection",
+      "url": "https://atcoder.jp/contests/awc0038/tasks/awc0038_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0038_c",
+      "label": "C",
+      "title": "Cutting a Rope",
+      "url": "https://atcoder.jp/contests/awc0038/tasks/awc0038_c"
+    },
+    {
+      "id": "awc0038_d",
+      "label": "D",
+      "title": "Total Weight of Team Selection",
+      "url": "https://atcoder.jp/contests/awc0038/tasks/awc0038_d"
+    },
+    {
+      "id": "awc0038_e",
+      "label": "E",
+      "title": "Warehouse Placement Plan",
+      "url": "https://atcoder.jp/contests/awc0038/tasks/awc0038_e"
+    }
+  ]
+}

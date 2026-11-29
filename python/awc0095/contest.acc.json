@@ -1,0 +1,54 @@
+{
+  "contest": {
+    "id": "awc0095",
+    "title": "AtCoder Weekday Contest 0095 Beta",
+    "url": "https://atcoder.jp/contests/awc0095"
+  },
+  "tasks": [
+    {
+      "id": "awc0095_a",
+      "label": "A",
+      "title": "Settling Travel Expenses",
+      "url": "https://atcoder.jp/contests/awc0095/tasks/awc0095_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0095_b",
+      "label": "B",
+      "title": "Balloon Popping Game",
+      "url": "https://atcoder.jp/contests/awc0095/tasks/awc0095_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0095_c",
+      "label": "C",
+      "title": "Ways to Climb Stairs",
+      "url": "https://atcoder.jp/contests/awc0095/tasks/awc0095_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0095_d",
+      "label": "D",
+      "title": "Event Venue Reservation",
+      "url": "https://atcoder.jp/contests/awc0095/tasks/awc0095_d"
+    },
+    {
+      "id": "awc0095_e",
+      "label": "E",
+      "title": "Shops in the Shopping Street",
+      "url": "https://atcoder.jp/contests/awc0095/tasks/awc0095_e"
+    }
+  ]
+}

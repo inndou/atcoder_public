@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0127",
+    "title": "AtCoder Weekday Contest 0127 Beta",
+    "url": "https://atcoder.jp/contests/awc0127"
+  },
+  "tasks": [
+    {
+      "id": "awc0127_a",
+      "label": "A",
+      "title": "Fruit Sorting",
+      "url": "https://atcoder.jp/contests/awc0127/tasks/awc0127_a"
+    },
+    {
+      "id": "awc0127_b",
+      "label": "B",
+      "title": "Updating the Electronic Message Board",
+      "url": "https://atcoder.jp/contests/awc0127/tasks/awc0127_b"
+    },
+    {
+      "id": "awc0127_c",
+      "label": "C",
+      "title": "Cargo Delivery Truck",
+      "url": "https://atcoder.jp/contests/awc0127/tasks/awc0127_c"
+    },
+    {
+      "id": "awc0127_d",
+      "label": "D",
+      "title": "Construction of a Communication Network",
+      "url": "https://atcoder.jp/contests/awc0127/tasks/awc0127_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0127_e",
+      "label": "E",
+      "title": "Joining of DNA Sequences",
+      "url": "https://atcoder.jp/contests/awc0127/tasks/awc0127_e"
+    }
+  ]
+}

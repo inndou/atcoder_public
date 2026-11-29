@@ -4,53 +4,121 @@
 [$n, $q] = fscanf(STDIN, "%d %d");
 $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 
-$a_dists = [];
-for($i = 0; $i < $n; $i++) {
-    $a_dists[$as[$i]] ??= 0;
-    $a_dists[$as[$i]]++;
-}
+$bit_max = 10 ** 5 * 2 + 100;
+//$bit_max = 8; // TODO
 
-$bit = new BinaryIndexedTree($n);
-for($i = 0; $i < $n; $i++) {
-    if(isset($a_dists[$i]) === false) {
-        $bit->update($i, 1);
+$bit = new BinaryIndexedTree($bit_max);
+$dists = [];
+for($i = 0; $i < $n; ++$i) {
+//    print_r($bit->getTrees());
+    $a = $as[$i];
+    $dists[$a] ??= 0;
+    $dists[$a]++;
+    $value = $bit->query($a) - $bit->query($a - 1);
+    if($value === 0) {
+        $bit->update($a, 1);
     }
 }
+
 
 for($j = 0; $j < $q; $j++) {
     [$i, $x] = fscanf(STDIN, "%d %d");
-    $i--;
+    $i--; $x;
     $a = $as[$i];
-
-    if ($a === $x) {
-        $total_missing = $bit->query($n - 1);
-        echo ($total_missing === 0 ? $n : $bit->lowerBound(1)) . PHP_EOL;
-        continue;
-    }
-
-    $a_pre = $a_dists[$a];            // 必ず >=1
-    $x_pre = $a_dists[$x] ?? 0;
-
+    $dists[$a]--;
     $as[$i] = $x;
-    $a_dists[$a] = $a_pre - 1;
-    $a_dists[$x] = $x_pre + 1;
-
-    if ($a < $n && $a_pre > 0 && $a_dists[$a] === 0) {
-        $bit->update($a, +1);
+    $dists[$x] ??= 0;
+    $dists[$x]++;
+    // $distの更新
+    if($dists[$a] === 0) {
+        $bit->update($a, -1);
     }
-    if ($x < $n && $x_pre === 0 && $a_dists[$x] > 0) {
-        $bit->update($x, -1);
+    // $bitの更新
+    if($x <= $bit_max) {
+        $value = $bit->query($x) - $bit->query($x - 1);
+        if ($value === 0) {
+            $bit->update($x, 1);
+        }
     }
 
+//    print_r($bit->getTrees());
 
-    $total_missing = $bit->query($n - 1);
-    if($total_missing === 0) { // 全部埋まっている
-        echo $n . PHP_EOL;
-    } else {
-        echo $bit->lowerBound(1) . PHP_EOL;
+    // mex
+    $ok = -1;
+    $ng = $bit_max - 1;
+    while($ng - $ok > 1) {
+        $mid = intdiv($ok + $ng, 2);
+        if($bit->query($mid - 1) === $mid) {
+            $ok = $mid;
+        } else {
+            $ng = $mid;
+        }
     }
+    echo $ok . PHP_EOL;
 }
 
+
+
+
+// TODO $bit を$stで取るときの位置がずれていない？
+
+
+
+
+
+
+
+
+
+
+
+//$a_dists = [];
+//for($i = 0; $i < $n; $i++) {
+//    $a_dists[$as[$i]] ??= 0;
+//    $a_dists[$as[$i]]++;
+//}
+//
+//$bit = new BinaryIndexedTree($n);
+//for($i = 0; $i < $n; $i++) {
+//    if(isset($a_dists[$i]) === false) {
+//        $bit->update($i, 1);
+//    }
+//}
+//
+//for($j = 0; $j < $q; $j++) {
+//    [$i, $x] = fscanf(STDIN, "%d %d");
+//    $i--;
+//    $a = $as[$i];
+//
+//    if ($a === $x) {
+//        $total_missing = $bit->query($n - 1);
+//        echo ($total_missing === 0 ? $n : $bit->lowerBound(1)) . PHP_EOL;
+//        continue;
+//    }
+//
+//    $a_pre = $a_dists[$a];            // 必ず >=1
+//    $x_pre = $a_dists[$x] ?? 0;
+//
+//    $as[$i] = $x;
+//    $a_dists[$a] = $a_pre - 1;
+//    $a_dists[$x] = $x_pre + 1;
+//
+//    if ($a < $n && $a_pre > 0 && $a_dists[$a] === 0) {
+//        $bit->update($a, +1);
+//    }
+//    if ($x < $n && $x_pre === 0 && $a_dists[$x] > 0) {
+//        $bit->update($x, -1);
+//    }
+//
+//
+//    $total_missing = $bit->query($n - 1);
+//    if($total_missing === 0) { // 全部埋まっている
+//        echo $n . PHP_EOL;
+//    } else {
+//        echo $bit->lowerBound(1) . PHP_EOL;
+//    }
+//}
+//
 
 
 
@@ -130,6 +198,10 @@ class BinaryIndexedTree {
             }
         }
         return $index_pre;
+    }
+
+    public function getTrees(): array {
+        return $this->_trees;
     }
 }
 
@@ -309,5 +381,7 @@ class BinaryIndexedTree {
 //}
 
 // TODO 20250831 mexはaの値がどんなに大きくても$n以下にはならない 事前の値を控える カウント更新 bit更新ができてなかったので x === a かつその値がもともと1個の場合にエラーが発生していた
+// TODO 20251203 pythonの方はlowerBoundなしでやっているが、実質的にlowerBound(1)である
+//   - PHPの場合、lowerBoundでやらない場合、TLEとなる(0と1の入れ替え)
 
 

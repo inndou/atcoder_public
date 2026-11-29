@@ -35,7 +35,7 @@ if([[1, 2], [3, 4]] === [[1, 2], [3, '4']] ) {
 	$hoge = '';
 }
 
-$permutations = generateAllPermutations(implode('', range(1, $n)));
+$permutations = generateAllPermutationStrs(implode('', range(1, $n)));
 
 foreach($permutations as $permutation) {
 	$cd_news = [];
@@ -85,7 +85,7 @@ function generateAllPermutations(string $text): array {
 		$char = $text[$i]; // 1文字選択
 		$remain_char = substr($text, 0, $i) . substr($text, $i + 1); // 残りの文字列
 
-		$all_permutations = generateAllPermutations($remain_char);
+		$all_permutations = generateAllPermutationStrs($remain_char);
 		$memo[$remain_char] = $all_permutations;
 		foreach ($all_permutations as $permutation) {
 			$permutations[] = $char . $permutation;

@@ -8,25 +8,47 @@
 //	$as[] = explode(' ', $stdin);
 //}
 
-$wxs = [];
-for($i = 0; $i < $n; $i++){
+for ($i = 0; $i < $n; $i++) {
     [$w, $x] = fscanf(STDIN, "%d %d");
     $wxs[] = [$w, $x];
 }
 
-$ans = 0;
-for ($i = 0; $i < 24; $i++) {
-    $sum = 0;
-    for($j = 0; $j < $n; $j++) {
-        [$w, $x] = $wxs[$j];
-        if(($i + $x) % 24 >= 9 && 18 > ($i + $x) % 24){
-            $sum += $w;
-        }
-    }
-    $ans = max($ans, $sum);
+$hour_24 = 24;
+$imos = array_fill(0, $hour_24 * 2 + 5, 0);
+foreach ($wxs as [$w, $x]) {
+    $imos[9 + $x] += $w;
+    $imos[18 + $x] -= $w;
 }
-echo $ans . PHP_EOL;
+$dists = array_fill(0, $hour_24 * 2 + 5, 0);
+for($i = 1; $i <= $hour_24 * 2 + 5; $i++) {
+    $dists[$i] = $dists[$i - 1] + $imos[$i - 1];
+}
 
+$anss = array_fill(0, $hour_24, 0);
+for($i = 0; $i < $hour_24 * 2 + 5; $i++) {
+    $anss[$i % 24] += $dists[$i];
+}
+echo max($anss) . PHP_EOL;
+
+//$wxs = [];
+//for($i = 0; $i < $n; $i++){
+//    [$w, $x] = fscanf(STDIN, "%d %d");
+//    $wxs[] = [$w, $x];
+//}
+//
+//$ans = 0;
+//for ($i = 0; $i < 24; $i++) {
+//    $sum = 0;
+//    for($j = 0; $j < $n; $j++) {
+//        [$w, $x] = $wxs[$j];
+//        if(($i + $x) % 24 >= 9 && 18 > ($i + $x) % 24){
+//            $sum += $w;
+//        }
+//    }
+//    $ans = max($ans, $sum);
+//}
+//echo $ans . PHP_EOL;
+//
 //$cums = array_fill(0, 49, 0);
 //for($i = 0; $i  < $n; $i++) {
 //    [$w, $x] = fscanf(STDIN, "%d %d");

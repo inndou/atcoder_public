@@ -114,3 +114,6 @@ function calcCnt($n, $m, $x, $gcd):int {
 ////}
 ////
 ////echo $ans . PHP_EOL;
+
+
+// TODO 20260102 lcdの利用

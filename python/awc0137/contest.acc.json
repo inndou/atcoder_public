@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0137",
+    "title": "AtCoder Weekday Contest 0137 Beta",
+    "url": "https://atcoder.jp/contests/awc0137"
+  },
+  "tasks": [
+    {
+      "id": "awc0137_a",
+      "label": "A",
+      "title": "Popularity of Friends",
+      "url": "https://atcoder.jp/contests/awc0137/tasks/awc0137_a"
+    },
+    {
+      "id": "awc0137_b",
+      "label": "B",
+      "title": "Inventory Management System",
+      "url": "https://atcoder.jp/contests/awc0137/tasks/awc0137_b"
+    },
+    {
+      "id": "awc0137_c",
+      "label": "C",
+      "title": "Meeting Reservation Management",
+      "url": "https://atcoder.jp/contests/awc0137/tasks/awc0137_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0137_d",
+      "label": "D",
+      "title": "Observation of Shooting Stars",
+      "url": "https://atcoder.jp/contests/awc0137/tasks/awc0137_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0137_e",
+      "label": "E",
+      "title": "Stone Moving Game",
+      "url": "https://atcoder.jp/contests/awc0137/tasks/awc0137_e"
+    }
+  ]
+}

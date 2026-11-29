@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0073",
+    "title": "AtCoder Weekday Contest 0073 Beta",
+    "url": "https://atcoder.jp/contests/awc0073"
+  },
+  "tasks": [
+    {
+      "id": "awc0073_a",
+      "label": "A",
+      "title": "Lottery Number Matching",
+      "url": "https://atcoder.jp/contests/awc0073/tasks/awc0073_a"
+    },
+    {
+      "id": "awc0073_b",
+      "label": "B",
+      "title": "Flipping Cards",
+      "url": "https://atcoder.jp/contests/awc0073/tasks/awc0073_b"
+    },
+    {
+      "id": "awc0073_c",
+      "label": "C",
+      "title": "Synergy at the Flea Market",
+      "url": "https://atcoder.jp/contests/awc0073/tasks/awc0073_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0073_d",
+      "label": "D",
+      "title": "Package Delivery",
+      "url": "https://atcoder.jp/contests/awc0073/tasks/awc0073_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0073_e",
+      "label": "E",
+      "title": "Snow Plow Routing",
+      "url": "https://atcoder.jp/contests/awc0073/tasks/awc0073_e"
+    }
+  ]
+}

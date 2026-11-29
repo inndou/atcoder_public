@@ -12,7 +12,7 @@ while ($stdin = trim(fgets(STDIN))) {
     $maps[] = [$a, $b, $c, $d];
 }
 
-$permutations = generateAllPermutations(implode('', range(0, $n - 1)));
+$permutations = generateAllPermutationStrs(implode('', range(0, $n - 1)));
 
 $ans_min = PHP_INT_MAX;
 foreach($permutations as $permutation) {
@@ -60,7 +60,7 @@ function generateAllPermutations(string $text): array {
         $char = $text[$i]; // 1文字選択
         $remain_char = substr($text, 0, $i) . substr($text, $i + 1); // 残りの文字列
 
-        $all_permutations = generateAllPermutations($remain_char);
+        $all_permutations = generateAllPermutationStrs($remain_char);
         $memo[$remain_char] = $all_permutations;
         foreach ($all_permutations as $permutation) {
             $permutations[] = $char . $permutation;

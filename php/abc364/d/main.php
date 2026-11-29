@@ -24,10 +24,10 @@ while ($stdin = trim(fgets(STDIN))) {
 }
 
 function calcPosCnt($x, $b): int {
-    global $as;
-    $right_target_pos = bisectRight($x + $b, $as);
+    global $apple_increase_rates;
+    $right_target_pos = bisectRight($x + $b, $apple_increase_rates);
 //    echo $right_target_pos;
-    $left_target_pos = bisectLeft(-$x + $b, $as);
+    $left_target_pos = bisectLeft(-$x + $b, $apple_increase_rates);
 //    echo $left_target_pos;
     return $right_target_pos - $left_target_pos;
 }

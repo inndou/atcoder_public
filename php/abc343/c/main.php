@@ -17,3 +17,6 @@ for($i = 1; $i ** 3 <= $n; $i++) {
 echo $ans . PHP_EOL;
 //echo PHP_INT_MAX . PHP_EOL;
 //echo strlen(PHP_INT_MAX) . PHP_EOL;
+
+// TODO 20260103 一見計算量が多いように見えるが、通常の全探索で余裕
+

@@ -1,0 +1,44 @@
+{
+  "contest": {
+    "id": "awc0041",
+    "title": "AtCoder Weekday Contest 0041 Beta",
+    "url": "https://atcoder.jp/contests/awc0041"
+  },
+  "tasks": [
+    {
+      "id": "awc0041_a",
+      "label": "A",
+      "title": "Concert Ticket Reservation",
+      "url": "https://atcoder.jp/contests/awc0041/tasks/awc0041_a"
+    },
+    {
+      "id": "awc0041_b",
+      "label": "B",
+      "title": "Rolling Ball",
+      "url": "https://atcoder.jp/contests/awc0041/tasks/awc0041_b"
+    },
+    {
+      "id": "awc0041_c",
+      "label": "C",
+      "title": "Total Score of Pairs",
+      "url": "https://atcoder.jp/contests/awc0041/tasks/awc0041_c"
+    },
+    {
+      "id": "awc0041_d",
+      "label": "D",
+      "title": "Forming an Adventurer Party",
+      "url": "https://atcoder.jp/contests/awc0041/tasks/awc0041_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0041_e",
+      "label": "E",
+      "title": "Building View",
+      "url": "https://atcoder.jp/contests/awc0041/tasks/awc0041_e"
+    }
+  ]
+}

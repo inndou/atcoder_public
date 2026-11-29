@@ -11,9 +11,9 @@ for($j = 0; $j < $h; $j++){
 
 
 $height = implode('', range(0, $h - 1));
-$h_keys = generateAllPermutations($height);
+$h_keys = generateAllPermutationStrs($height);
 $width = implode('', range(0, $w - 1));
-$w_keys = generateAllPermutations($width);
+$w_keys = generateAllPermutationStrs($width);
 
 $ans_min = PHP_INT_MAX;
 foreach($h_keys as $h_key_values){
@@ -142,7 +142,7 @@ function generateAllPermutations(string $text): array {
         $char = $text[$i]; // 1文字選択
         $remain_char = substr($text, 0, $i) . substr($text, $i + 1); // 残りの文字列
 
-        $all_permutations = generateAllPermutations($remain_char);
+        $all_permutations = generateAllPermutationStrs($remain_char);
         foreach ($all_permutations as $permutation) {
             $permutations[] = $char . $permutation;
         }

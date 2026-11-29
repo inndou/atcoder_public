@@ -48,3 +48,5 @@ echo $ans . PHP_EOL;
 //
 //
 //echo count($anss) . PHP_EOL;
+
+// TODO 20251128 python 度数分布でokである

@@ -8,15 +8,35 @@ $as = array_map('intval', explode(' ', trim(fgets(STDIN))));
 //	$as[] = explode(' ', $stdin);
 //}
 
-$a_max = max($as);
-$segment_tree = new SegmentTree($a_max);
+$a_max = 5 * 10 ** 5 + 1; // TODO
+//$a_max = 121; // TODO
+
+$st = new SegmentTree($a_max);
 for($i = 0; $i < $n; $i++) {
     $a = $as[$i] - 1;
-    $max = $segment_tree->query($a - $d, $a + $d + 1, 1, 0, $segment_tree->getLeafSize());
-    $segment_tree->update($a, $max + 1);
+    $max = $st->query($a - $d, $a + $d + 1, 1, 0, $st->getLeafSize());
+    $st->update($a, $max + 1);
 }
+//$trees = $st->getLeafSize();
+echo $st->query(0, $a_max - 1, 1, 0, $st->getLeafSize()) . PHP_EOL;
 
-echo $segment_tree->query(0, $a_max + 1, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
+
+
+
+
+
+
+
+
+//$a_max = max($as);
+//$segment_tree = new SegmentTree($a_max);
+//for($i = 0; $i < $n; $i++) {
+//    $a = $as[$i] - 1;
+//    $max = $segment_tree->query($a - $d, $a + $d + 1, 1, 0, $segment_tree->getLeafSize());
+//    $segment_tree->update($a, $max + 1);
+//}
+//
+//echo $segment_tree->query(0, $a_max + 1, 1, 0, $segment_tree->getLeafSize()) . PHP_EOL;
 
 
 
@@ -114,11 +134,15 @@ class SegmentTree
 
         return max($left, $right);
     }
+
+    public function getTrees(): array {
+        return $this->_trees;
+    }
 }
 
 
 // TODO 20250922 セグ木による動的計画法。実装の速度はok
-
+// TODO 20251224 特に問題なく実装できるが、慣れるためにしばらくはretryのゾーンに入れている
 
 
 

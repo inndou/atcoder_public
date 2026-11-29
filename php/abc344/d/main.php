@@ -46,3 +46,8 @@ if(isset($dps[$n][$t])){
 } else {
     echo -1 . PHP_EOL;
 }
+
+
+
+// TODO 20260103 dps[i][j] = dps[i - 1][j]のような直接代入は基本的にはない
+//

@@ -39,7 +39,7 @@ echo $max . PHP_EOL;
 
 
 function dfs($y, $x) {
-    global $grids, $local_visiteds, $global_visiteds, $ans, $h, $w, $ys, $xs, $cnt;
+    global $grids, $local_visiteds, $global_visiteds, $inversion, $h, $w, $ylrs, $x_uniques, $cnt;
 
 
     // 自身が磁石
@@ -49,8 +49,8 @@ function dfs($y, $x) {
 
     $has_magnet = false;
     for($i = 0; $i < 4; $i++) { // 4方向が磁石の場合、完了
-        $neighbor_y = $y + $ys[$i];
-        $neighbor_x = $x + $xs[$i];
+        $neighbor_y = $y + $ylrs[$i];
+        $neighbor_x = $x + $x_uniques[$i];
 
         // 範囲外
         if($neighbor_y < 0 || $neighbor_y >= $h || $neighbor_x < 0 || $neighbor_x >= $w) {
@@ -68,8 +68,8 @@ function dfs($y, $x) {
     }
 
     for($i = 0; $i < 4; $i++) { // 4方向が磁石の場合、完了
-        $neighbor_y = $y + $ys[$i];
-        $neighbor_x = $x + $xs[$i];
+        $neighbor_y = $y + $ylrs[$i];
+        $neighbor_x = $x + $x_uniques[$i];
 
         // 範囲外
         if($neighbor_y < 0 || $neighbor_y >= $h || $neighbor_x < 0 || $neighbor_x >= $w) {
@@ -83,7 +83,7 @@ function dfs($y, $x) {
 
         $local_visiteds[$neighbor_y][$neighbor_x] = true;
         $global_visiteds[$neighbor_y][$neighbor_x] = true;
-        $ans["{$neighbor_y}:{$neighbor_x}"] = true;
+        $inversion["{$neighbor_y}:{$neighbor_x}"] = true;
         dfs($neighbor_y, $neighbor_x);
     }
 }

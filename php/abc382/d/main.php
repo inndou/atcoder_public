@@ -18,10 +18,10 @@ foreach ($anss as $ans) {
 }
 
 function dfs(int $depth, array $routes) {
-    global $n, $m, $anss;
+    global $n, $m, $ans_set;
     // 再帰完了条件
     if($depth === $n - 1) {
-        $anss[] = implode(" ", $routes);
+        $ans_set[] = implode(" ", $routes);
     }
 
     $route_pre = $routes[$depth];
@@ -72,11 +72,11 @@ $anss = [];
 search($n, $free, []);
 
 function search($k, $l, $arrays) {
-    global $n, $free, $anss;
+    global $n, $free, $ans_set;
 
     // 再帰完了条件
     if($l === 0 || $k === 0) {
-        $anss[] =  implode(' ', $arrays);
+        $ans_set[] =  implode(' ', $arrays);
         return;
     }
 

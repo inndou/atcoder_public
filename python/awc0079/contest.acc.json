@@ -1,0 +1,59 @@
+{
+  "contest": {
+    "id": "awc0079",
+    "title": "AtCoder Weekday Contest 0079 Beta",
+    "url": "https://atcoder.jp/contests/awc0079"
+  },
+  "tasks": [
+    {
+      "id": "awc0079_a",
+      "label": "A",
+      "title": "Safe Network",
+      "url": "https://atcoder.jp/contests/awc0079/tasks/awc0079_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0079_b",
+      "label": "B",
+      "title": "Bulk Purchase Discount",
+      "url": "https://atcoder.jp/contests/awc0079/tasks/awc0079_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0079_c",
+      "label": "C",
+      "title": "Periodic Chase",
+      "url": "https://atcoder.jp/contests/awc0079/tasks/awc0079_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0079_d",
+      "label": "D",
+      "title": "Distribution of Souvenirs",
+      "url": "https://atcoder.jp/contests/awc0079/tasks/awc0079_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0079_e",
+      "label": "E",
+      "title": "Composition of Convex Shapes",
+      "url": "https://atcoder.jp/contests/awc0079/tasks/awc0079_e"
+    }
+  ]
+}

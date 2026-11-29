@@ -1,0 +1,49 @@
+{
+  "contest": {
+    "id": "awc0124",
+    "title": "AtCoder Weekday Contest 0124 Beta",
+    "url": "https://atcoder.jp/contests/awc0124"
+  },
+  "tasks": [
+    {
+      "id": "awc0124_a",
+      "label": "A",
+      "title": "Record of Consecutive Wins",
+      "url": "https://atcoder.jp/contests/awc0124/tasks/awc0124_a"
+    },
+    {
+      "id": "awc0124_b",
+      "label": "B",
+      "title": "Selection of Regular Members",
+      "url": "https://atcoder.jp/contests/awc0124/tasks/awc0124_b"
+    },
+    {
+      "id": "awc0124_c",
+      "label": "C",
+      "title": "Fair Shift Assignment",
+      "url": "https://atcoder.jp/contests/awc0124/tasks/awc0124_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0124_d",
+      "label": "D",
+      "title": "Adventurer's Equipment Selection",
+      "url": "https://atcoder.jp/contests/awc0124/tasks/awc0124_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0124_e",
+      "label": "E",
+      "title": "Stepping Stones Path",
+      "url": "https://atcoder.jp/contests/awc0124/tasks/awc0124_e"
+    }
+  ]
+}

@@ -81,3 +81,6 @@ echo $ans . PHP_EOL;
 ////    }
 ////    return $ok + 1;
 ////}
+
+// TODO 20251128 python 二分探索はシンプル
+

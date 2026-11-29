@@ -1,0 +1,59 @@
+{
+  "contest": {
+    "id": "awc0032",
+    "title": "AtCoder Weekday Contest 0032 Beta",
+    "url": "https://atcoder.jp/contests/awc0032"
+  },
+  "tasks": [
+    {
+      "id": "awc0032_a",
+      "label": "A",
+      "title": "Closeness of Fireworks",
+      "url": "https://atcoder.jp/contests/awc0032/tasks/awc0032_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0032_b",
+      "label": "B",
+      "title": "Package Delivery Schedule",
+      "url": "https://atcoder.jp/contests/awc0032/tasks/awc0032_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0032_c",
+      "label": "C",
+      "title": "Observatory with a Mountain View",
+      "url": "https://atcoder.jp/contests/awc0032/tasks/awc0032_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0032_d",
+      "label": "D",
+      "title": "Part-Time Job Shift Assignment",
+      "url": "https://atcoder.jp/contests/awc0032/tasks/awc0032_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.py"
+      }
+    },
+    {
+      "id": "awc0032_e",
+      "label": "E",
+      "title": "Multiple Bonus",
+      "url": "https://atcoder.jp/contests/awc0032/tasks/awc0032_e"
+    }
+  ]
+}

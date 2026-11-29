@@ -33,7 +33,12 @@
       "id": "abc372_e",
       "label": "E",
       "title": "K-th Largest Connected Components",
-      "url": "https://atcoder.jp/contests/abc372/tasks/abc372_e"
+      "url": "https://atcoder.jp/contests/abc372/tasks/abc372_e",
+      "directory": {
+        "path": "e",
+        "testdir": "test",
+        "submit": "main.php"
+      }
     },
     {
       "id": "abc372_f",

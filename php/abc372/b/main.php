@@ -15,7 +15,7 @@ echo count($anss);
 echo implode(' ', $anss) . PHP_EOL;
 
 function dfs($x, $sum, &$as) {
-    global $m, $anss;
+    global $m, $ans_set;
 
     if($x > 20) {
         return;
@@ -24,7 +24,7 @@ function dfs($x, $sum, &$as) {
         return;
     }
     if($sum === $m) {
-        $anss = $as;
+        $ans_set = $as;
         return;
     }
 

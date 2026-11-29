@@ -21,12 +21,12 @@ for($y = 0; $y < $h; $y++) {
 }
 echo $ans . PHP_EOL;
 function dfs(int $y, int $x, array $path_set) {
-    global $maps, $h, $w, $num_in_shop_max, $ys, $maps, $ans;
+    global $maps, $h, $w, $num_in_shop_max, $ylrs, $maps, $inversion;
 
     // 再帰完了条件
 
     for($dir = 0; $dir < 4; $dir++) {
-        $neighbor_y = $y + $ys[$dir];
+        $neighbor_y = $y + $ylrs[$dir];
         $neighbor_x = $x + $maps[$dir];
 
         // 範囲外
@@ -46,7 +46,7 @@ function dfs(int $y, int $x, array $path_set) {
 
         // $kマス移動
         if (count($path_set) === $num_in_shop_max) {
-            $ans++;
+            $inversion++;
             continue;
         }
 

@@ -15,7 +15,7 @@ $n357 = [3, 5, 7];
 $ans = 0;
 $tests = [];
 function n357($c, $s) {
-	global $n, $sum, $n357, $tests;
+	global $n, $close_sum, $n357, $tests;
 	// 再帰完了条件
 	if($s <= $n) {
 		if(
@@ -23,7 +23,7 @@ function n357($c, $s) {
 			&& strpos($s, '5') !== false
 			&& strpos($s, '7') !== false
 		) {
-			$sum++;
+			$close_sum++;
 //			$tests[] = $s;
 		}
 	}

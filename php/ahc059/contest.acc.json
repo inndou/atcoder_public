@@ -1,0 +1,20 @@
+{
+  "contest": {
+    "id": "ahc059",
+    "title": "AtCoder Heuristic Contest 059",
+    "url": "https://atcoder.jp/contests/ahc059"
+  },
+  "tasks": [
+    {
+      "id": "ahc059_a",
+      "label": "A",
+      "title": "Stack to Match Pairs",
+      "url": "https://atcoder.jp/contests/ahc059/tasks/ahc059_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.php"
+      }
+    }
+  ]
+}
