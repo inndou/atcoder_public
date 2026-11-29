@@ -1,0 +1,59 @@
+{
+  "contest": {
+    "id": "awc0057",
+    "title": "AtCoder Weekday Contest 0057 Beta",
+    "url": "https://atcoder.jp/contests/awc0057"
+  },
+  "tasks": [
+    {
+      "id": "awc0057_a",
+      "label": "A",
+      "title": "Encryption Relay",
+      "url": "https://atcoder.jp/contests/awc0057/tasks/awc0057_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0057_b",
+      "label": "B",
+      "title": "Library Book Search",
+      "url": "https://atcoder.jp/contests/awc0057/tasks/awc0057_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0057_c",
+      "label": "C",
+      "title": "Investment and Doubling",
+      "url": "https://atcoder.jp/contests/awc0057/tasks/awc0057_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0057_d",
+      "label": "D",
+      "title": "Choosing Flowers for the Flower Bed",
+      "url": "https://atcoder.jp/contests/awc0057/tasks/awc0057_d",
+      "directory": {
+        "path": "d",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0057_e",
+      "label": "E",
+      "title": "Marathon",
+      "url": "https://atcoder.jp/contests/awc0057/tasks/awc0057_e"
+    }
+  ]
+}

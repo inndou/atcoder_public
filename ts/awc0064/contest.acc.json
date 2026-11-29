@@ -1,0 +1,54 @@
+{
+  "contest": {
+    "id": "awc0064",
+    "title": "AtCoder Weekday Contest 0064 Beta",
+    "url": "https://atcoder.jp/contests/awc0064"
+  },
+  "tasks": [
+    {
+      "id": "awc0064_a",
+      "label": "A",
+      "title": "Consecutive High-Score Segments",
+      "url": "https://atcoder.jp/contests/awc0064/tasks/awc0064_a",
+      "directory": {
+        "path": "a",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0064_b",
+      "label": "B",
+      "title": "Card Taking Game",
+      "url": "https://atcoder.jp/contests/awc0064/tasks/awc0064_b",
+      "directory": {
+        "path": "b",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0064_c",
+      "label": "C",
+      "title": "Summer Homework Plan",
+      "url": "https://atcoder.jp/contests/awc0064/tasks/awc0064_c",
+      "directory": {
+        "path": "c",
+        "testdir": "test",
+        "submit": "main.ts"
+      }
+    },
+    {
+      "id": "awc0064_d",
+      "label": "D",
+      "title": "Bridges Connecting Remote Islands",
+      "url": "https://atcoder.jp/contests/awc0064/tasks/awc0064_d"
+    },
+    {
+      "id": "awc0064_e",
+      "label": "E",
+      "title": "Reduce Inversions with Adjacent Swaps",
+      "url": "https://atcoder.jp/contests/awc0064/tasks/awc0064_e"
+    }
+  ]
+}
