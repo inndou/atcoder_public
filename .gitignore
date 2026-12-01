@@ -4,3 +4,25 @@ node_modules/
 # Added by cargo
 /target
 tools/
+
+# IDE / build
+*.iml
+.vscode/
+cmake-build*/
+target/
+*.exe
+*~
+*.un~
+*.swp
+
+# AI tools
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.serena/
+.mcp.json
+.aider*
